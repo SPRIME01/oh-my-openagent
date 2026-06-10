@@ -24,6 +24,18 @@ import { join } from "path"
 const DEBUG = process.env.COMMENT_CHECKER_DEBUG === "1"
 const DEBUG_FILE = join(tmpdir(), "comment-checker-debug.log")
 
+interface CommentCheckerHookDeps {
+  readonly initializeCommentCheckerCli?: typeof initializeCommentCheckerCli
+  readonly getCommentCheckerCliPathPromise?: typeof getCommentCheckerCliPathPromise
+  readonly isCliPathUsable?: typeof isCliPathUsable
+  readonly processWithCli?: typeof processWithCli
+  readonly processApplyPatchEditsWithCli?: typeof processApplyPatchEditsWithCli
+  readonly registerPendingCall?: typeof registerPendingCall
+  readonly startPendingCallCleanup?: typeof startPendingCallCleanup
+  readonly stopPendingCallCleanup?: typeof stopPendingCallCleanup
+  readonly takePendingCall?: typeof takePendingCall
+}
+
 function debugLog(...args: unknown[]) {
   if (DEBUG) {
     const msg = `[${new Date().toISOString()}] [comment-checker:hook] ${args
@@ -33,8 +45,17 @@ function debugLog(...args: unknown[]) {
   }
 }
 
-export function createCommentCheckerHooks(config?: CommentCheckerConfig) {
+export function createCommentCheckerHooks(config?: CommentCheckerConfig, deps: CommentCheckerHookDeps = {}) {
   debugLog("createCommentCheckerHooks called", { config })
+  const initializeCli = deps.initializeCommentCheckerCli ?? initializeCommentCheckerCli
+  const getCliPathPromise = deps.getCommentCheckerCliPathPromise ?? getCommentCheckerCliPathPromise
+  const cliPathUsable = deps.isCliPathUsable ?? isCliPathUsable
+  const runProcessWithCli = deps.processWithCli ?? processWithCli
+  const runApplyPatchEditsWithCli = deps.processApplyPatchEditsWithCli ?? processApplyPatchEditsWithCli
+  const registerPending = deps.registerPendingCall ?? registerPendingCall
+  const startPendingCleanup = deps.startPendingCallCleanup ?? startPendingCallCleanup
+  const stopPendingCleanup = deps.stopPendingCallCleanup ?? stopPendingCallCleanup
+  const takePending = deps.takePendingCall ?? takePendingCall
 
   return {
     "tool.execute.before": async (
@@ -42,8 +63,8 @@ export function createCommentCheckerHooks(config?: CommentCheckerConfig) {
       output: { args: Record<string, unknown> },
     ): Promise<void> => {
       ensureCommentCheckerInitialization(() => {
-        startPendingCallCleanup()
-        initializeCommentCheckerCli(debugLog)
+        startPendingCleanup()
+        initializeCli(debugLog)
       })
 
       debugLog("tool.execute.before:", {
@@ -78,7 +99,7 @@ export function createCommentCheckerHooks(config?: CommentCheckerConfig) {
         filePath,
         tool: toolLower,
       })
-      registerPendingCall(input.callID, {
+      registerPending(input.callID, {
         filePath,
         content,
         oldString: oldString as string | undefined,
@@ -120,14 +141,14 @@ export function createCommentCheckerHooks(config?: CommentCheckerConfig) {
         }
 
         try {
-          const cliPath = await getCommentCheckerCliPathPromise()
-          if (!isCliPathUsable(cliPath)) {
+          const cliPath = await getCliPathPromise()
+          if (!cliPathUsable(cliPath)) {
             debugLog("CLI not available, skipping comment check")
             return
           }
 
           debugLog("using CLI for apply_patch:", cliPath)
-          await processApplyPatchEditsWithCli(
+          await runApplyPatchEditsWithCli(
             input.sessionID,
             edits,
             output,
@@ -141,7 +162,7 @@ export function createCommentCheckerHooks(config?: CommentCheckerConfig) {
         return
       }
 
-      const pendingCall = takePendingCall(input.callID)
+      const pendingCall = takePending(input.callID)
       if (!pendingCall) {
         debugLog("no pendingCall found for:", input.callID)
         return
@@ -150,20 +171,20 @@ export function createCommentCheckerHooks(config?: CommentCheckerConfig) {
       debugLog("processing pendingCall:", pendingCall)
 
       try {
-        const cliPath = await getCommentCheckerCliPathPromise()
-        if (!isCliPathUsable(cliPath)) {
+        const cliPath = await getCliPathPromise()
+        if (!cliPathUsable(cliPath)) {
           debugLog("CLI not available, skipping comment check")
           return
         }
 
         debugLog("using CLI:", cliPath)
-        await processWithCli(input, pendingCall, output, cliPath, config?.custom_prompt, debugLog)
+        await runProcessWithCli(input, pendingCall, output, cliPath, config?.custom_prompt, debugLog)
       } catch (err) {
         debugLog("tool.execute.after failed:", err)
       }
     },
     dispose: (): void => {
-      stopPendingCallCleanup()
+      stopPendingCleanup()
     },
   }
 }

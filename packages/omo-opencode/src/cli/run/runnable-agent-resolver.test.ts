@@ -53,9 +53,9 @@ describe("resolveRunnableRunAgent", () => {
     const client = createClient(["总指挥"])
 
     // when
-    const agent = await resolveRunnableRunAgent(client, "sisyphus", {
+    const agent = await resolveRunnableRunAgent(client, "orchestrator", {
       agents: {
-        sisyphus: {
+        orchestrator: {
           displayName: "总指挥",
         },
       },

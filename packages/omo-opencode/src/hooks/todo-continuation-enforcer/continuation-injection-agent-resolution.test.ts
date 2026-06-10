@@ -52,7 +52,7 @@ describe("todo continuation registered agent resolution", () => {
     expect(capturedAgent).toBe("Atlas (Plan Executor)")
   })
 
-  test("#given OpenCode registered Atlas with a zero-width sort prefix #when continuation inherits config key #then prompt keeps the registered name", async () => {
+  test("#given OpenCode registered Atlas with a zero-width sort prefix #when continuation inherits config key #then prompt strips the sort prefix", async () => {
     // given
     registerAgentName("\u200BAtlas (Plan Executor)")
     let capturedAgent: string | undefined
@@ -84,6 +84,6 @@ describe("todo continuation registered agent resolution", () => {
     })
 
     // then
-    expect(capturedAgent).toBe("\u200BAtlas (Plan Executor)")
+    expect(capturedAgent).toBe("Atlas (Plan Executor)")
   })
 })

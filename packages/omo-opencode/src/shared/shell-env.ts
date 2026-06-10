@@ -14,7 +14,7 @@ export type ShellType = "unix" | "powershell" | "cmd" | "csh"
  * specific (BASH_VERSION, MSYSTEM, WSL_DISTRO_NAME) — TERM is excluded
  * because some PowerShell users set it manually.
  */
-export function detectShellType(): ShellType {
+export function detectShellType(platform: NodeJS.Platform = process.platform): ShellType {
   if (process.env.SHELL) {
     const shell = process.env.SHELL
     if (shell.includes("csh") || shell.includes("tcsh")) {
@@ -27,7 +27,7 @@ export function detectShellType(): ShellType {
   // PSModulePath is always set on Windows, so we must check these BEFORE it.
   // Indicators are shell-specific — no broad signals like TERM.
   if (
-    process.platform === "win32" &&
+    platform === "win32" &&
     (process.env.BASH_VERSION ||
       process.env.MSYSTEM ||
       process.env.WSL_DISTRO_NAME)
@@ -39,7 +39,7 @@ export function detectShellType(): ShellType {
     return "powershell"
   }
 
-  return process.platform === "win32" ? "cmd" : "unix"
+  return platform === "win32" ? "cmd" : "unix"
 }
 
 /**

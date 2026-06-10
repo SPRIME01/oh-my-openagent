@@ -2,20 +2,19 @@ import { describe, test, expect, beforeEach, afterEach } from "bun:test"
 import { detectShellType, shellEscape, buildEnvPrefix } from "./shell-env"
 
 describe("shell-env", () => {
-  let originalPlatform: NodeJS.Platform
   let originalEnv: Record<string, string | undefined>
 
   beforeEach(() => {
-    originalPlatform = process.platform
     originalEnv = {
       SHELL: process.env.SHELL,
       PSModulePath: process.env.PSModulePath,
       MSYSTEM: process.env.MSYSTEM,
+      BASH_VERSION: process.env.BASH_VERSION,
+      WSL_DISTRO_NAME: process.env.WSL_DISTRO_NAME,
     }
   })
 
   afterEach(() => {
-    Object.defineProperty(process, "platform", { value: originalPlatform })
     for (const [key, value] of Object.entries(originalEnv)) {
       if (value !== undefined) {
         process.env[key] = value
@@ -29,9 +28,8 @@ describe("shell-env", () => {
     test("#given SHELL env var set to /bin/bash #when detectShellType is called #then returns unix", () => {
       delete process.env.PSModulePath
       process.env.SHELL = "/bin/bash"
-      Object.defineProperty(process, "platform", { value: "linux" })
 
-      const result = detectShellType()
+      const result = detectShellType("linux")
 
       expect(result).toBe("unix")
     })
@@ -39,9 +37,8 @@ describe("shell-env", () => {
     test("#given SHELL env var set to /bin/zsh #when detectShellType is called #then returns unix", () => {
       delete process.env.PSModulePath
       process.env.SHELL = "/bin/zsh"
-      Object.defineProperty(process, "platform", { value: "darwin" })
 
-      const result = detectShellType()
+      const result = detectShellType("darwin")
 
       expect(result).toBe("unix")
     })
@@ -49,10 +46,11 @@ describe("shell-env", () => {
     test("#given PSModulePath is set without SHELL #when detectShellType is called #then returns powershell", () => {
       delete process.env.SHELL
       delete process.env.MSYSTEM
+      delete process.env.BASH_VERSION
+      delete process.env.WSL_DISTRO_NAME
       process.env.PSModulePath = "C:\\Program Files\\PowerShell\\Modules"
-      Object.defineProperty(process, "platform", { value: "win32" })
 
-      const result = detectShellType()
+      const result = detectShellType("win32")
 
       expect(result).toBe("powershell")
     })
@@ -61,9 +59,10 @@ describe("shell-env", () => {
       delete process.env.PSModulePath
       delete process.env.SHELL
       delete process.env.MSYSTEM
-      Object.defineProperty(process, "platform", { value: "win32" })
+      delete process.env.BASH_VERSION
+      delete process.env.WSL_DISTRO_NAME
 
-      const result = detectShellType()
+      const result = detectShellType("win32")
 
       expect(result).toBe("cmd")
     })
@@ -72,9 +71,8 @@ describe("shell-env", () => {
       delete process.env.PSModulePath
       delete process.env.SHELL
       delete process.env.MSYSTEM
-      Object.defineProperty(process, "platform", { value: "linux" })
 
-      const result = detectShellType()
+      const result = detectShellType("linux")
 
       expect(result).toBe("unix")
     })
@@ -82,9 +80,8 @@ describe("shell-env", () => {
     test("#given SHELL takes priority over PSModulePath #when both are set #then returns unix", () => {
       process.env.PSModulePath = "C:\\Program Files\\PowerShell\\Modules"
       process.env.SHELL = "/bin/bash"
-      Object.defineProperty(process, "platform", { value: "win32" })
 
-      const result = detectShellType()
+      const result = detectShellType("win32")
 
       expect(result).toBe("unix")
     })
@@ -92,9 +89,8 @@ describe("shell-env", () => {
     test("#given SHELL set to Git Bash on Windows with PSModulePath #when detectShellType is called #then returns unix", () => {
       process.env.PSModulePath = "C:\\Program Files\\PowerShell\\Modules"
       process.env.SHELL = "C:\\Program Files\\Git\\bin\\bash.exe"
-      Object.defineProperty(process, "platform", { value: "win32" })
 
-      const result = detectShellType()
+      const result = detectShellType("win32")
 
       expect(result).toBe("unix")
     })
@@ -103,9 +99,8 @@ describe("shell-env", () => {
       delete process.env.SHELL
       process.env.MSYSTEM = "MINGW64"
       process.env.PSModulePath = "C:\\Program Files\\PowerShell\\Modules"
-      Object.defineProperty(process, "platform", { value: "win32" })
 
-      const result = detectShellType()
+      const result = detectShellType("win32")
 
       expect(result).toBe("unix")
     })
@@ -114,9 +109,8 @@ describe("shell-env", () => {
       delete process.env.SHELL
       process.env.MSYSTEM = "MSYS"
       process.env.PSModulePath = "C:\\Program Files\\PowerShell\\Modules"
-      Object.defineProperty(process, "platform", { value: "win32" })
 
-      const result = detectShellType()
+      const result = detectShellType("win32")
 
       expect(result).toBe("unix")
     })
@@ -125,9 +119,8 @@ describe("shell-env", () => {
       delete process.env.PSModulePath
       delete process.env.MSYSTEM
       process.env.SHELL = "/bin/csh"
-      Object.defineProperty(process, "platform", { value: "linux" })
 
-      const result = detectShellType()
+      const result = detectShellType("linux")
 
       expect(result).toBe("csh")
     })
@@ -136,9 +129,8 @@ describe("shell-env", () => {
       delete process.env.PSModulePath
       delete process.env.MSYSTEM
       process.env.SHELL = "/bin/tcsh"
-      Object.defineProperty(process, "platform", { value: "linux" })
 
-      const result = detectShellType()
+      const result = detectShellType("linux")
 
       expect(result).toBe("csh")
     })
@@ -147,9 +139,8 @@ describe("shell-env", () => {
       delete process.env.PSModulePath
       delete process.env.MSYSTEM
       process.env.SHELL = "/usr/local/bin/tcsh"
-      Object.defineProperty(process, "platform", { value: "darwin" })
 
-      const result = detectShellType()
+      const result = detectShellType("darwin")
 
       expect(result).toBe("csh")
     })

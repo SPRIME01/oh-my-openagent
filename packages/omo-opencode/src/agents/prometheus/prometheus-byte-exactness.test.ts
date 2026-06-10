@@ -17,14 +17,14 @@ const PROMETHEUS_PROMPT_BASELINES: readonly PrometheusPromptBaseline[] = [
     name: "default-enabled",
     model: undefined,
     disabledTools: [],
-    sha256: "56e743edb1d3602f413b0acae0646b6e48debf6c99c43ae73cf7d6919ffdb823",
+    sha256: "52cd7a2a390a8c3db18e4243780c1ef9e5b82ad72f76453f833f8be71cad1f1f",
     shouldContainQuestionTool: true,
   },
   {
     name: "default-question-disabled",
     model: undefined,
     disabledTools: ["question"],
-    sha256: "4ed31d5ab0b58fa30ef121c76f276402c665676c7e5a87cef21d5e54c6b6f7a6",
+    sha256: "eb5de96ff26ccbce1ea9af5c358e27cf8da89f6a3d82757276eb7e6185524654",
     shouldContainQuestionTool: false,
   },
   {
