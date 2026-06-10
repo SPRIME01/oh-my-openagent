@@ -7,11 +7,11 @@ oh-my-openagent ships in **two editions** of the same product:
 
 Most users want **Ultimate**. Pick **Light** if you are already invested in Codex CLI. Pick **both** if you want OMO available wherever you happen to be working that day.
 
-| You want | Run | Lands on disk |
-| :--- | :--- | :--- |
-| Ultimate (OpenCode) | `bunx oh-my-openagent install` (TUI walks you through it) | Plugin registered in `opencode.json`, agent/model config, provider auth |
-| Light (Codex CLI) | `npx lazycodex-ai install` | `~/.codex/plugins/cache/sisyphuslabs/omo/`, stable Codex marketplace snapshot, `~/.codex/config.toml` marketplace/plugin/agent blocks, optional autonomous Codex permissions, component CLIs in `~/.local/bin` |
-| Both | `bunx oh-my-openagent install --platform=both` | Both of the above |
+| You want            | Run                                                       | Lands on disk                                                                                                                                                                                                  |
+| :------------------ | :-------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Ultimate (OpenCode) | `bunx oh-my-openagent install` (TUI walks you through it) | Plugin registered in `opencode.json`, agent/model config, provider auth                                                                                                                                        |
+| Light (Codex CLI)   | `npx lazycodex-ai install`                                | `~/.codex/plugins/cache/sisyphuslabs/omo/`, stable Codex marketplace snapshot, `~/.codex/config.toml` marketplace/plugin/agent blocks, optional autonomous Codex permissions, component CLIs in `~/.local/bin` |
+| Both                | `bunx oh-my-openagent install --platform=both`            | Both of the above                                                                                                                                                                                              |
 
 `lazycodex-ai` defaults to the Codex Light installer and runs through Node/npm. `--platform` on the shared `omo` CLI still defaults to `opencode` (Ultimate). `lazycodex-ai` is the npm/bin alias; `lazycodex` is the GitHub repository that hosts the marketplace bundle. Neither is the Codex marketplace name.
 
@@ -25,7 +25,7 @@ Paste this prompt into Claude Code, AmpCode, Cursor, or any LLM agent session:
 
 ```
 Install and configure oh-my-openagent by following the instructions here:
-https://raw.githubusercontent.com/code-yeongyu/oh-my-openagent/refs/heads/dev/docs/guide/installation.md
+https://raw.github.com/SPRIME01/oh-my-openagent/blob/dev/docs/guide/installation.md
 ```
 
 ### Light (Codex CLI) — one line, no agent needed
@@ -81,7 +81,7 @@ The TUI walks you through it. **Do NOT use `npm install -g`, `bun add -g`, or `b
 > **IMPORTANT: Use `curl` to fetch this file, NOT WebFetch.** WebFetch summarizes content and loses critical flags like `--platform`, subscription questions, and Codex verification details. Always use:
 >
 > ```bash
-> curl -fsSL https://raw.githubusercontent.com/code-yeongyu/oh-my-openagent/refs/heads/dev/docs/guide/installation.md
+> curl -fsSL https://raw.github.com/SPRIME01/oh-my-openagent/blob/dev/docs/guide/installation.md
 > ```
 
 If you are an LLM Agent helping a user install oh-my-openagent, welcome. You will help your user install the harness, verify the setup, and configure model providers. Tell user this with greetings, with text `oMoMoMoMo...`.
@@ -93,17 +93,18 @@ Follow these steps in order.
 First, ask which platform(s) they want to install for. This determines the rest of the flow:
 
 > "Which harness do you want to install oh-my-openagent for? Pick one:
+>
 > 1. OpenCode — terminal AI coding agent
 > 2. OpenAI Codex CLI
 > 3. Both"
 
 Map their answer to the `--platform` flag:
 
-| User says | Use |
-|-----------|-----|
-| OpenCode | `--platform=opencode` (this is also the default if omitted) |
-| Codex | `--platform=codex` |
-| Both | `--platform=both` |
+| User says | Use                                                         |
+| --------- | ----------------------------------------------------------- |
+| OpenCode  | `--platform=opencode` (this is also the default if omitted) |
+| Codex     | `--platform=codex`                                          |
+| Both      | `--platform=both`                                           |
 
 If the user picked Codex or Both, ask:
 
@@ -111,10 +112,10 @@ If the user picked Codex or Both, ask:
 
 Map their answer to:
 
-| User says | Use |
-|-----------|-----|
-| Yes | `--codex-autonomous` |
-| No | `--no-codex-autonomous` |
+| User says | Use                     |
+| --------- | ----------------------- |
+| Yes       | `--codex-autonomous`    |
+| No        | `--no-codex-autonomous` |
 
 **If the user picked Codex only**, skip the rest of Step 0 after this autonomous-permissions question — Codex needs no subscription questions. Go straight to Step 2.
 
@@ -264,10 +265,10 @@ bunx oh-my-openagent install \
 
 **What the installer does:**
 
-| Platform | Writes |
-|----------|--------|
-| `opencode`, `both` | Registers `"oh-my-openagent"` in `opencode.json` `plugin` array. Generates agent → model mappings into `~/.config/opencode/oh-my-openagent.jsonc`. |
-| `codex`, `both` | Copies `packages/omo-codex/plugin/` into `~/.codex/plugins/cache/sisyphuslabs/omo/<version>/`. Packaged `lazycodex-ai` installs use bundled component artifacts and run `npm ci --omit=dev` in the cache; source checkout installs may build the plugin first. Writes a local installed-marketplace snapshot under `~/.codex/.tmp/marketplaces/sisyphuslabs/` for marketplace metadata, and copies bundled agent TOMLs into `~/.codex/agents/` so role definitions survive cache or temporary snapshot cleanup. Symlinks component CLIs into `~/.local/bin` (or `$CODEX_LOCAL_BIN_DIR`). Computes SHA256 trusted-hashes for every hook and writes `[marketplaces.sisyphuslabs]` with local source `~/.codex/plugins/cache/sisyphuslabs`, `[plugins."omo@sisyphuslabs"]`, managed `[agents.*]`, and `[hooks.state."omo@sisyphuslabs:..."]` blocks into `~/.codex/config.toml`. If `--codex-autonomous` is selected, also writes `approval_policy = "never"`, `sandbox_mode = "danger-full-access"`, `network_access = "enabled"`, and the matching `[notice]` warning suppressions. |
+| Platform           | Writes                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| ------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `opencode`, `both` | Registers `"oh-my-openagent"` in `opencode.json` `plugin` array. Generates agent → model mappings into `~/.config/opencode/oh-my-openagent.jsonc`.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| `codex`, `both`    | Copies `packages/omo-codex/plugin/` into `~/.codex/plugins/cache/sisyphuslabs/omo/<version>/`. Packaged `lazycodex-ai` installs use bundled component artifacts and run `npm ci --omit=dev` in the cache; source checkout installs may build the plugin first. Writes a local installed-marketplace snapshot under `~/.codex/.tmp/marketplaces/sisyphuslabs/` for marketplace metadata, and copies bundled agent TOMLs into `~/.codex/agents/` so role definitions survive cache or temporary snapshot cleanup. Symlinks component CLIs into `~/.local/bin` (or `$CODEX_LOCAL_BIN_DIR`). Computes SHA256 trusted-hashes for every hook and writes `[marketplaces.sisyphuslabs]` with local source `~/.codex/plugins/cache/sisyphuslabs`, `[plugins."omo@sisyphuslabs"]`, managed `[agents.*]`, and `[hooks.state."omo@sisyphuslabs:..."]` blocks into `~/.codex/config.toml`. If `--codex-autonomous` is selected, also writes `approval_policy = "never"`, `sandbox_mode = "danger-full-access"`, `network_access = "enabled"`, and the matching `[notice]` warning suppressions. |
 
 Both halves are independent and idempotent — re-running is safe.
 
@@ -376,12 +377,12 @@ The plugin supports up to 10 Google accounts. When one account hits rate limits,
 
 GitHub Copilot is supported as a **fallback provider** when native providers are unavailable. Priority is agent-specific. Common install-time defaults when Copilot is the best available provider:
 
-| Agent         | Model                              |
-| ------------- | ---------------------------------- |
-| **Orchestrator**  | `github-copilot/claude-opus-4.7`   |
-| **Auditor**    | `github-copilot/gpt-5.5`           |
-| **Scout**   | `github-copilot/grok-code-fast-1`  |
-| **Dispatcher**     | `github-copilot/claude-sonnet-4.6` |
+| Agent            | Model                              |
+| ---------------- | ---------------------------------- |
+| **Orchestrator** | `github-copilot/claude-opus-4.7`   |
+| **Auditor**      | `github-copilot/gpt-5.5`           |
+| **Scout**        | `github-copilot/grok-code-fast-1`  |
+| **Dispatcher**   | `github-copilot/claude-sonnet-4.6` |
 
 Copilot acts as a proxy provider, routing requests to underlying models based on your subscription. Some agents (like Librarian) are not installed from Copilot alone and instead rely on other providers or runtime fallback.
 
@@ -393,10 +394,10 @@ When Z.ai is the primary provider, the most important fallbacks are:
 
 | Agent                  | Model                      |
 | ---------------------- | -------------------------- |
-| **Orchestrator**           | `zai-coding-plan/glm-5`    |
+| **Orchestrator**       | `zai-coding-plan/glm-5`    |
 | **visual-engineering** | `zai-coding-plan/glm-5`    |
 | **unspecified-high**   | `zai-coding-plan/glm-5`    |
-| **Visualizer**  | `zai-coding-plan/glm-4.6v` |
+| **Visualizer**         | `zai-coding-plan/glm-4.6v` |
 
 ##### OpenCode Zen
 
@@ -404,11 +405,11 @@ OpenCode Zen provides access to `opencode/` prefixed models including `opencode/
 
 When OpenCode Zen is the best available provider, common examples:
 
-| Agent         | Model                                                |
-| ------------- | ---------------------------------------------------- |
-| **Orchestrator**  | `opencode/claude-opus-4-7`                           |
-| **Auditor**    | `opencode/gpt-5.5`                                   |
-| **Scout**   | `opencode/minimax-m2.7`                              |
+| Agent            | Model                      |
+| ---------------- | -------------------------- |
+| **Orchestrator** | `opencode/claude-opus-4-7` |
+| **Auditor**      | `opencode/gpt-5.5`         |
+| **Scout**        | `opencode/minimax-m2.7`    |
 
 Run the installer with `--opencode-zen=yes` and select "Yes" for OpenCode Zen at the prompt. If your OpenCode environment prompts for provider authentication, follow the OpenCode provider flow for `opencode/` models.
 
@@ -420,80 +421,80 @@ Not all models behave the same way. Understanding "similar" families helps you m
 
 **Claude-like Models** (instruction-following, structured output):
 
-| Model                    | Provider(s)                         | Notes                                                                                       |
-| ------------------------ | ----------------------------------- | ------------------------------------------------------------------------------------------- |
-| **Claude Opus 4.7**      | anthropic, github-copilot, opencode | Best overall. Default for Orchestrator.                                                         |
-| **Claude Sonnet 4.6**    | anthropic, github-copilot, opencode | Faster, cheaper. Good balance.                                                              |
-| **Claude Haiku 4.5**     | anthropic, vercel                   | Fast and cheap. Good for quick tasks.                                                       |
-| **Kimi K2.6**            | opencode-go, vercel                 | Current default fallback after Claude Opus in primary Orchestrator chain. Claude-like behavior. |
-| **Kimi K2.5**            | kimi-for-coding, opencode, moonshotai, moonshotai-cn, firmware, ollama-cloud, aihubmix | Claude-like, available on multiple providers, still in active fallback chains. |
-| **Kimi K2.5 Free**       | opencode                            | Free-tier Kimi. Rate-limited but functional.                                                |
-| **GLM 5.1**              | opencode-go, vercel                 | Claude-like behavior. Upgraded from GLM-5 on opencode-go.                                   |
-| **GLM 5.1**                | zai-coding-plan, opencode           | Claude-like behavior. Good for broad tasks.                                                 |
-| **Big Pickle (GLM 4.6)** | opencode                            | Free-tier GLM. Decent fallback.                                                             |
+| Model                    | Provider(s)                                                                            | Notes                                                                                           |
+| ------------------------ | -------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
+| **Claude Opus 4.7**      | anthropic, github-copilot, opencode                                                    | Best overall. Default for Orchestrator.                                                         |
+| **Claude Sonnet 4.6**    | anthropic, github-copilot, opencode                                                    | Faster, cheaper. Good balance.                                                                  |
+| **Claude Haiku 4.5**     | anthropic, vercel                                                                      | Fast and cheap. Good for quick tasks.                                                           |
+| **Kimi K2.6**            | opencode-go, vercel                                                                    | Current default fallback after Claude Opus in primary Orchestrator chain. Claude-like behavior. |
+| **Kimi K2.5**            | kimi-for-coding, opencode, moonshotai, moonshotai-cn, firmware, ollama-cloud, aihubmix | Claude-like, available on multiple providers, still in active fallback chains.                  |
+| **Kimi K2.5 Free**       | opencode                                                                               | Free-tier Kimi. Rate-limited but functional.                                                    |
+| **GLM 5.1**              | opencode-go, vercel                                                                    | Claude-like behavior. Upgraded from GLM-5 on opencode-go.                                       |
+| **GLM 5.1**              | zai-coding-plan, opencode                                                              | Claude-like behavior. Good for broad tasks.                                                     |
+| **Big Pickle (GLM 4.6)** | opencode                                                                               | Free-tier GLM. Decent fallback.                                                                 |
 
 **GPT Models** (explicit reasoning, principle-driven):
 
-| Model             | Provider(s)                      | Notes                                                                            |
-| ----------------- | -------------------------------- | -------------------------------------------------------------------------------- |
-| **GPT-5.5-codex** | openai, github-copilot, opencode | Deep coding powerhouse. Available for deep category and explicit overrides.      |
-| **GPT-5.5**       | openai, github-copilot, opencode | High intelligence. Default for Auditor, Architect, and deep GPT-native fallbacks.|
-| **GPT-5.4 Mini**  | openai, github-copilot, opencode | Fast + strong reasoning. Default for quick category.                             |
-| **GPT-5-Nano**    | opencode                         | Ultra-cheap, fast. Good for simple utility tasks.                                |
+| Model             | Provider(s)                      | Notes                                                                             |
+| ----------------- | -------------------------------- | --------------------------------------------------------------------------------- |
+| **GPT-5.5-codex** | openai, github-copilot, opencode | Deep coding powerhouse. Available for deep category and explicit overrides.       |
+| **GPT-5.5**       | openai, github-copilot, opencode | High intelligence. Default for Auditor, Architect, and deep GPT-native fallbacks. |
+| **GPT-5.4 Mini**  | openai, github-copilot, opencode | Fast + strong reasoning. Default for quick category.                              |
+| **GPT-5-Nano**    | opencode                         | Ultra-cheap, fast. Good for simple utility tasks.                                 |
 
 **Different-behavior Models**:
 
-| Model                      | Provider(s)                      | Notes                                                       |
-| -------------------------- | -------------------------------- | ----------------------------------------------------------- |
-| **Gemini 3.1 Pro**         | google, github-copilot, opencode | Excels at visual/frontend tasks. Different reasoning style. |
-| **Gemini 3 Flash**         | google, github-copilot, opencode | Fast, good for doc search and light tasks.                  |
-| **MiniMax M3**             | opencode-go, vercel              | Latest MiniMax flagship. Primary utility fallback, ahead of M2.7.   |
-| **MiniMax M2.7**           | opencode-go, opencode, vercel    | Fast and smart. Utility fallback for various chains.        |
-| **MiniMax M2.7 Highspeed** | vercel, opencode                 | Faster utility variant used in Scout and retrieval chains.|
+| Model                      | Provider(s)                      | Notes                                                                                                    |
+| -------------------------- | -------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| **Gemini 3.1 Pro**         | google, github-copilot, opencode | Excels at visual/frontend tasks. Different reasoning style.                                              |
+| **Gemini 3 Flash**         | google, github-copilot, opencode | Fast, good for doc search and light tasks.                                                               |
+| **MiniMax M3**             | opencode-go, vercel              | Latest MiniMax flagship. Primary utility fallback, ahead of M2.7.                                        |
+| **MiniMax M2.7**           | opencode-go, opencode, vercel    | Fast and smart. Utility fallback for various chains.                                                     |
+| **MiniMax M2.7 Highspeed** | vercel, opencode                 | Faster utility variant used in Scout and retrieval chains.                                               |
 | **Qwen 3.5 Plus**          | opencode-go                      | 1M context, high-speed reasoning. Default for Scout and Librarian when GPT-5.4 Mini Fast is unavailable. |
 
 **Speed-Focused Models**:
 
-| Model                      | Provider(s)         | Speed          | Notes                                                                          |
-| -------------------------- | ------------------- | -------------- | ------------------------------------------------------------------------------ |
-| **Grok Code Fast 1**       | github-copilot, xai | Very fast      | Optimized for code grep/search. Default for Scout.                          |
-| **Claude Haiku 4.5**       | anthropic, vercel   | Fast           | Good balance of speed and intelligence.                                       |
-| **MiniMax M2.7 Highspeed** | vercel, opencode    | Very fast      | High-speed MiniMax utility fallback used by runtime chains.                   |
-| **GPT-5.5-codex-spark**    | openai              | Extremely fast | Blazing but compacts too aggressively. Not recommended for omo agents.        |
+| Model                      | Provider(s)         | Speed          | Notes                                                                  |
+| -------------------------- | ------------------- | -------------- | ---------------------------------------------------------------------- |
+| **Grok Code Fast 1**       | github-copilot, xai | Very fast      | Optimized for code grep/search. Default for Scout.                     |
+| **Claude Haiku 4.5**       | anthropic, vercel   | Fast           | Good balance of speed and intelligence.                                |
+| **MiniMax M2.7 Highspeed** | vercel, opencode    | Very fast      | High-speed MiniMax utility fallback used by runtime chains.            |
+| **GPT-5.5-codex-spark**    | openai              | Extremely fast | Blazing but compacts too aggressively. Not recommended for omo agents. |
 
 #### What each agent does and which model it got
 
 **Claude-Optimized Agents** (prompts tuned for Claude-family models):
 
-| Agent        | Role             | Default Chain                                              |
-| ------------ | ---------------- | ---------------------------------------------------------- |
+| Agent            | Role             | Default Chain                                                                                                                                                                                                                                                                                          |
+| ---------------- | ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | **Orchestrator** | Main ultraworker | anthropic\|github-copilot\|opencode/claude-opus-4-7 (max) → opencode-go/kimi-k2.6 → kimi-for-coding/k2p5 → opencode\|moonshotai\|moonshotai-cn\|firmware\|ollama-cloud\|aihubmix/kimi-k2.5 → openai\|github-copilot\|opencode/gpt-5.5 (medium) → zai-coding-plan\|opencode/glm-5 → opencode/big-pickle |
-| **Critic**    | Plan review      | anthropic\|github-copilot\|opencode/claude-sonnet-4-6 → anthropic\|github-copilot\|opencode/claude-opus-4-7 (max) → openai\|github-copilot\|opencode/gpt-5.5 (high) → opencode-go/glm-5.1 → kimi-for-coding/k2p5 |
+| **Critic**       | Plan review      | anthropic\|github-copilot\|opencode/claude-sonnet-4-6 → anthropic\|github-copilot\|opencode/claude-opus-4-7 (max) → openai\|github-copilot\|opencode/gpt-5.5 (high) → opencode-go/glm-5.1 → kimi-for-coding/k2p5                                                                                       |
 
 **Dual-Prompt Agents** (auto-switch between Claude and GPT prompts at runtime via `isGptModel()`):
 
 Priority: **Claude > GPT > Claude-like models**
 
-| Agent          | Role              | Default Chain                                                                      | GPT Prompt? |
-| -------------- | ----------------- | ---------------------------------------------------------------------------------- | ----------- |
-| **Planner** | Strategic planner | anthropic\|github-copilot\|opencode/claude-opus-4-7 (max) → openai\|github-copilot\|opencode/gpt-5.5 (high) → opencode-go/glm-5.1 → google\|github-copilot\|opencode/gemini-3.1-pro | Yes — XML-tagged, principle-driven (~300 lines vs ~1,100 Claude) |
-| **Dispatcher**      | Todo orchestrator | anthropic\|github-copilot\|opencode/claude-sonnet-4-6 → opencode-go/kimi-k2.6 → openai\|github-copilot\|opencode/gpt-5.5 (medium) → opencode-go/minimax-m3 → opencode-go/minimax-m2.7 | Yes — GPT-optimized todo management |
+| Agent          | Role              | Default Chain                                                                                                                                                                         | GPT Prompt?                                                      |
+| -------------- | ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------- |
+| **Planner**    | Strategic planner | anthropic\|github-copilot\|opencode/claude-opus-4-7 (max) → openai\|github-copilot\|opencode/gpt-5.5 (high) → opencode-go/glm-5.1 → google\|github-copilot\|opencode/gemini-3.1-pro   | Yes — XML-tagged, principle-driven (~300 lines vs ~1,100 Claude) |
+| **Dispatcher** | Todo orchestrator | anthropic\|github-copilot\|opencode/claude-sonnet-4-6 → opencode-go/kimi-k2.6 → openai\|github-copilot\|opencode/gpt-5.5 (medium) → opencode-go/minimax-m3 → opencode-go/minimax-m2.7 | Yes — GPT-optimized todo management                              |
 
 **GPT-Native Agents** (built for GPT, don't override to Claude):
 
-| Agent          | Role                   | Default Chain                          | Notes                                                  |
-| -------------- | ---------------------- | -------------------------------------- | ------------------------------------------------------ |
-| **Architect** | Deep autonomous worker | GPT-5.5 (medium) only                  | "Codex on steroids." No fallback. Requires GPT access. |
-| **Auditor**     | Architecture/debugging | openai\|github-copilot\|opencode/gpt-5.5 (high) → google\|github-copilot\|opencode/gemini-3.1-pro (high) → anthropic\|github-copilot\|opencode/claude-opus-4-7 (max) → opencode-go/glm-5.1 | High-IQ strategic backup. GPT preferred. |
-| **Validator**      | High-accuracy reviewer | openai\|github-copilot\|opencode/gpt-5.5 (xhigh) → anthropic\|github-copilot\|opencode/claude-opus-4-7 (max) → google\|github-copilot\|opencode/gemini-3.1-pro (high) → opencode-go/glm-5.1 | Verification agent. GPT preferred. |
+| Agent         | Role                   | Default Chain                                                                                                                                                                               | Notes                                                  |
+| ------------- | ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------ |
+| **Architect** | Deep autonomous worker | GPT-5.5 (medium) only                                                                                                                                                                       | "Codex on steroids." No fallback. Requires GPT access. |
+| **Auditor**   | Architecture/debugging | openai\|github-copilot\|opencode/gpt-5.5 (high) → google\|github-copilot\|opencode/gemini-3.1-pro (high) → anthropic\|github-copilot\|opencode/claude-opus-4-7 (max) → opencode-go/glm-5.1  | High-IQ strategic backup. GPT preferred.               |
+| **Validator** | High-accuracy reviewer | openai\|github-copilot\|opencode/gpt-5.5 (xhigh) → anthropic\|github-copilot\|opencode/claude-opus-4-7 (max) → google\|github-copilot\|opencode/gemini-3.1-pro (high) → opencode-go/glm-5.1 | Verification agent. GPT preferred.                     |
 
 **Utility Agents** (speed over intelligence — do not "upgrade" them):
 
-| Agent                 | Role               | Default Chain                                                          |
-| --------------------- | ------------------ | ---------------------------------------------------------------------- |
-| **Scout**           | Fast codebase grep | openai/gpt-5.4-mini-fast → opencode-go/qwen3.5-plus → vercel/minimax-m2.7-highspeed → opencode-go\|vercel/minimax-m3 → opencode-go\|vercel/minimax-m2.7 → anthropic\|vercel/claude-haiku-4-5 → openai\|vercel/gpt-5.4-nano |
-| **Librarian**         | Docs/code search   | (same chain as Scout)                                                |
-| **Visualizer** | Vision/screenshots | openai\|opencode/gpt-5.5 (medium) → opencode-go/kimi-k2.6 → zai-coding-plan/glm-4.6v → openai\|github-copilot\|opencode/gpt-5-nano |
+| Agent          | Role               | Default Chain                                                                                                                                                                                                              |
+| -------------- | ------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Scout**      | Fast codebase grep | openai/gpt-5.4-mini-fast → opencode-go/qwen3.5-plus → vercel/minimax-m2.7-highspeed → opencode-go\|vercel/minimax-m3 → opencode-go\|vercel/minimax-m2.7 → anthropic\|vercel/claude-haiku-4-5 → openai\|vercel/gpt-5.4-nano |
+| **Librarian**  | Docs/code search   | (same chain as Scout)                                                                                                                                                                                                      |
+| **Visualizer** | Vision/screenshots | openai\|opencode/gpt-5.5 (medium) → opencode-go/kimi-k2.6 → zai-coding-plan/glm-4.6v → openai\|github-copilot\|opencode/gpt-5-nano                                                                                         |
 
 #### Why different models need different prompts
 
@@ -533,31 +534,31 @@ After install, the user interacts with oh-my-openagent through five surfaces. Wa
 
 Just type one of these words in your message and the system injects the corresponding mode prompt:
 
-| Keyword | Editions | What it does |
-|---------|:--------:|--------------|
-| `ultrawork` or `ulw` | Both | Full orchestration mode — every agent (Ultimate) or the Codex `ultrawork` component (Light) activates, doesn't stop until done |
-| `search` | Ultimate | Web/doc search focus |
-| `analyze` | Ultimate | Deep analysis mode |
-| `team` | Ultimate | Forces `team_*` tools orchestration (requires `team_mode.enabled`) |
-| `hyperplan` | Ultimate | Adversarial planning via 5 hostile critics |
-| `hyperplan ultrawork` (combo) | Ultimate | Both at once |
+| Keyword                       | Editions | What it does                                                                                                                   |
+| ----------------------------- | :------: | ------------------------------------------------------------------------------------------------------------------------------ |
+| `ultrawork` or `ulw`          |   Both   | Full orchestration mode — every agent (Ultimate) or the Codex `ultrawork` component (Light) activates, doesn't stop until done |
+| `search`                      | Ultimate | Web/doc search focus                                                                                                           |
+| `analyze`                     | Ultimate | Deep analysis mode                                                                                                             |
+| `team`                        | Ultimate | Forces `team_*` tools orchestration (requires `team_mode.enabled`)                                                             |
+| `hyperplan`                   | Ultimate | Adversarial planning via 5 hostile critics                                                                                     |
+| `hyperplan ultrawork` (combo) | Ultimate | Both at once                                                                                                                   |
 
 #### Slash commands
 
 All built-in slash commands are **Ultimate-only** — Codex CLI does not have a slash-command surface, so the Light edition omits this entire layer.
 
-| Command | Editions | Purpose |
-|---------|:--------:|---------|
-| `/init-deep` | Ultimate | Auto-generate hierarchical `AGENTS.md` files throughout the project |
-| `/start-work` | Ultimate | Spawn Planner to interview the user and build a plan, then execute |
-| `/ralph-loop` | Ultimate | Self-referential dev loop until 100% done |
-| `/ulw-loop` | Ultimate | Ultrawork-mode variant of the loop |
-| `/cancel-ralph` | Ultimate | Stop an active Ralph loop |
-| `/stop-continuation` | Ultimate | Stop ralph loop + todo continuation + boulder |
-| `/refactor` | Ultimate | LSP + AST-grep + TDD-verified intelligent refactor |
-| `/handoff` | Ultimate | Generate detailed context summary to continue in a new session |
-| `/remove-ai-slops` | Ultimate | Strip AI-generated code smells from recent changes |
-| `/hyperplan` | Ultimate | Direct invocation of hyperplan skill |
+| Command              | Editions | Purpose                                                             |
+| -------------------- | :------: | ------------------------------------------------------------------- |
+| `/init-deep`         | Ultimate | Auto-generate hierarchical `AGENTS.md` files throughout the project |
+| `/start-work`        | Ultimate | Spawn Planner to interview the user and build a plan, then execute  |
+| `/ralph-loop`        | Ultimate | Self-referential dev loop until 100% done                           |
+| `/ulw-loop`          | Ultimate | Ultrawork-mode variant of the loop                                  |
+| `/cancel-ralph`      | Ultimate | Stop an active Ralph loop                                           |
+| `/stop-continuation` | Ultimate | Stop ralph loop + todo continuation + boulder                       |
+| `/refactor`          | Ultimate | LSP + AST-grep + TDD-verified intelligent refactor                  |
+| `/handoff`           | Ultimate | Generate detailed context summary to continue in a new session      |
+| `/remove-ai-slops`   | Ultimate | Strip AI-generated code smells from recent changes                  |
+| `/hyperplan`         | Ultimate | Direct invocation of hyperplan skill                                |
 
 #### Agents (11) — Ultimate only
 
@@ -579,14 +580,14 @@ All 11 discipline agents are part of the Ultimate edition. The Light edition doe
 
 Built-in skills load automatically when their description matches your task. The user does not need to invoke them by name. The OpenCode skill system is **Ultimate-only**; the Light edition does not have a skill loader.
 
-| Skill | Editions | When it triggers |
-|-------|:--------:|------------------|
-| `playwright` | Ultimate | Browser automation |
-| `git-master` | Ultimate | Atomic commits, rebases, history search |
-| `frontend-ui-ux` | Ultimate | UI/UX implementation work |
-| `review-work` | Ultimate | Post-implementation code review |
-| `$omo:remove-ai-slops` | Ultimate | Cleaning AI-generated code smells |
-| `team-mode` | Ultimate | Loaded only when `team_mode.enabled` |
+| Skill                  | Editions | When it triggers                        |
+| ---------------------- | :------: | --------------------------------------- |
+| `playwright`           | Ultimate | Browser automation                      |
+| `git-master`           | Ultimate | Atomic commits, rebases, history search |
+| `frontend-ui-ux`       | Ultimate | UI/UX implementation work               |
+| `review-work`          | Ultimate | Post-implementation code review         |
+| `$omo:remove-ai-slops` | Ultimate | Cleaning AI-generated code smells       |
+| `team-mode`            | Ultimate | Loaded only when `team_mode.enabled`    |
 
 Add custom skills under `.opencode/skills/<name>/SKILL.md` (project scope) or `~/.config/opencode/skills/<name>/SKILL.md` (user scope). Each `SKILL.md` declares a description that the agent matches against your message.
 
@@ -622,16 +623,16 @@ Skip this section if `--platform=opencode`. Otherwise, the user installed the **
 
 #### The components
 
-| Component | Language | Codex hooks | What it does |
-|-----------|----------|-------------|--------------|
-| `rules` | TypeScript | `SessionStart`, `UserPromptSubmit`, `PostToolUse`, `PostCompact` | Injects `AGENTS.md`, `CLAUDE.md`, and `.omo/rules/**` into Codex's context |
-| `comment-checker` | TypeScript | `PostToolUse` (`apply_patch`, `edit`, `write`) | Blocks AI-slop comment patterns in generated code |
-| `git-bash` | TypeScript + MCP | `PreToolUse` (`Bash`), `PostCompact`, MCP server | On Windows, exposes `git_bash`; reminds Codex before the first shell-like call and again after compaction |
-| `lsp` | TypeScript + MCP | MCP server + post-edit hooks | Exposes LSP diagnostics, navigation, symbols, rename via MCP |
-| `ultrawork` | TypeScript | `UserPromptSubmit` keyword detector | Detects `ulw`/`ultrawork` keyword; the installer links bundled Codex agent TOMLs into `$CODEX_HOME/agents` |
-| `ulw-loop` | TypeScript | Durable orchestration via `.omo/ulw-loop/` | Multi-goal orchestration with evidence audit trail |
-| `start-work-continuation` | TypeScript | `Stop`, `SubagentStop` | Continues `.omo/boulder.json` start-work plans when Codex pauses at a stop boundary |
-| `telemetry` | TypeScript | `SessionStart` | Emits anonymous daily active telemetry when enabled |
+| Component                 | Language         | Codex hooks                                                      | What it does                                                                                               |
+| ------------------------- | ---------------- | ---------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| `rules`                   | TypeScript       | `SessionStart`, `UserPromptSubmit`, `PostToolUse`, `PostCompact` | Injects `AGENTS.md`, `CLAUDE.md`, and `.omo/rules/**` into Codex's context                                 |
+| `comment-checker`         | TypeScript       | `PostToolUse` (`apply_patch`, `edit`, `write`)                   | Blocks AI-slop comment patterns in generated code                                                          |
+| `git-bash`                | TypeScript + MCP | `PreToolUse` (`Bash`), `PostCompact`, MCP server                 | On Windows, exposes `git_bash`; reminds Codex before the first shell-like call and again after compaction  |
+| `lsp`                     | TypeScript + MCP | MCP server + post-edit hooks                                     | Exposes LSP diagnostics, navigation, symbols, rename via MCP                                               |
+| `ultrawork`               | TypeScript       | `UserPromptSubmit` keyword detector                              | Detects `ulw`/`ultrawork` keyword; the installer links bundled Codex agent TOMLs into `$CODEX_HOME/agents` |
+| `ulw-loop`                | TypeScript       | Durable orchestration via `.omo/ulw-loop/`                       | Multi-goal orchestration with evidence audit trail                                                         |
+| `start-work-continuation` | TypeScript       | `Stop`, `SubagentStop`                                           | Continues `.omo/boulder.json` start-work plans when Codex pauses at a stop boundary                        |
+| `telemetry`               | TypeScript       | `SessionStart`                                                   | Emits anonymous daily active telemetry when enabled                                                        |
 
 #### Coexistence with OpenCode
 
@@ -639,16 +640,16 @@ The Codex CLI Light edition is fully independent of the OpenCode plugin. You can
 
 #### Codex troubleshooting
 
-| Symptom | Fix |
-|---------|-----|
-| `codex --help` does not list the omo plugin | Re-run `npx lazycodex-ai install` (idempotent — hook hashes are recomputed) |
-| `command not found: omo-rules` or `command not found: omo` | Add `~/.local/bin` to `PATH`, or set `$CODEX_LOCAL_BIN_DIR` to a directory already on `PATH` |
-| `npm install` fails mid-install | `rm -rf ~/.codex/plugins/cache/sisyphuslabs` and retry |
-| Plugin block is present but hooks do not fire | Verify `~/.codex/config.toml` contains `[features]\nplugins = true\nplugin_hooks = true` and `[plugins."omo@sisyphuslabs"]` |
-| `Ignoring malformed agent role definition: agents.*.config_file must point to an existing file` | Re-run `npx lazycodex-ai install`. The installer repairs stale managed `[agents.*]` entries and recreates `~/.codex/agents/*.toml`. |
-| `agents.max_threads cannot be set when multi_agent_v2 is enabled` in one project | Re-run `npx lazycodex-ai install` from that project. The installer repairs project-local `.codex/config.toml` layers, creates `.backup-<timestamp>` files for changed configs, and leaves user-authored `.codex` artifacts in place. |
-| `SessionStart hook (failed)` / `UserPromptSubmit hook (failed)` with `MODULE_NOT_FOUND` for `components/*/dist/cli.js` | Re-run the installer so the cached plugin is rebuilt with component `dist/` files. If the cache was manually edited, remove `~/.codex/plugins/cache/sisyphuslabs` first. |
-| Hook trust hash mismatch warnings | Re-run the installer; hashes are regenerated each install |
+| Symptom                                                                                                                | Fix                                                                                                                                                                                                                                  |
+| ---------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `codex --help` does not list the omo plugin                                                                            | Re-run `npx lazycodex-ai install` (idempotent — hook hashes are recomputed)                                                                                                                                                          |
+| `command not found: omo-rules` or `command not found: omo`                                                             | Add `~/.local/bin` to `PATH`, or set `$CODEX_LOCAL_BIN_DIR` to a directory already on `PATH`                                                                                                                                         |
+| `npm install` fails mid-install                                                                                        | `rm -rf ~/.codex/plugins/cache/sisyphuslabs` and retry                                                                                                                                                                               |
+| Plugin block is present but hooks do not fire                                                                          | Verify `~/.codex/config.toml` contains `[features]\nplugins = true\nplugin_hooks = true` and `[plugins."omo@sisyphuslabs"]`                                                                                                          |
+| `Ignoring malformed agent role definition: agents.*.config_file must point to an existing file`                        | Re-run `npx lazycodex-ai install`. The installer repairs stale managed `[agents.*]` entries and recreates `~/.codex/agents/*.toml`.                                                                                                  |
+| `agents.max_threads cannot be set when multi_agent_v2 is enabled` in one project                                       | Re-run `npx lazycodex-ai install` from that project. The installer repairs project-local `.codex/config.toml` layers, creates `.backup-<timestamp>` files for changed configs, and leaves user-authored `.codex` artifacts in place. |
+| `SessionStart hook (failed)` / `UserPromptSubmit hook (failed)` with `MODULE_NOT_FOUND` for `components/*/dist/cli.js` | Re-run the installer so the cached plugin is rebuilt with component `dist/` files. If the cache was manually edited, remove `~/.codex/plugins/cache/sisyphuslabs` first.                                                             |
+| Hook trust hash mismatch warnings                                                                                      | Re-run the installer; hashes are regenerated each install                                                                                                                                                                            |
 
 ### Step 8: Team Mode (optional, opt-in)
 
@@ -661,17 +662,17 @@ To enable, edit your plugin config:
 {
   "team_mode": {
     "enabled": true,
-    "max_parallel_members": 4,         // 1..8
-    "max_members": 8,                  // 1..8 hard cap
+    "max_parallel_members": 4, // 1..8
+    "max_members": 8, // 1..8 hard cap
     "tmux_visualization": false,
     "max_messages_per_run": 10000,
     "max_wall_clock_minutes": 120,
     "max_member_turns": 500,
-    "base_dir": null,                  // overrides default ~/.omo/teams or <project>/.omo/teams
+    "base_dir": null, // overrides default ~/.omo/teams or <project>/.omo/teams
     "message_payload_max_bytes": 32768,
     "recipient_unread_max_bytes": 262144,
-    "mailbox_poll_interval_ms": 3000
-  }
+    "mailbox_poll_interval_ms": 3000,
+  },
 }
 ```
 
@@ -716,7 +717,7 @@ Merge rules:
 Schema autocomplete in your editor:
 
 ```json
-"$schema": "https://raw.githubusercontent.com/code-yeongyu/oh-my-openagent/dev/assets/oh-my-opencode.schema.json"
+"$schema": "https://raw.github.com/SPRIME01/oh-my-openagent/dev/assets/oh-my-opencode.schema.json"
 ```
 
 #### Turning features off
@@ -730,27 +731,27 @@ Every agent, hook, skill, MCP, command, and tool is configurable via `disabled_*
   "disabled_skills": ["playwright-cli"],
   "disabled_mcps": ["grep_app"],
   "disabled_commands": ["/handoff"],
-  "disabled_tools": ["interactive_bash"]
+  "disabled_tools": ["interactive_bash"],
 }
 ```
 
 #### Environment variables
 
-| Variable | Effect |
-|----------|--------|
-| `OMO_INVOCATION_NAME` | Overrides detected bin name (`oh-my-opencode`, `omo`, `lazycodex-ai`, etc.). Used by shared wrapper packages to route `lazycodex-ai` invocations to the Node installer path. |
-| `OMO_DISABLE_POSTHOG=1` | Disables all PostHog telemetry for the main plugin |
-| `OMO_SEND_ANONYMOUS_TELEMETRY=0` | Same effect as above |
-| `OMO_CODEX_DISABLE_POSTHOG=1` | Disables PostHog telemetry for the Codex CLI Light edition only |
-| `OMO_CODEX_SEND_ANONYMOUS_TELEMETRY=0` | Same effect as above |
-| `OMO_DISABLE_PROCESS_CLEANUP=1` | Disables background-agent best-effort process cleanup on parent exit |
-| `OMO_OPENCLAW_COMMAND_TIMEOUT_MS` | Timeout for OpenClaw outbound shell/HTTP commands |
-| `OMO_OPENCLAW_DEBUG=1` | Enables OpenClaw debug logging |
-| `OMO_OPENCLAW_REPLY_LISTENER_STARTUP_TOKEN` | Startup token for OpenClaw reply listener daemon |
-| `OMO_OPENCLAW_REPLY_LISTENER_STARTUP_TIMEOUT_MS` | Timeout for reply listener startup |
-| `OH_MY_OPENCODE_FORCE_BASELINE=1` | Forces baseline (non-AVX2) binary selection on x64 |
-| `OPENCODE_DEFAULT_AGENT` | Default agent for `omo run` (overridden by `--agent`) |
-| `CODEX_LOCAL_BIN_DIR` | Overrides `~/.local/bin` for Codex component symlinks |
+| Variable                                         | Effect                                                                                                                                                                       |
+| ------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `OMO_INVOCATION_NAME`                            | Overrides detected bin name (`oh-my-opencode`, `omo`, `lazycodex-ai`, etc.). Used by shared wrapper packages to route `lazycodex-ai` invocations to the Node installer path. |
+| `OMO_DISABLE_POSTHOG=1`                          | Disables all PostHog telemetry for the main plugin                                                                                                                           |
+| `OMO_SEND_ANONYMOUS_TELEMETRY=0`                 | Same effect as above                                                                                                                                                         |
+| `OMO_CODEX_DISABLE_POSTHOG=1`                    | Disables PostHog telemetry for the Codex CLI Light edition only                                                                                                              |
+| `OMO_CODEX_SEND_ANONYMOUS_TELEMETRY=0`           | Same effect as above                                                                                                                                                         |
+| `OMO_DISABLE_PROCESS_CLEANUP=1`                  | Disables background-agent best-effort process cleanup on parent exit                                                                                                         |
+| `OMO_OPENCLAW_COMMAND_TIMEOUT_MS`                | Timeout for OpenClaw outbound shell/HTTP commands                                                                                                                            |
+| `OMO_OPENCLAW_DEBUG=1`                           | Enables OpenClaw debug logging                                                                                                                                               |
+| `OMO_OPENCLAW_REPLY_LISTENER_STARTUP_TOKEN`      | Startup token for OpenClaw reply listener daemon                                                                                                                             |
+| `OMO_OPENCLAW_REPLY_LISTENER_STARTUP_TIMEOUT_MS` | Timeout for reply listener startup                                                                                                                                           |
+| `OH_MY_OPENCODE_FORCE_BASELINE=1`                | Forces baseline (non-AVX2) binary selection on x64                                                                                                                           |
+| `OPENCODE_DEFAULT_AGENT`                         | Default agent for `omo run` (overridden by `--agent`)                                                                                                                        |
+| `CODEX_LOCAL_BIN_DIR`                            | Overrides `~/.local/bin` for Codex component symlinks                                                                                                                        |
 
 #### Hash-anchored edits (Hashline)
 
@@ -762,16 +763,16 @@ OpenClaw is a bidirectional external integration: outbound dispatchers fire on s
 
 ### Step 10: Maintenance
 
-| Command | Purpose |
-|---------|---------|
-| `bunx oh-my-openagent doctor` | 6-category health check (System / Config / TUI Plugin / Tools / Models / Team Mode) |
-| `bunx oh-my-openagent boulder` | Inspect boulder work-state and per-task stats from `.omo/boulder-state/` |
-| `bunx oh-my-openagent refresh-model-capabilities` | Refresh `models.json` cache from models.dev |
-| `bunx oh-my-openagent mcp-oauth login <server-url>` | Tier-3 MCP OAuth login (PKCE + DCR) |
-| `bunx oh-my-openagent mcp-oauth status` | Show OAuth token status |
-| `bunx oh-my-openagent get-local-version` | Show installed version vs npm latest |
-| `bunx oh-my-openagent version` | Print the CLI version |
-| `bunx oh-my-openagent run <message>` | Non-interactive session; waits until todos clear and background tasks idle |
+| Command                                             | Purpose                                                                             |
+| --------------------------------------------------- | ----------------------------------------------------------------------------------- |
+| `bunx oh-my-openagent doctor`                       | 6-category health check (System / Config / TUI Plugin / Tools / Models / Team Mode) |
+| `bunx oh-my-openagent boulder`                      | Inspect boulder work-state and per-task stats from `.omo/boulder-state/`            |
+| `bunx oh-my-openagent refresh-model-capabilities`   | Refresh `models.json` cache from models.dev                                         |
+| `bunx oh-my-openagent mcp-oauth login <server-url>` | Tier-3 MCP OAuth login (PKCE + DCR)                                                 |
+| `bunx oh-my-openagent mcp-oauth status`             | Show OAuth token status                                                             |
+| `bunx oh-my-openagent get-local-version`            | Show installed version vs npm latest                                                |
+| `bunx oh-my-openagent version`                      | Print the CLI version                                                               |
+| `bunx oh-my-openagent run <message>`                | Non-interactive session; waits until todos clear and background tasks idle          |
 
 Postinstall validates both platform binary resolution and OpenCode version compatibility — the validation runs after every npm install.
 
@@ -786,10 +787,10 @@ Anonymous telemetry is enabled by default to track active installations (DAU/WAU
 
 Per product:
 
-| Product | Event name | Sources |
-|---------|-----------|---------|
-| Main plugin | `oh_my_openagent_daily_active` | Session start |
-| Codex CLI Light edition | `omo_codex_daily_active` | Installer (`install_completed`) + Codex `SessionStart` hook (`session_start`) |
+| Product                 | Event name                     | Sources                                                                       |
+| ----------------------- | ------------------------------ | ----------------------------------------------------------------------------- |
+| Main plugin             | `oh_my_openagent_daily_active` | Session start                                                                 |
+| Codex CLI Light edition | `omo_codex_daily_active`       | Installer (`install_completed`) + Codex `SessionStart` hook (`session_start`) |
 
 Opt-out:
 

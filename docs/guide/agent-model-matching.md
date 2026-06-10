@@ -88,14 +88,14 @@ opencode auth login
 
 The interactive picker prioritizes providers in this order:
 
-| Priority | Provider | Opencode's own hint |
-|---|---|---|
-| 0 | `opencode` | **(Recommended)** |
-| 1 | `opencode-go` | Low cost subscription for everyone |
-| 2 | `openai` | ChatGPT Plus/Pro or API key |
-| 3 | `github-copilot` | — |
-| 4 | `anthropic` | API key |
-| 5 | `google` | — |
+| Priority | Provider         | Opencode's own hint                |
+| -------- | ---------------- | ---------------------------------- |
+| 0        | `opencode`       | **(Recommended)**                  |
+| 1        | `opencode-go`    | Low cost subscription for everyone |
+| 2        | `openai`         | ChatGPT Plus/Pro or API key        |
+| 3        | `github-copilot` | —                                  |
+| 4        | `anthropic`      | API key                            |
+| 5        | `google`         | —                                  |
 
 You can also skip the picker: `opencode auth login --provider opencode-go`.
 
@@ -117,10 +117,10 @@ You don't need every provider. You need the right two.
 
 **~$30/month total.** Beats direct Anthropic + OpenAI + Google subscriptions (~$60+/month) on both cost and coverage.
 
-| Subscription | Cost | What You Get | Covers |
-|---|---|---|---|
-| **OpenCode Go** | $10/mo | `kimi-k2.5`, `kimi-k2.6`, `glm-5`, `glm-5.1`, `minimax-m2.5`, `minimax-m2.7`, `minimax-m3`, `mimo-v2-pro`, `qwen3.5-plus`, `qwen3.6-plus` | Claude-family alternatives (Kimi, GLM), Gemini-family alternatives (Qwen), utility/retrieval (MiniMax) |
-| **OpenAI Plus/Pro** | $20+/mo | `gpt-5.4`, `gpt-5.4-pro`, `gpt-5.5`, `gpt-5.5-codex` | GPT-native agents (Architect, Auditor, Validator), dual-prompt agents' GPT path |
+| Subscription        | Cost    | What You Get                                                                                                                              | Covers                                                                                                 |
+| ------------------- | ------- | ----------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| **OpenCode Go**     | $10/mo  | `kimi-k2.5`, `kimi-k2.6`, `glm-5`, `glm-5.1`, `minimax-m2.5`, `minimax-m2.7`, `minimax-m3`, `mimo-v2-pro`, `qwen3.5-plus`, `qwen3.6-plus` | Claude-family alternatives (Kimi, GLM), Gemini-family alternatives (Qwen), utility/retrieval (MiniMax) |
+| **OpenAI Plus/Pro** | $20+/mo | `gpt-5.4`, `gpt-5.4-pro`, `gpt-5.5`, `gpt-5.5-codex`                                                                                      | GPT-native agents (Architect, Auditor, Validator), dual-prompt agents' GPT path                        |
 
 ### Why this specific combination
 
@@ -151,13 +151,13 @@ There are two separate systems:
 
 Used by: Orchestrator, Dispatcher, Implementer, Critic (Claude path), Planner (Claude path), `unspecified-low`, `unspecified-high`.
 
-| Priority | Model | Provider | Why |
-|---|---|---|---|
-| 1 | `claude-opus-4-7` (max) | `anthropic`, `github-copilot`, `opencode`, `vercel` | Best overall compliance with ~1,100-line Orchestrator prompt. |
-| 2 | `claude-sonnet-4-6` | same | Faster, cheaper, still Claude. |
-| 3 | **`kimi-k2.5` or `kimi-k2.6` — RECOMMENDED ALTERNATIVE** | `opencode-go`, `kimi-for-coding`, `moonshotai`, `opencode`, `vercel` | Instruction-following mirrors Claude closely. Default orchestrator when Anthropic isn't connected. |
-| 4 | **`glm-5` or `glm-5.1` — ACCEPTABLE ALTERNATIVE** | `opencode-go`, `zai-coding-plan`, `opencode`, `vercel` | Claude-like, slightly looser on long nested workflows. Solid fallback. |
-| 5 | `big-pickle` (GLM 4.6) | `opencode` | Free-tier safety net. |
+| Priority | Model                                                    | Provider                                                             | Why                                                                                                |
+| -------- | -------------------------------------------------------- | -------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
+| 1        | `claude-opus-4-7` (max)                                  | `anthropic`, `github-copilot`, `opencode`, `vercel`                  | Best overall compliance with ~1,100-line Orchestrator prompt.                                      |
+| 2        | `claude-sonnet-4-6`                                      | same                                                                 | Faster, cheaper, still Claude.                                                                     |
+| 3        | **`kimi-k2.5` or `kimi-k2.6` — RECOMMENDED ALTERNATIVE** | `opencode-go`, `kimi-for-coding`, `moonshotai`, `opencode`, `vercel` | Instruction-following mirrors Claude closely. Default orchestrator when Anthropic isn't connected. |
+| 4        | **`glm-5` or `glm-5.1` — ACCEPTABLE ALTERNATIVE**        | `opencode-go`, `zai-coding-plan`, `opencode`, `vercel`               | Claude-like, slightly looser on long nested workflows. Solid fallback.                             |
+| 5        | `big-pickle` (GLM 4.6)                                   | `opencode`                                                           | Free-tier safety net.                                                                              |
 
 > **Kimi ≻ GLM.** Kimi K2.5/2.6 hold up under Orchestrator's nested todo+delegation prompts better than GLM. Use Kimi whenever both are available.
 
@@ -165,12 +165,12 @@ Used by: Orchestrator, Dispatcher, Implementer, Critic (Claude path), Planner (C
 
 Used by: Architect, Auditor, Validator, `deep`, `ultrabrain`, `quick`, Planner (GPT path), Dispatcher (GPT path).
 
-| Priority | Model | Provider | Why |
-|---|---|---|---|
-| 1 | `gpt-5.5` / `gpt-5.4` (pro / xhigh / high / medium) | `openai`, `github-copilot`, `opencode`, `vercel` | Native OpenAI is the gold standard for principle-driven prompts. Architect requires this family. |
-| 2 | `gpt-5.5-codex` | same | Still the deep-coding powerhouse. Kept as an explicit override option. |
-| 3 | **DeepSeek — LIMITED ALTERNATIVE** (`deepseek-v3.2`, `deepseek-chat-v3.1`) | `openrouter/deepseek` | Closest OSS equivalent for autonomous coding behavior. Not wired into default chains — add via `fallback_models`. |
-| 4 | **MiniMax — STRONGLY DISCOURAGED** (`minimax-m3`, `minimax-m2.7`, `minimax-m2.5`) | `opencode-go`, `opencode`, `openrouter/minimax` | Used only in **utility** fallback chains (Scout, Librarian, `quick`). Consistency and long-context management issues make it a poor substitute for Architect/Auditor. Do NOT override deep agents to MiniMax. |
+| Priority | Model                                                                             | Provider                                         | Why                                                                                                                                                                                                           |
+| -------- | --------------------------------------------------------------------------------- | ------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1        | `gpt-5.5` / `gpt-5.4` (pro / xhigh / high / medium)                               | `openai`, `github-copilot`, `opencode`, `vercel` | Native OpenAI is the gold standard for principle-driven prompts. Architect requires this family.                                                                                                              |
+| 2        | `gpt-5.5-codex`                                                                   | same                                             | Still the deep-coding powerhouse. Kept as an explicit override option.                                                                                                                                        |
+| 3        | **DeepSeek — LIMITED ALTERNATIVE** (`deepseek-v3.2`, `deepseek-chat-v3.1`)        | `openrouter/deepseek`                            | Closest OSS equivalent for autonomous coding behavior. Not wired into default chains — add via `fallback_models`.                                                                                             |
+| 4        | **MiniMax — STRONGLY DISCOURAGED** (`minimax-m3`, `minimax-m2.7`, `minimax-m2.5`) | `opencode-go`, `opencode`, `openrouter/minimax`  | Used only in **utility** fallback chains (Scout, Librarian, `quick`). Consistency and long-context management issues make it a poor substitute for Architect/Auditor. Do NOT override deep agents to MiniMax. |
 
 > **DeepSeek ≻≻ MiniMax.** DeepSeek retains GPT's autonomous exploration character. MiniMax loses coherence on multi-step deep work. MiniMax is fine for grep-style utility agents, nothing more.
 
@@ -178,11 +178,11 @@ Used by: Architect, Auditor, Validator, `deep`, `ultrabrain`, `quick`, Planner (
 
 Used by: `visual-engineering`, `artistry`, Auditor (visual fallback), Visualizer.
 
-| Priority | Model | Provider | Why |
-|---|---|---|---|
-| 1 | `gemini-3.1-pro` (high) | `google`, `github-copilot`, `opencode`, `vercel` | Best for UI/UX, CSS, design tokens, layout decisions. `artistry` category **requires** this family. |
-| 2 | `gemini-3-flash` | same | Fast variant, writing/doc tasks. |
-| 3 | **Qwen — ALTERNATIVE** (`qwen3.6-plus`, `qwen3.5-plus`) | `opencode-go`, `openrouter/qwen` | Closest vision-capable substitute when Google isn't connected. Uses different reasoning style but handles visual tasks competently. |
+| Priority | Model                                                   | Provider                                         | Why                                                                                                                                 |
+| -------- | ------------------------------------------------------- | ------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------- |
+| 1        | `gemini-3.1-pro` (high)                                 | `google`, `github-copilot`, `opencode`, `vercel` | Best for UI/UX, CSS, design tokens, layout decisions. `artistry` category **requires** this family.                                 |
+| 2        | `gemini-3-flash`                                        | same                                             | Fast variant, writing/doc tasks.                                                                                                    |
+| 3        | **Qwen — ALTERNATIVE** (`qwen3.6-plus`, `qwen3.5-plus`) | `opencode-go`, `openrouter/qwen`                 | Closest vision-capable substitute when Google isn't connected. Uses different reasoning style but handles visual tasks competently. |
 
 > **No GLM/Kimi here.** They're not Gemini substitutes for visual work. Use Qwen.
 
@@ -190,12 +190,12 @@ Used by: `visual-engineering`, `artistry`, Auditor (visual fallback), Visualizer
 
 ## Cheat Sheet: Substitution Rules
 
-| If you lose... | Swap to (in order) | Avoid |
-|---|---|---|
-| Claude Opus/Sonnet | Kimi K2.5/K2.6 → GLM 5 → Big Pickle | Older GPT models |
-| GPT-5.4/5.5 | GPT-5.5 Codex → DeepSeek v3.2 | MiniMax (except for utility work) |
-| Gemini 3.1 Pro | Qwen 3.6-plus / 3.5-plus | Claude/Kimi (wrong reasoning style for visual) |
-| Grok Code Fast 1 (Scout) | GPT-5.4 Mini Fast → MiniMax M2.7 Highspeed → MiniMax M3 → Claude Haiku | Opus (massive cost waste) |
+| If you lose...           | Swap to (in order)                                                     | Avoid                                          |
+| ------------------------ | ---------------------------------------------------------------------- | ---------------------------------------------- |
+| Claude Opus/Sonnet       | Kimi K2.5/K2.6 → GLM 5 → Big Pickle                                    | Older GPT models                               |
+| GPT-5.4/5.5              | GPT-5.5 Codex → DeepSeek v3.2                                          | MiniMax (except for utility work)              |
+| Gemini 3.1 Pro           | Qwen 3.6-plus / 3.5-plus                                               | Claude/Kimi (wrong reasoning style for visual) |
+| Grok Code Fast 1 (Scout) | GPT-5.4 Mini Fast → MiniMax M2.7 Highspeed → MiniMax M3 → Claude Haiku | Opus (massive cost waste)                      |
 
 ---
 
@@ -207,40 +207,40 @@ Exact runtime chains from [`src/shared/model-requirements.ts`](../../src/shared/
 
 These agents have Claude-optimized prompts — long, detailed, mechanics-driven. They need models that reliably follow complex, multi-layered instructions.
 
-| Agent | Role | Fallback Chain |
-|---|---|---|
+| Agent            | Role              | Fallback Chain                                                                                                                                                                                                                                                                                                                                               |
+| ---------------- | ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | **Orchestrator** | Main orchestrator | `anthropic\|github-copilot\|opencode\|vercel/claude-opus-4-7` (max) → `opencode-go\|vercel/kimi-k2.6` → `kimi-for-coding/k2p5` → `opencode\|moonshotai\|moonshotai-cn\|firmware\|ollama-cloud\|aihubmix\|vercel/kimi-k2.5` → `openai\|github-copilot\|opencode\|vercel/gpt-5.5` (medium) → `zai-coding-plan\|opencode\|vercel/glm-5` → `opencode/big-pickle` |
-| **Critic** | Plan gap analyzer | `anthropic\|github-copilot\|opencode\|vercel/claude-sonnet-4-6` → `anthropic\|github-copilot\|opencode\|vercel/claude-opus-4-7` (max) → `openai\|github-copilot\|opencode\|vercel/gpt-5.5` (high) → `opencode-go\|vercel/glm-5.1` → `kimi-for-coding/k2p5` |
+| **Critic**       | Plan gap analyzer | `anthropic\|github-copilot\|opencode\|vercel/claude-sonnet-4-6` → `anthropic\|github-copilot\|opencode\|vercel/claude-opus-4-7` (max) → `openai\|github-copilot\|opencode\|vercel/gpt-5.5` (high) → `opencode-go\|vercel/glm-5.1` → `kimi-for-coding/k2p5`                                                                                                   |
 
 ### Dual-Prompt Agents → Claude preferred, GPT supported
 
 These agents ship separate prompts for Claude and GPT families. They auto-detect your model and switch at runtime.
 
-| Agent | Role | Fallback Chain |
-|---|---|---|
-| **Planner** | Strategic planner | `anthropic\|github-copilot\|opencode\|vercel/claude-opus-4-7` (max) → `openai\|github-copilot\|opencode\|vercel/gpt-5.5` (high) → `opencode-go\|vercel/glm-5.1` → `google\|github-copilot\|opencode\|vercel/gemini-3.1-pro` |
+| Agent          | Role              | Fallback Chain                                                                                                                                                                                                                          |
+| -------------- | ----------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Planner**    | Strategic planner | `anthropic\|github-copilot\|opencode\|vercel/claude-opus-4-7` (max) → `openai\|github-copilot\|opencode\|vercel/gpt-5.5` (high) → `opencode-go\|vercel/glm-5.1` → `google\|github-copilot\|opencode\|vercel/gemini-3.1-pro`             |
 | **Dispatcher** | Todo orchestrator | `anthropic\|github-copilot\|opencode\|vercel/claude-sonnet-4-6` → `opencode-go\|vercel/kimi-k2.6` → `openai\|github-copilot\|opencode\|vercel/gpt-5.5` (medium) → `opencode-go\|vercel/minimax-m3` → `opencode-go\|vercel/minimax-m2.7` |
 
 ### Deep Specialists → GPT
 
 These agents are built for GPT's principle-driven style. Their prompts assume autonomous, goal-oriented execution. **Don't override to Claude.**
 
-| Agent | Role | Fallback Chain |
-|---|---|---|
-| **Architect** | Autonomous deep worker | `openai\|github-copilot\|venice\|opencode\|vercel/gpt-5.5` (medium) — single-entry chain, requires one of those providers. The craftsman. |
-| **Auditor** | Architecture consultant | `openai\|github-copilot\|opencode\|vercel/gpt-5.5` (high) → `google\|github-copilot\|opencode\|vercel/gemini-3.1-pro` (high) → `anthropic\|github-copilot\|opencode\|vercel/claude-opus-4-7` (max) → `opencode-go\|vercel/glm-5.1` |
-| **Validator** | Ruthless reviewer | `openai\|github-copilot\|opencode\|vercel/gpt-5.5` (xhigh) → `anthropic\|github-copilot\|opencode\|vercel/claude-opus-4-7` (max) → `google\|github-copilot\|opencode\|vercel/gemini-3.1-pro` (high) → `opencode-go\|vercel/glm-5.1` |
+| Agent         | Role                    | Fallback Chain                                                                                                                                                                                                                      |
+| ------------- | ----------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Architect** | Autonomous deep worker  | `openai\|github-copilot\|venice\|opencode\|vercel/gpt-5.5` (medium) — single-entry chain, requires one of those providers. The craftsman.                                                                                           |
+| **Auditor**   | Architecture consultant | `openai\|github-copilot\|opencode\|vercel/gpt-5.5` (high) → `google\|github-copilot\|opencode\|vercel/gemini-3.1-pro` (high) → `anthropic\|github-copilot\|opencode\|vercel/claude-opus-4-7` (max) → `opencode-go\|vercel/glm-5.1`  |
+| **Validator** | Ruthless reviewer       | `openai\|github-copilot\|opencode\|vercel/gpt-5.5` (xhigh) → `anthropic\|github-copilot\|opencode\|vercel/claude-opus-4-7` (max) → `google\|github-copilot\|opencode\|vercel/gemini-3.1-pro` (high) → `opencode-go\|vercel/glm-5.1` |
 
 ### Utility Runners → Speed over Intelligence
 
 These agents do grep, search, and retrieval. They intentionally use the fastest, cheapest models available. **Don't "upgrade" them to Opus** — that's hiring a senior engineer to file paperwork.
 
-| Agent | Role | Fallback Chain |
-|---|---|---|
-| **Scout** | Fast codebase grep | `openai/gpt-5.4-mini-fast` → `opencode-go/qwen3.5-plus` → `vercel/minimax-m2.7-highspeed` → `opencode-go\|vercel/minimax-m3` → `opencode-go\|vercel/minimax-m2.7` → `anthropic\|vercel/claude-haiku-4-5` → `openai\|vercel/gpt-5.4-nano` |
-| **Librarian** | Docs/code search | same as Scout |
-| **Visualizer** | Vision/screenshots | `openai\|opencode\|vercel/gpt-5.5` (medium) → `opencode-go\|vercel/kimi-k2.6` → `zai-coding-plan\|vercel/glm-4.6v` → `openai\|github-copilot\|opencode\|vercel/gpt-5-nano` |
-| **Implementer** | Category executor | `anthropic\|github-copilot\|opencode\|vercel/claude-sonnet-4-6` → `opencode-go\|vercel/kimi-k2.6` → `openai\|github-copilot\|opencode\|vercel/gpt-5.5` (medium) → `opencode-go\|vercel/minimax-m3` → `opencode-go\|vercel/minimax-m2.7` → `opencode/big-pickle` |
+| Agent           | Role               | Fallback Chain                                                                                                                                                                                                                                                  |
+| --------------- | ------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Scout**       | Fast codebase grep | `openai/gpt-5.4-mini-fast` → `opencode-go/qwen3.5-plus` → `vercel/minimax-m2.7-highspeed` → `opencode-go\|vercel/minimax-m3` → `opencode-go\|vercel/minimax-m2.7` → `anthropic\|vercel/claude-haiku-4-5` → `openai\|vercel/gpt-5.4-nano`                        |
+| **Librarian**   | Docs/code search   | same as Scout                                                                                                                                                                                                                                                   |
+| **Visualizer**  | Vision/screenshots | `openai\|opencode\|vercel/gpt-5.5` (medium) → `opencode-go\|vercel/kimi-k2.6` → `zai-coding-plan\|vercel/glm-4.6v` → `openai\|github-copilot\|opencode\|vercel/gpt-5-nano`                                                                                      |
+| **Implementer** | Category executor  | `anthropic\|github-copilot\|opencode\|vercel/claude-sonnet-4-6` → `opencode-go\|vercel/kimi-k2.6` → `openai\|github-copilot\|opencode\|vercel/gpt-5.5` (medium) → `opencode-go\|vercel/minimax-m3` → `opencode-go\|vercel/minimax-m2.7` → `opencode/big-pickle` |
 
 ---
 
@@ -250,34 +250,34 @@ These agents do grep, search, and retrieval. They intentionally use the fastest,
 
 Communicative, instruction-following, structured output. Best for agents that need to follow complex multi-step prompts.
 
-| Model                 | Strengths                                                                    |
-| --------------------- | ---------------------------------------------------------------------------- |
-| **Claude Opus 4.7**   | Best overall. Highest compliance with complex prompts. Default for Orchestrator. |
-| **Claude Sonnet 4.6** | Faster, cheaper. Good balance for everyday tasks.                            |
-| **Claude Haiku 4.5**  | Fast and cheap. Good for quick tasks and utility work.                       |
+| Model                 | Strengths                                                                                                                          |
+| --------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| **Claude Opus 4.7**   | Best overall. Highest compliance with complex prompts. Default for Orchestrator.                                                   |
+| **Claude Sonnet 4.6** | Faster, cheaper. Good balance for everyday tasks.                                                                                  |
+| **Claude Haiku 4.5**  | Fast and cheap. Good for quick tasks and utility work.                                                                             |
 | **Kimi K2.6 / K2.5**  | Behaves very similarly to Claude. Great all-rounder at lower cost; K2.6 is the current default fallback in the Orchestrator chain. |
-| **GLM 5**             | Claude-like behavior. Solid for orchestration tasks.                         |
+| **GLM 5**             | Claude-like behavior. Solid for orchestration tasks.                                                                               |
 
 ### GPT Family
 
 Principle-driven, explicit reasoning, deep technical capability. Best for agents that work autonomously on complex problems.
 
-| Model             | Strengths                                                                                       |
-| ----------------- | ----------------------------------------------------------------------------------------------- |
-| **GPT-5.5 Codex** | Deep coding powerhouse. Autonomous exploration. Still available for deep category and explicit overrides. |
+| Model             | Strengths                                                                                                                                              |
+| ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **GPT-5.5 Codex** | Deep coding powerhouse. Autonomous exploration. Still available for deep category and explicit overrides.                                              |
 | **GPT-5.5**       | High intelligence, strategic reasoning. Default for Auditor, Validator, and a key fallback for Planner / Dispatcher. Uses xhigh variant for Validator. |
-| **GPT-5.4 Mini**  | Fast + strong reasoning. Good for lightweight autonomous tasks. Default for quick category. |
-| **GPT-5-Nano**    | Ultra-cheap, fast. Good for simple utility tasks.                                               |
+| **GPT-5.4 Mini**  | Fast + strong reasoning. Good for lightweight autonomous tasks. Default for quick category.                                                            |
+| **GPT-5-Nano**    | Ultra-cheap, fast. Good for simple utility tasks.                                                                                                      |
 
 ### Other Models
 
-| Model                | Strengths                                                                                                    |
-| -------------------- | ------------------------------------------------------------------------------------------------------------ |
-| **Gemini 3.1 Pro**   | Excels at visual/frontend tasks. Different reasoning style. Default for `visual-engineering` and `artistry`. |
-| **Gemini 3 Flash**   | Fast. Good for doc search and light tasks.                                                                   |
-| **GPT-5.4 Mini Fast** | Default for Scout and Librarian agents. Blazing-fast reasoning-capable mini model. |
-| **MiniMax M3**       | Latest MiniMax flagship. Primary MiniMax fallback in OpenCode Go utility chains, ahead of M2.7. |
-| **MiniMax M2.7**     | Fast and smart. Used in OpenCode Go and OpenCode Zen utility fallback chains. |
+| Model                      | Strengths                                                                                                         |
+| -------------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| **Gemini 3.1 Pro**         | Excels at visual/frontend tasks. Different reasoning style. Default for `visual-engineering` and `artistry`.      |
+| **Gemini 3 Flash**         | Fast. Good for doc search and light tasks.                                                                        |
+| **GPT-5.4 Mini Fast**      | Default for Scout and Librarian agents. Blazing-fast reasoning-capable mini model.                                |
+| **MiniMax M3**             | Latest MiniMax flagship. Primary MiniMax fallback in OpenCode Go utility chains, ahead of M2.7.                   |
+| **MiniMax M2.7**           | Fast and smart. Used in OpenCode Go and OpenCode Zen utility fallback chains.                                     |
 | **MiniMax M2.7 Highspeed** | High-speed OpenCode catalog entry used in utility fallback chains that prefer the fastest available MiniMax path. |
 
 ### OpenCode Go
@@ -286,13 +286,13 @@ A premium subscription tier ($10/month) that provides reliable access to Chinese
 
 **Available Models:**
 
-| Model                    | Use Case                                                              |
-| ------------------------ | --------------------------------------------------------------------- |
-| **opencode-go/kimi-k2.6** | Vision-capable, Claude-like reasoning. Used by Orchestrator, Dispatcher, Implementer, Visualizer. |
-| **opencode-go/glm-5.1**     | Text-only orchestration model. Used by Auditor, Planner, Critic, Validator.                           |
-| **opencode-go/minimax-m3** | Latest MiniMax flagship on OpenCode Go. Primary MiniMax fallback for Dispatcher, Implementer, Scout and Librarian, ahead of M2.7. |
-| **opencode-go/minimax-m2.7** | Ultra-cheap, fast responses. Used by Dispatcher, Implementer, Scout and Librarian fallbacks for utility work. |
-| **opencode-go/qwen3.5-plus** | Qwen coding model used as the first OpenCode Go utility fallback for Scout and Librarian when GPT-5.4 Mini Fast is unavailable. |
+| Model                        | Use Case                                                                                                                          |
+| ---------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| **opencode-go/kimi-k2.6**    | Vision-capable, Claude-like reasoning. Used by Orchestrator, Dispatcher, Implementer, Visualizer.                                 |
+| **opencode-go/glm-5.1**      | Text-only orchestration model. Used by Auditor, Planner, Critic, Validator.                                                       |
+| **opencode-go/minimax-m3**   | Latest MiniMax flagship on OpenCode Go. Primary MiniMax fallback for Dispatcher, Implementer, Scout and Librarian, ahead of M2.7. |
+| **opencode-go/minimax-m2.7** | Ultra-cheap, fast responses. Used by Dispatcher, Implementer, Scout and Librarian fallbacks for utility work.                     |
+| **opencode-go/qwen3.5-plus** | Qwen coding model used as the first OpenCode Go utility fallback for Scout and Librarian when GPT-5.4 Mini Fast is unavailable.   |
 
 **When It Gets Used:**
 
@@ -314,16 +314,16 @@ You don't need to configure them. The system includes them so it degrades gracef
 
 When agents delegate work, they don't pick a model name — they pick a **category**. The category maps to the right model automatically.
 
-| Category | Used For | Default Model | Fallback Chain |
-|---|---|---|---|
-| `visual-engineering` | Frontend, UI, CSS, design | `google/gemini-3.1-pro` (high) | Gemini → `zai-coding-plan/glm-5` → `claude-opus-4-7` (max) → `opencode-go/glm-5.1` → `kimi-for-coding/k2p5` |
-| `artistry` | Creative, novel approaches | `google/gemini-3.1-pro` (high) | Gemini → `claude-opus-4-7` (max) → `gpt-5.5` |
-| `ultrabrain` | Maximum reasoning needed | `openai/gpt-5.5` (xhigh) | GPT-5.5 xhigh → `gemini-3.1-pro` (high) → `claude-opus-4-7` (max) → `opencode-go/glm-5.1` |
-| `deep` | Deep coding, complex logic | `openai/gpt-5.5` (medium) | GPT-5.5 → `claude-opus-4-7` (max) → `gemini-3.1-pro` (high) |
-| `quick` | Simple, fast tasks | `openai/gpt-5.4-mini` | GPT-5.4-mini → `anthropic\|github-copilot\|vercel/claude-haiku-4-5` → `gemini-3-flash` → `opencode-go/minimax-m3` → `opencode-go/minimax-m2.7` → `opencode/gpt-5-nano` |
-| `unspecified-high` | General complex work | `anthropic/claude-opus-4-7` (max) | Opus → `gpt-5.5` (high) → `zai-coding-plan/glm-5` → `kimi-for-coding/k2p5` → `opencode-go/glm-5.1` → `opencode/kimi-k2.5` → `moonshotai/kimi-k2.5` |
-| `unspecified-low` | General standard work | `anthropic/claude-sonnet-4-6` | Sonnet → `gpt-5.5-codex` (medium) → `opencode-go/kimi-k2.6` → `google/gemini-3-flash` → `opencode-go/minimax-m3` → `opencode-go/minimax-m2.7` |
-| `writing` | Text, docs, prose | `kimi-for-coding/k2p5` | `gemini-3-flash` → `opencode-go/kimi-k2.6` → `claude-sonnet-4-6` → `opencode-go/minimax-m3` → `opencode-go/minimax-m2.7` |
+| Category             | Used For                   | Default Model                     | Fallback Chain                                                                                                                                                         |
+| -------------------- | -------------------------- | --------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `visual-engineering` | Frontend, UI, CSS, design  | `google/gemini-3.1-pro` (high)    | Gemini → `zai-coding-plan/glm-5` → `claude-opus-4-7` (max) → `opencode-go/glm-5.1` → `kimi-for-coding/k2p5`                                                            |
+| `artistry`           | Creative, novel approaches | `google/gemini-3.1-pro` (high)    | Gemini → `claude-opus-4-7` (max) → `gpt-5.5`                                                                                                                           |
+| `ultrabrain`         | Maximum reasoning needed   | `openai/gpt-5.5` (xhigh)          | GPT-5.5 xhigh → `gemini-3.1-pro` (high) → `claude-opus-4-7` (max) → `opencode-go/glm-5.1`                                                                              |
+| `deep`               | Deep coding, complex logic | `openai/gpt-5.5` (medium)         | GPT-5.5 → `claude-opus-4-7` (max) → `gemini-3.1-pro` (high)                                                                                                            |
+| `quick`              | Simple, fast tasks         | `openai/gpt-5.4-mini`             | GPT-5.4-mini → `anthropic\|github-copilot\|vercel/claude-haiku-4-5` → `gemini-3-flash` → `opencode-go/minimax-m3` → `opencode-go/minimax-m2.7` → `opencode/gpt-5-nano` |
+| `unspecified-high`   | General complex work       | `anthropic/claude-opus-4-7` (max) | Opus → `gpt-5.5` (high) → `zai-coding-plan/glm-5` → `kimi-for-coding/k2p5` → `opencode-go/glm-5.1` → `opencode/kimi-k2.5` → `moonshotai/kimi-k2.5`                     |
+| `unspecified-low`    | General standard work      | `anthropic/claude-sonnet-4-6`     | Sonnet → `gpt-5.5-codex` (medium) → `opencode-go/kimi-k2.6` → `google/gemini-3-flash` → `opencode-go/minimax-m3` → `opencode-go/minimax-m2.7`                          |
+| `writing`            | Text, docs, prose          | `kimi-for-coding/k2p5`            | `gemini-3-flash` → `opencode-go/kimi-k2.6` → `claude-sonnet-4-6` → `opencode-go/minimax-m3` → `opencode-go/minimax-m2.7`                                               |
 
 See the [Orchestration System Guide](./orchestration.md) for how agents dispatch tasks to categories.
 
@@ -339,7 +339,7 @@ See the [Orchestration System Guide](./orchestration.md) for how agents dispatch
 
 ```jsonc
 {
-  "$schema": "https://raw.githubusercontent.com/code-yeongyu/oh-my-openagent/dev/assets/oh-my-opencode.schema.json",
+  "$schema": "https://raw.github.com/SPRIME01/oh-my-openagent/dev/assets/oh-my-opencode.schema.json",
 
   "agents": {
     // Orchestrator: Kimi K2.6 is the top alternative to Claude for orchestration
@@ -366,7 +366,7 @@ See the [Orchestration System Guide](./orchestration.md) for how agents dispatch
   },
 
   "categories": {
-    "visual-engineering": { "model": "opencode-go/qwen3.6-plus" },  // Qwen as Gemini alt
+    "visual-engineering": { "model": "opencode-go/qwen3.6-plus" }, // Qwen as Gemini alt
     "deep": { "model": "openai/gpt-5.5", "variant": "medium" },
     "ultrabrain": { "model": "openai/gpt-5.5", "variant": "xhigh" },
     "quick": { "model": "openai/gpt-5.4-mini" },
@@ -399,9 +399,15 @@ Highest quality, highest cost. No surprises.
     "auditor": { "model": "openai/gpt-5.5", "variant": "high" },
   },
   "categories": {
-    "visual-engineering": { "model": "google/gemini-3.1-pro", "variant": "high" },
+    "visual-engineering": {
+      "model": "google/gemini-3.1-pro",
+      "variant": "high",
+    },
     "deep": { "model": "openai/gpt-5.5", "variant": "medium" },
-    "unspecified-high": { "model": "anthropic/claude-opus-4-7", "variant": "max" },
+    "unspecified-high": {
+      "model": "anthropic/claude-opus-4-7",
+      "variant": "max",
+    },
   },
 }
 ```
@@ -416,13 +422,13 @@ Cheapest full-stack path. Architect won't activate — accept that trade-off.
     "orchestrator": { "model": "opencode-go/kimi-k2.6" },
     "dispatcher": { "model": "opencode-go/kimi-k2.6" },
     // Omit architect entirely; it needs GPT.
-    "auditor": { "model": "opencode-go/glm-5.1" },  // Degraded but functional
+    "auditor": { "model": "opencode-go/glm-5.1" }, // Degraded but functional
     "scout": { "model": "opencode-go/qwen3.5-plus" },
     "librarian": { "model": "opencode-go/qwen3.5-plus" },
   },
   "categories": {
     "visual-engineering": { "model": "opencode-go/qwen3.6-plus" },
-    "deep": { "model": "opencode-go/kimi-k2.6" },  // Not ideal — Kimi isn't GPT, but best available
+    "deep": { "model": "opencode-go/kimi-k2.6" }, // Not ideal — Kimi isn't GPT, but best available
     "unspecified-high": { "model": "opencode-go/kimi-k2.6" },
     "unspecified-low": { "model": "opencode-go/kimi-k2.6" },
     "quick": { "model": "opencode-go/minimax-m2.7" },

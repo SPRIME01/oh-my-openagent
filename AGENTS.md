@@ -92,22 +92,22 @@ pluginModule.server(input, options)   # serverPlugin() in src/testing/create-plu
 
 12 wired in [`src/plugin-interface.ts`](file:///Users/yeongyu/local-workspaces/omo/src/plugin-interface.ts) + 2 wired directly in [`src/testing/create-plugin-module.ts`](file:///Users/yeongyu/local-workspaces/omo/src/testing/create-plugin-module.ts) (`experimental.session.compacting` + `experimental.compaction.autocontinue`).
 
-| Handler | OpenCode Hook | Purpose |
-|---------|---------------|---------|
-| `config` | `config` | 6-phase pipeline: provider → plugin-components → agents → tools → MCPs → commands |
-| `tool` | `tool` | 20–39 registered tools (config-gated: team-mode +12, task system +4, hashline +1, interactive_bash +1, look_at +1) |
-| `tool.definition` | `tool.definition` | Per-tool definition transform (applies `todo-description-override`) |
-| `chat.message` | `chat.message` | First-message variant, session setup, keyword detection (ultrawork/search/analyze/team) |
-| `chat.params` | `chat.params` | Anthropic effort, think mode, runtime fallback override |
-| `chat.headers` | `chat.headers` | Copilot `x-initiator` header injection |
-| `command.execute.before` | `command.execute.before` | Pre-command guards (slash-command interception, etc.) |
-| `event` | `event` | Session lifecycle (created/deleted/idle/error), openclaw dispatch, runtime fallback |
-| `tool.execute.before` | `tool.execute.before` | Pre-tool guards (write-existing-guard, label-truncator, rules-injector, prometheus-md-only, …) |
-| `tool.execute.after` | `tool.execute.after` | Post-tool hooks (output truncator, comment-checker, hashline read-enhancer, json-error-recovery, …) |
-| `experimental.chat.messages.transform` | `experimental.chat.messages.transform` | Context injection, thinking-block validation, tool-pair validation, keyword detection |
-| `experimental.chat.system.transform` | `experimental.chat.system.transform` | System-message-level transforms |
-| `experimental.session.compacting` | `experimental.session.compacting` | Context + todo preservation across compaction |
-| `experimental.compaction.autocontinue` | `experimental.compaction.autocontinue` | Auto-resume after compaction completes |
+| Handler                                | OpenCode Hook                          | Purpose                                                                                                            |
+| -------------------------------------- | -------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| `config`                               | `config`                               | 6-phase pipeline: provider → plugin-components → agents → tools → MCPs → commands                                  |
+| `tool`                                 | `tool`                                 | 20–39 registered tools (config-gated: team-mode +12, task system +4, hashline +1, interactive_bash +1, look_at +1) |
+| `tool.definition`                      | `tool.definition`                      | Per-tool definition transform (applies `todo-description-override`)                                                |
+| `chat.message`                         | `chat.message`                         | First-message variant, session setup, keyword detection (ultrawork/search/analyze/team)                            |
+| `chat.params`                          | `chat.params`                          | Anthropic effort, think mode, runtime fallback override                                                            |
+| `chat.headers`                         | `chat.headers`                         | Copilot `x-initiator` header injection                                                                             |
+| `command.execute.before`               | `command.execute.before`               | Pre-command guards (slash-command interception, etc.)                                                              |
+| `event`                                | `event`                                | Session lifecycle (created/deleted/idle/error), openclaw dispatch, runtime fallback                                |
+| `tool.execute.before`                  | `tool.execute.before`                  | Pre-tool guards (write-existing-guard, label-truncator, rules-injector, prometheus-md-only, …)                     |
+| `tool.execute.after`                   | `tool.execute.after`                   | Post-tool hooks (output truncator, comment-checker, hashline read-enhancer, json-error-recovery, …)                |
+| `experimental.chat.messages.transform` | `experimental.chat.messages.transform` | Context injection, thinking-block validation, tool-pair validation, keyword detection                              |
+| `experimental.chat.system.transform`   | `experimental.chat.system.transform`   | System-message-level transforms                                                                                    |
+| `experimental.session.compacting`      | `experimental.session.compacting`      | Context + todo preservation across compaction                                                                      |
+| `experimental.compaction.autocontinue` | `experimental.compaction.autocontinue` | Auto-resume after compaction completes                                                                             |
 
 ## TOOL CATALOG (config-gated)
 
@@ -128,22 +128,23 @@ Full schema in [`src/config/schema/team-mode.ts`](file:///Users/yeongyu/local-wo
   "team_mode": {
     "enabled": true,
     "tmux_visualization": false,
-    "max_parallel_members": 4,            // 1..8
-    "max_members": 8,                     // 1..8 hard cap
+    "max_parallel_members": 4, // 1..8
+    "max_members": 8, // 1..8 hard cap
     "max_messages_per_run": 10000,
     "max_wall_clock_minutes": 120,
     "max_member_turns": 500,
-    "base_dir": null,                     // override default ~/.omo/teams or <project>/.omo/teams
-    "message_payload_max_bytes": 32768,   // ≥1024
+    "base_dir": null, // override default ~/.omo/teams or <project>/.omo/teams
+    "message_payload_max_bytes": 32768, // ≥1024
     "recipient_unread_max_bytes": 262144, // ≥1024
-    "mailbox_poll_interval_ms": 3000      // ≥500
-  }
+    "mailbox_poll_interval_ms": 3000, // ≥500
+  },
 }
 ```
 
 Teams live as directories under `~/.omo/teams/{name}/config.json` (user) or `<project>/.omo/teams/{name}/config.json` (project; project beats user on collisions). Members declared as `kind: "subagent_type"` (direct agent) or `kind: "category"` (routed through `implementer`).
 
 **Member eligibility** (from [`AGENT_ELIGIBILITY_REGISTRY`](file:///Users/yeongyu/local-workspaces/omo/src/features/team-mode/types.ts)):
+
 - `eligible`: orchestrator, dispatcher, implementer
 - `conditional`: architect (lacks `teammate: "allow"` permission by default — apply D-36 in `tool-config-handler.ts` or use `subagent_type: "orchestrator"` instead)
 - `hard-reject`: auditor, librarian, scout, visualizer, critic, validator, planner (rejected at parse — use `task`/delegate-task)
@@ -184,36 +185,36 @@ Defaults                   (Zod safeParse fills omitted fields)
 - `mcp_env_allowlist`: **user-only** for security; walked configs cannot extend it
 - `migrateConfigFile()` rewrites legacy keys (idempotent via `_migrations` tracking + timestamped backups)
 
-Schema autocomplete: `"$schema": "https://raw.githubusercontent.com/code-yeongyu/oh-my-openagent/dev/assets/oh-my-opencode.schema.json"`
+Schema autocomplete: `"$schema": "https://raw.github.com/SPRIME01/oh-my-openagent/dev/assets/oh-my-opencode.schema.json"`
 
 ## THREE-TIER MCP SYSTEM
 
-| Tier | Source | Loader | Mechanism |
-|------|--------|--------|-----------|
-| 1. Built-in | `src/mcp/` | `createBuiltinMcps()` | 3 remote HTTP + 2 local stdio MCPs (`lsp`, `ast_grep`) |
-| 2. Claude Code | `.mcp.json` (project + user) | `claude-code-mcp-loader` | `${VAR}` env expansion (allowlist via `mcp_env_allowlist`) |
-| 3. Skill-embedded | SKILL.md YAML frontmatter | `SkillMcpManager` (per-session) | stdio + HTTP, OAuth 2.0 + PKCE + DCR step-up |
+| Tier              | Source                       | Loader                          | Mechanism                                                  |
+| ----------------- | ---------------------------- | ------------------------------- | ---------------------------------------------------------- |
+| 1. Built-in       | `src/mcp/`                   | `createBuiltinMcps()`           | 3 remote HTTP + 2 local stdio MCPs (`lsp`, `ast_grep`)     |
+| 2. Claude Code    | `.mcp.json` (project + user) | `claude-code-mcp-loader`        | `${VAR}` env expansion (allowlist via `mcp_env_allowlist`) |
+| 3. Skill-embedded | SKILL.md YAML frontmatter    | `SkillMcpManager` (per-session) | stdio + HTTP, OAuth 2.0 + PKCE + DCR step-up               |
 
 ## WHERE TO LOOK
 
-| Task | Location | Notes |
-|------|----------|-------|
-| Add new agent | `src/agents/` + `src/agents/builtin-agents/` | `createXXXAgent` factory + `mode: "primary" \| "subagent" \| "all"` |
-| Add new hook | `src/hooks/{name}/` + register in `src/plugin/hooks/create-*-hooks.ts` | Pick the right tier (Session/ToolGuard/Transform/Continuation/Skill) |
-| Add new tool | `src/tools/{name}/` + register in `src/plugin/tool-registry.ts` | Factory `createXXXTool` (most) or direct `ToolDefinition` (interactive_bash) |
-| Add new feature module | `src/features/{name}/` | Standalone module wired into `plugin/` layer |
-| Add new MCP (tier 1) | `src/mcp/` + register in `createBuiltinMcps()` | Remote HTTP or local stdio |
-| Add new built-in skill | `src/features/builtin-skills/skills/{name}.ts` + register in `skills.ts` | Implement `BuiltinSkill` interface |
-| Add new command | `src/features/builtin-commands/` | Templates in `templates/` |
-| Modify ultrawork prompts | `packages/prompts-core/prompts/ultrawork/*.md` | `src/hooks/keyword-detector/ultrawork/*.ts` are loader shims; keep `index.ts` and `source-detector.ts` routing stable |
-| Add new CLI subcommand | `src/cli/cli-program.ts` | Commander.js subcommand |
-| Add new doctor check | `src/cli/doctor/checks/` | Register in `checks/index.ts` |
-| Modify config schema | `src/config/schema/` + add to `OhMyOpenCodeConfigSchema` | Zod v4; auto-included in `assets/oh-my-opencode.schema.json` after `bun run build:schema` |
-| Add new category | `src/tools/delegate-task/constants.ts` | `DEFAULT_CATEGORIES` + `CATEGORY_MODEL_REQUIREMENTS` |
-| Add new team-mode tool | `src/features/team-mode/tools/` + register in `src/plugin/tool-registry.ts` `teamModeToolsRecord` | Gated on `team_mode.enabled` |
-| Reactive provider error recovery | `src/hooks/runtime-fallback/` | Distinct from `model-fallback` (proactive, chat.params) |
-| External notifications | `src/openclaw/` | Bidirectional: outbound (event → HTTP/shell), inbound (Discord/Telegram daemon → tmux send-keys) |
-| Skill-embedded MCP | `src/features/skill-mcp-manager/` | Tier-3 MCPs (per-session, stdio + HTTP) |
+| Task                             | Location                                                                                          | Notes                                                                                                                 |
+| -------------------------------- | ------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| Add new agent                    | `src/agents/` + `src/agents/builtin-agents/`                                                      | `createXXXAgent` factory + `mode: "primary" \| "subagent" \| "all"`                                                   |
+| Add new hook                     | `src/hooks/{name}/` + register in `src/plugin/hooks/create-*-hooks.ts`                            | Pick the right tier (Session/ToolGuard/Transform/Continuation/Skill)                                                  |
+| Add new tool                     | `src/tools/{name}/` + register in `src/plugin/tool-registry.ts`                                   | Factory `createXXXTool` (most) or direct `ToolDefinition` (interactive_bash)                                          |
+| Add new feature module           | `src/features/{name}/`                                                                            | Standalone module wired into `plugin/` layer                                                                          |
+| Add new MCP (tier 1)             | `src/mcp/` + register in `createBuiltinMcps()`                                                    | Remote HTTP or local stdio                                                                                            |
+| Add new built-in skill           | `src/features/builtin-skills/skills/{name}.ts` + register in `skills.ts`                          | Implement `BuiltinSkill` interface                                                                                    |
+| Add new command                  | `src/features/builtin-commands/`                                                                  | Templates in `templates/`                                                                                             |
+| Modify ultrawork prompts         | `packages/prompts-core/prompts/ultrawork/*.md`                                                    | `src/hooks/keyword-detector/ultrawork/*.ts` are loader shims; keep `index.ts` and `source-detector.ts` routing stable |
+| Add new CLI subcommand           | `src/cli/cli-program.ts`                                                                          | Commander.js subcommand                                                                                               |
+| Add new doctor check             | `src/cli/doctor/checks/`                                                                          | Register in `checks/index.ts`                                                                                         |
+| Modify config schema             | `src/config/schema/` + add to `OhMyOpenCodeConfigSchema`                                          | Zod v4; auto-included in `assets/oh-my-opencode.schema.json` after `bun run build:schema`                             |
+| Add new category                 | `src/tools/delegate-task/constants.ts`                                                            | `DEFAULT_CATEGORIES` + `CATEGORY_MODEL_REQUIREMENTS`                                                                  |
+| Add new team-mode tool           | `src/features/team-mode/tools/` + register in `src/plugin/tool-registry.ts` `teamModeToolsRecord` | Gated on `team_mode.enabled`                                                                                          |
+| Reactive provider error recovery | `src/hooks/runtime-fallback/`                                                                     | Distinct from `model-fallback` (proactive, chat.params)                                                               |
+| External notifications           | `src/openclaw/`                                                                                   | Bidirectional: outbound (event → HTTP/shell), inbound (Discord/Telegram daemon → tmux send-keys)                      |
+| Skill-embedded MCP               | `src/features/skill-mcp-manager/`                                                                 | Tier-3 MCPs (per-session, stdio + HTTP)                                                                               |
 
 ## ARCHITECTURE INVARIANTS
 
@@ -285,17 +286,17 @@ bunx oh-my-opencode mcp-oauth login <server-url>  # Tier-3 MCP OAuth (PKCE + DCR
 
 ## CI/CD
 
-| Workflow | Trigger | Purpose |
-|----------|---------|---------|
-| `ci.yml` | push/PR to master/dev | Tests, typecheck, build, codex-compatibility (`bun run test:codex`, ubuntu/macos/windows), auto-commit schema on master push, draft "next" release on dev push (blocks master-targeting PRs) |
-| `publish.yml` | manual dispatch | Test, typecheck, preflight-trust (OIDC verify 24 packages), dual npm publish (`oh-my-opencode` + `oh-my-openagent`) + `lazycodex` npm alias (`publish_lazycodex`, default on) + automatic Codex marketplace sync to `code-yeongyu/lazycodex` on every **stable** release (no toggle; gated on empty `dist_tag`, needs `LAZYCODEX_SYNC_TOKEN`), platform binaries, GitHub release, merge to master |
-| `publish-platform.yml` | called by publish.yml | 11 platform binaries via `bun compile` (darwin/linux/windows) |
-| `sisyphus-agent.yml` | @mention or manual dispatch | AI agent handles issues/PRs |
-| `refresh-model-capabilities.yml` | weekly cron / dispatch | Refresh model capabilities from models.dev API |
-| `cla.yml` | issue_comment / PR | CLA assistant for contributors |
-| `lint-workflows.yml` | push/PR touching `.github/workflows/**` | actionlint only (`shellcheck=""` disables shellcheck) |
-| `web-ci.yml` | push/PR to master/dev touching `packages/web/**`, `docs/**`, or the workflow file itself | format-check, lint, type-check, next build, opennextjs-cloudflare build |
-| `web-deploy.yml` | push to master/dev touching `packages/web/**`, `docs/**`, or the workflow file itself, OR manual dispatch | Cloudflare Workers deploy via `cloudflare/wrangler-action@v3` (requires `CLOUDFLARE_API_TOKEN` + `CLOUDFLARE_ACCOUNT_ID` secrets) |
+| Workflow                         | Trigger                                                                                                   | Purpose                                                                                                                                                                                                                                                                                                                                                                                           |
+| -------------------------------- | --------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `ci.yml`                         | push/PR to master/dev                                                                                     | Tests, typecheck, build, codex-compatibility (`bun run test:codex`, ubuntu/macos/windows), auto-commit schema on master push, draft "next" release on dev push (blocks master-targeting PRs)                                                                                                                                                                                                      |
+| `publish.yml`                    | manual dispatch                                                                                           | Test, typecheck, preflight-trust (OIDC verify 24 packages), dual npm publish (`oh-my-opencode` + `oh-my-openagent`) + `lazycodex` npm alias (`publish_lazycodex`, default on) + automatic Codex marketplace sync to `code-yeongyu/lazycodex` on every **stable** release (no toggle; gated on empty `dist_tag`, needs `LAZYCODEX_SYNC_TOKEN`), platform binaries, GitHub release, merge to master |
+| `publish-platform.yml`           | called by publish.yml                                                                                     | 11 platform binaries via `bun compile` (darwin/linux/windows)                                                                                                                                                                                                                                                                                                                                     |
+| `sisyphus-agent.yml`             | @mention or manual dispatch                                                                               | AI agent handles issues/PRs                                                                                                                                                                                                                                                                                                                                                                       |
+| `refresh-model-capabilities.yml` | weekly cron / dispatch                                                                                    | Refresh model capabilities from models.dev API                                                                                                                                                                                                                                                                                                                                                    |
+| `cla.yml`                        | issue_comment / PR                                                                                        | CLA assistant for contributors                                                                                                                                                                                                                                                                                                                                                                    |
+| `lint-workflows.yml`             | push/PR touching `.github/workflows/**`                                                                   | actionlint only (`shellcheck=""` disables shellcheck)                                                                                                                                                                                                                                                                                                                                             |
+| `web-ci.yml`                     | push/PR to master/dev touching `packages/web/**`, `docs/**`, or the workflow file itself                  | format-check, lint, type-check, next build, opennextjs-cloudflare build                                                                                                                                                                                                                                                                                                                           |
+| `web-deploy.yml`                 | push to master/dev touching `packages/web/**`, `docs/**`, or the workflow file itself, OR manual dispatch | Cloudflare Workers deploy via `cloudflare/wrangler-action@v3` (requires `CLOUDFLARE_API_TOKEN` + `CLOUDFLARE_ACCOUNT_ID` secrets)                                                                                                                                                                                                                                                                 |
 
 ## PR MERGE POLICY
 
