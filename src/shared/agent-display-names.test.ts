@@ -2,222 +2,143 @@ import { describe, it, expect } from "bun:test"
 import { AGENT_DISPLAY_NAMES, getAgentConfigKey, getAgentDisplayName, getAgentListDisplayName, normalizeAgentForPrompt, normalizeAgentForPromptKey, stripAgentListSortPrefix } from "./agent-display-names"
 
 describe("getAgentDisplayName", () => {
-  it("returns display name for lowercase config key (new format)", () => {
-    // given config key "sisyphus"
+  it("returns ergonomic display name for canonical config key", () => {
+    // given canonical config key "orchestrator"
+    const configKey = "orchestrator"
+
+    // when getAgentDisplayName called
+    const result = getAgentDisplayName(configKey)
+
+    // then returns "Orchestrator"
+    expect(result).toBe("Orchestrator")
+  })
+
+  it("returns legacy display name for legacy config key (backward compat)", () => {
+    // given legacy config key "sisyphus"
     const configKey = "sisyphus"
 
     // when getAgentDisplayName called
     const result = getAgentDisplayName(configKey)
 
-    // then returns "Sisyphus - ultraworker"
+    // then returns "Sisyphus - ultraworker" (legacy display name)
     expect(result).toBe("Sisyphus - ultraworker")
   })
 
-  it("returns display name for uppercase config key (old format - case-insensitive)", () => {
-    // given config key "Sisyphus" (old format)
-    const configKey = "Sisyphus"
+  it("returns display name for all canonical IDs", () => {
+    // given canonical IDs
+    const cases: Record<string, string> = {
+      orchestrator: "Orchestrator",
+      architect: "Architect",
+      planner: "Planner",
+      dispatcher: "Dispatcher",
+      implementer: "Implementer",
+      auditor: "Auditor",
+      librarian: "Librarian",
+      scout: "Scout",
+      critic: "Critic",
+      validator: "Validator",
+      visualizer: "Visualizer",
+    }
 
-    // when getAgentDisplayName called
-    const result = getAgentDisplayName(configKey)
-
-    // then returns "Sisyphus - ultraworker" (case-insensitive lookup)
-    expect(result).toBe("Sisyphus - ultraworker")
+    // when/then
+    for (const [key, expected] of Object.entries(cases)) {
+      expect(getAgentDisplayName(key)).toBe(expected)
+    }
   })
 
   it("returns original key for unknown agents (fallback)", () => {
-    // given config key "custom-agent"
-    const configKey = "custom-agent"
-
-    // when getAgentDisplayName called
-    const result = getAgentDisplayName(configKey)
-
-    // then returns "custom-agent" (original key unchanged)
-    expect(result).toBe("custom-agent")
-  })
-
-  it("returns display name for atlas", () => {
-    // given config key "atlas"
-    const configKey = "atlas"
-
-    // when getAgentDisplayName called
-    const result = getAgentDisplayName(configKey)
-
-     // then returns "Atlas - Plan Executor"
-    expect(result).toBe("Atlas - Plan Executor")
-  })
-
-  it("returns display name for prometheus", () => {
-    // given config key "prometheus"
-    const configKey = "prometheus"
-
-    // when getAgentDisplayName called
-    const result = getAgentDisplayName(configKey)
-
-    // then returns "Prometheus - Plan Builder"
-    expect(result).toBe("Prometheus - Plan Builder")
-  })
-
-  it("returns display name for sisyphus-junior", () => {
-    // given config key "sisyphus-junior"
-    const configKey = "sisyphus-junior"
-
-    // when getAgentDisplayName called
-    const result = getAgentDisplayName(configKey)
-
-    // then returns "Sisyphus-Junior"
-    expect(result).toBe("Sisyphus-Junior")
-  })
-
-  it("returns display name for metis", () => {
-    // given config key "metis"
-    const configKey = "metis"
-
-    // when getAgentDisplayName called
-    const result = getAgentDisplayName(configKey)
-
-    // then returns "Metis - Plan Consultant"
-    expect(result).toBe("Metis - Plan Consultant")
-  })
-
-  it("returns display name for momus", () => {
-    // given config key "momus"
-    const configKey = "momus"
-
-    // when getAgentDisplayName called
-    const result = getAgentDisplayName(configKey)
-
-     // then returns "Momus - Plan Critic"
-    expect(result).toBe("Momus - Plan Critic")
-  })
-
-  it("returns display name for oracle", () => {
-    // given config key "oracle"
-    const configKey = "oracle"
-
-    // when getAgentDisplayName called
-    const result = getAgentDisplayName(configKey)
-
-    // then returns "oracle"
-    expect(result).toBe("oracle")
-  })
-
-  it("returns display name for librarian", () => {
-    // given config key "librarian"
-    const configKey = "librarian"
-
-    // when getAgentDisplayName called
-    const result = getAgentDisplayName(configKey)
-
-    // then returns "librarian"
-    expect(result).toBe("librarian")
-  })
-
-  it("returns display name for explore", () => {
-    // given config key "explore"
-    const configKey = "explore"
-
-    // when getAgentDisplayName called
-    const result = getAgentDisplayName(configKey)
-
-    // then returns "explore"
-    expect(result).toBe("explore")
-  })
-
-  it("returns display name for multimodal-looker", () => {
-    // given config key "multimodal-looker"
-    const configKey = "multimodal-looker"
-
-    // when getAgentDisplayName called
-    const result = getAgentDisplayName(configKey)
-
-    // then returns "multimodal-looker"
-    expect(result).toBe("multimodal-looker")
+    expect(getAgentDisplayName("custom-agent")).toBe("custom-agent")
   })
 
   it("preserves CJK display-name overrides verbatim", () => {
-    expect(getAgentDisplayName("sisyphus", { sisyphus: { displayName: "Sisyphus - 主脑" } })).toBe("Sisyphus - 主脑")
-    expect(getAgentDisplayName("hephaestus", { hephaestus: { displayName: "헤파이스토스" } })).toBe("헤파이스토스")
-    expect(getAgentDisplayName("atlas", { atlas: { displayName: "アトラス" } })).toBe("アトラス")
+    expect(getAgentDisplayName("orchestrator", { orchestrator: { displayName: "Orchestrator - 主脑" } })).toBe("Orchestrator - 主脑")
+    expect(getAgentDisplayName("architect", { architect: { displayName: "아키텍트" } })).toBe("아키텍트")
+    expect(getAgentDisplayName("dispatcher", { dispatcher: { displayName: "ディスパッチャー" } })).toBe("ディスパッチャー")
   })
 })
 
 describe("getAgentConfigKey", () => {
-  it("resolves display name to config key", () => {
-    // given display name "Sisyphus - ultraworker"
-    // when getAgentConfigKey called
-    // then returns "sisyphus"
-    expect(getAgentConfigKey("Sisyphus - ultraworker")).toBe("sisyphus")
+  it("resolves canonical display name to canonical config key", () => {
+    // given ergonomic display name "Orchestrator"
+    // when/then
+    expect(getAgentConfigKey("Orchestrator")).toBe("orchestrator")
+    expect(getAgentConfigKey("Auditor")).toBe("auditor")
+    expect(getAgentConfigKey("Scout")).toBe("scout")
+  })
+
+  it("resolves legacy display names to canonical config keys", () => {
+    // given legacy display names
+    // when/then each resolves to its canonical config key
+    expect(getAgentConfigKey("Sisyphus - ultraworker")).toBe("orchestrator")
+    expect(getAgentConfigKey("Hephaestus - Deep Agent")).toBe("architect")
+    expect(getAgentConfigKey("Prometheus - Plan Builder")).toBe("planner")
+    expect(getAgentConfigKey("Atlas - Plan Executor")).toBe("dispatcher")
+    expect(getAgentConfigKey("Sisyphus-Junior")).toBe("implementer")
+    expect(getAgentConfigKey("Metis - Plan Consultant")).toBe("critic")
+    expect(getAgentConfigKey("Momus - Plan Critic")).toBe("validator")
+  })
+
+  it("resolves legacy config keys to canonical config keys", () => {
+    expect(getAgentConfigKey("sisyphus")).toBe("orchestrator")
+    expect(getAgentConfigKey("hephaestus")).toBe("architect")
+    expect(getAgentConfigKey("prometheus")).toBe("planner")
+    expect(getAgentConfigKey("atlas")).toBe("dispatcher")
+    expect(getAgentConfigKey("sisyphus-junior")).toBe("implementer")
+    expect(getAgentConfigKey("oracle")).toBe("auditor")
+    expect(getAgentConfigKey("explore")).toBe("scout")
+    expect(getAgentConfigKey("metis")).toBe("critic")
+    expect(getAgentConfigKey("momus")).toBe("validator")
+    expect(getAgentConfigKey("multimodal-looker")).toBe("visualizer")
+  })
+
+  it("identity-maps librarian (not renamed)", () => {
+    expect(getAgentConfigKey("librarian")).toBe("librarian")
+    expect(getAgentConfigKey("Librarian")).toBe("librarian")
   })
 
   it("resolves display name case-insensitively", () => {
-    // given display name in different case
-    // when getAgentConfigKey called
-    // then returns "atlas"
-    expect(getAgentConfigKey("atlas - plan executor")).toBe("atlas")
+    expect(getAgentConfigKey("atlas - plan executor")).toBe("dispatcher")
   })
 
-  it("resolves legacy parenthesized display names", () => {
-    // given legacy parenthesized display name from old configs/sessions
-    // when getAgentConfigKey called
-    // then resolves to canonical config key
-    expect(getAgentConfigKey("Sisyphus (Ultraworker)")).toBe("sisyphus")
-    expect(getAgentConfigKey("Atlas (Plan Executor)")).toBe("atlas")
+  it("resolves legacy parenthesized display names to canonical keys", () => {
+    expect(getAgentConfigKey("Sisyphus (Ultraworker)")).toBe("orchestrator")
+    expect(getAgentConfigKey("Atlas (Plan Executor)")).toBe("dispatcher")
   })
 
-  it("passes through lowercase config keys unchanged", () => {
-    // given lowercase config key "prometheus"
-    // when getAgentConfigKey called
-    // then returns "prometheus"
-    expect(getAgentConfigKey("prometheus")).toBe("prometheus")
+  it("canonical config keys pass through", () => {
+    expect(getAgentConfigKey("orchestrator")).toBe("orchestrator")
+    expect(getAgentConfigKey("auditor")).toBe("auditor")
+    expect(getAgentConfigKey("scout")).toBe("scout")
   })
 
   it("returns lowercased unknown agents", () => {
-    // given unknown agent name
-    // when getAgentConfigKey called
-    // then returns lowercased
     expect(getAgentConfigKey("Custom-Agent")).toBe("custom-agent")
   })
 
-  it("resolves all core agent display names", () => {
-    // given all core display names
-    // when/then each resolves to its config key
-    expect(getAgentConfigKey("Hephaestus - Deep Agent")).toBe("hephaestus")
-    expect(getAgentConfigKey("Prometheus - Plan Builder")).toBe("prometheus")
-    expect(getAgentConfigKey("Atlas - Plan Executor")).toBe("atlas")
-    expect(getAgentConfigKey("Metis - Plan Consultant")).toBe("metis")
-    expect(getAgentConfigKey("Momus - Plan Critic")).toBe("momus")
-    expect(getAgentConfigKey("Sisyphus-Junior")).toBe("sisyphus-junior")
-  })
-
-  it("resolves atlas even when the UI ordering prefix is present", () => {
-    expect(getAgentConfigKey(getAgentListDisplayName("atlas"))).toBe("atlas")
-  })
-
   it("resolves display names even when zero-width characters are embedded", () => {
-    expect(getAgentConfigKey("Sisyphus\u200B - Ultraworker")).toBe("sisyphus")
-    expect(getAgentConfigKey("\uFEFFAtlas - Plan Executor")).toBe("atlas")
+    expect(getAgentConfigKey("Sisyphus\u200B - Ultraworker")).toBe("orchestrator")
+    expect(getAgentConfigKey("\uFEFFAtlas - Plan Executor")).toBe("dispatcher")
   })
 })
 
 describe("getAgentListDisplayName", () => {
-  it("returns the canonical display name for the core agent list", () => {
-    expect(getAgentListDisplayName("sisyphus")).toBe("Sisyphus - ultraworker")
-    expect(getAgentListDisplayName("hephaestus")).toBe("Hephaestus - Deep Agent")
-    expect(getAgentListDisplayName("prometheus")).toBe("Prometheus - Plan Builder")
-    expect(getAgentListDisplayName("atlas")).toBe("Atlas - Plan Executor")
+  it("returns ergonomic display name for canonical IDs", () => {
+    expect(getAgentListDisplayName("orchestrator")).toBe("Orchestrator")
+    expect(getAgentListDisplayName("auditor")).toBe("Auditor")
+    expect(getAgentListDisplayName("scout")).toBe("Scout")
   })
 
-  it("keeps non-core agents unchanged for list display", () => {
-    expect(getAgentListDisplayName("oracle")).toBe("oracle")
+  it("returns legacy display name for legacy IDs (backward compat)", () => {
+    expect(getAgentListDisplayName("sisyphus")).toBe("Sisyphus - ultraworker")
   })
 
   it("is a thin alias for getAgentDisplayName", () => {
-    expect(getAgentListDisplayName("sisyphus")).toBe(getAgentDisplayName("sisyphus"))
+    expect(getAgentListDisplayName("orchestrator")).toBe(getAgentDisplayName("orchestrator"))
   })
 })
 
 describe("stripAgentListSortPrefix", () => {
-  it("strips legacy zero-width sort prefixes baked into v3.14.0–v3.16.0 sessions", () => {
+  it("strips legacy zero-width sort prefixes baked into v3.14.0-v3.16.0 sessions", () => {
     expect(stripAgentListSortPrefix("\u200B\u200BHephaestus - Deep Agent")).toBe("Hephaestus - Deep Agent")
   })
 
@@ -227,29 +148,37 @@ describe("stripAgentListSortPrefix", () => {
 })
 
 describe("normalizeAgentForPrompt", () => {
-  it("strips core UI ordering prefixes back to canonical display names", () => {
-    expect(normalizeAgentForPrompt(getAgentListDisplayName("sisyphus"))).toBe("Sisyphus - ultraworker")
-    expect(normalizeAgentForPrompt(getAgentListDisplayName("hephaestus"))).toBe("Hephaestus - Deep Agent")
-    expect(normalizeAgentForPrompt(getAgentListDisplayName("prometheus"))).toBe("Prometheus - Plan Builder")
-    expect(normalizeAgentForPrompt(getAgentListDisplayName("atlas"))).toBe("Atlas - Plan Executor")
+  it("returns ergonomic display name for canonical IDs", () => {
+    expect(normalizeAgentForPrompt("orchestrator")).toBe("Orchestrator")
+    expect(normalizeAgentForPrompt("auditor")).toBe("Auditor")
   })
 
-  it("removes zero-width characters before returning canonical names", () => {
-    expect(normalizeAgentForPrompt("Sisyphus\u200B - Ultraworker")).toBe("Sisyphus - ultraworker")
+  it("resolves legacy display names to ergonomic canonical display names", () => {
+    expect(normalizeAgentForPrompt(getAgentListDisplayName("sisyphus"))).toBe("Orchestrator")
+    expect(normalizeAgentForPrompt(getAgentListDisplayName("hephaestus"))).toBe("Architect")
+  })
+
+  it("removes zero-width characters and returns canonical display name", () => {
+    expect(normalizeAgentForPrompt("Sisyphus\u200B - Ultraworker")).toBe("Orchestrator")
   })
 
   it("converts legacy parenthesized names to canonical display names", () => {
-    expect(normalizeAgentForPrompt("Atlas (Plan Executor)")).toBe("Atlas - Plan Executor")
+    expect(normalizeAgentForPrompt("Atlas (Plan Executor)")).toBe("Dispatcher")
   })
 })
 
 describe("normalizeAgentForPromptKey", () => {
-  it("converts built-in display names to config keys", () => {
-    expect(normalizeAgentForPromptKey("Sisyphus (Ultraworker)")).toBe("sisyphus")
+  it("converts legacy display names to canonical config keys", () => {
+    expect(normalizeAgentForPromptKey("Sisyphus (Ultraworker)")).toBe("orchestrator")
+  })
+
+  it("returns canonical config key for canonical input", () => {
+    expect(normalizeAgentForPromptKey("orchestrator")).toBe("orchestrator")
+    expect(normalizeAgentForPromptKey("auditor")).toBe("auditor")
   })
 
   it("strips UI ordering prefixes before returning config keys", () => {
-    expect(normalizeAgentForPromptKey(getAgentListDisplayName("atlas"))).toBe("atlas")
+    expect(normalizeAgentForPromptKey(getAgentListDisplayName("dispatcher"))).toBe("dispatcher")
   })
 
   it("preserves custom agents", () => {
@@ -258,37 +187,25 @@ describe("normalizeAgentForPromptKey", () => {
 })
 
 describe("AGENT_DISPLAY_NAMES", () => {
-  it("contains all expected agent mappings", () => {
-    // given expected mappings
-    const expectedMappings = {
-      sisyphus: "Sisyphus - ultraworker",
-      hephaestus: "Hephaestus - Deep Agent",
-      prometheus: "Prometheus - Plan Builder",
-      atlas: "Atlas - Plan Executor",
-      "sisyphus-junior": "Sisyphus-Junior",
-      metis: "Metis - Plan Consultant",
-      momus: "Momus - Plan Critic",
-      athena: "Athena - Council",
-      "athena-junior": "Athena-Junior - Council",
-      oracle: "oracle",
-      librarian: "librarian",
-      explore: "explore",
-      "multimodal-looker": "multimodal-looker",
-      "council-member": "council-member",
+  it("contains all canonical ID entries", () => {
+    const canonicalIds = ["orchestrator", "architect", "planner", "dispatcher",
+      "implementer", "auditor", "librarian", "scout", "critic", "validator", "visualizer"]
+    for (const id of canonicalIds) {
+      expect(AGENT_DISPLAY_NAMES[id]).toBeDefined()
     }
+  })
 
-    // when checking the constant
-    // then contains all expected mappings
-    expect(AGENT_DISPLAY_NAMES).toEqual(expectedMappings)
+  it("contains all legacy ID entries for backward compatibility", () => {
+    const legacyIds = ["sisyphus", "hephaestus", "prometheus", "atlas",
+      "sisyphus-junior", "oracle", "explore", "metis", "momus", "multimodal-looker"]
+    for (const id of legacyIds) {
+      expect(AGENT_DISPLAY_NAMES[id]).toBeDefined()
+    }
   })
 
   it("all display names must be HTTP-header-safe (no parentheses)", () => {
-    // given all agent display names
     const httpHeaderUnsafe = /[()]/
-
-    // when checking each display name
     for (const [, displayName] of Object.entries(AGENT_DISPLAY_NAMES)) {
-      // then none should contain parentheses
       expect(httpHeaderUnsafe.test(displayName)).toBe(false)
     }
   })

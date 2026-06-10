@@ -1,6 +1,6 @@
 ---
 name: ultraresearch
-description: "Maximum-saturation research skill. Spawns massive parallel explore+librarian subagents to exhaust every source: codebase grep/LSP/ast-grep, websearch with advanced operators, Context7 docs, grep.app, gh CLI, headless browsing. Recursive EXPAND loop until convergence. Empirically verifies ambiguous claims via code execution. Reports (MD/HTML/PDF/PPTX) with charts, screenshots, citations. ONLY activates on explicit user command. Triggers: 'ultraresearch', '/ultraresearch', '$ultraresearch'."
+description: "Maximum-saturation research skill. Spawns massive parallel scout+librarian subagents to exhaust every source: codebase grep/LSP/ast-grep, websearch with advanced operators, Context7 docs, grep.app, gh CLI, headless browsing. Recursive EXPAND loop until convergence. Empirically verifies ambiguous claims via code execution. Reports (MD/HTML/PDF/PPTX) with charts, screenshots, citations. ONLY activates on explicit user command. Triggers: 'ultraresearch', '/ultraresearch', '$ultraresearch'."
 ---
 
 ## Codex Harness Tool Compatibility
@@ -9,9 +9,9 @@ This skill may include examples copied from the OpenCode harness. In Codex, do n
 
 | OpenCode example | Codex tool to use |
 | --- | --- |
-| `call_omo_agent(subagent_type="explore", ...)` | `spawn_agent({"task_name":"...","message":"TASK: act as an explorer. ...","fork_turns":"none"})` |
+| `call_omo_agent(subagent_type="scout", ...)` | `spawn_agent({"task_name":"...","message":"TASK: act as a scout. ...","fork_turns":"none"})` |
 | `call_omo_agent(subagent_type="librarian", ...)` | `spawn_agent({"task_name":"...","message":"TASK: act as a librarian. ...","fork_turns":"none"})` |
-| `task(subagent_type="oracle", ...)` | `spawn_agent({"task_name":"...","message":"TASK: act as a rigorous reviewer. ...","fork_turns":"none"})` |
+| `task(subagent_type="auditor", ...)` | `spawn_agent({"task_name":"...","message":"TASK: act as a rigorous reviewer. ...","fork_turns":"none"})` |
 | `task(category="quick", ...)` | `spawn_agent({"task_name":"...","message":"TASK: act as a focused worker. ...","fork_turns":"none"})` |
 | `task(category="deep", ...)` | `spawn_agent({"task_name":"...","message":"TASK: act as a deep research worker. ...","fork_turns":"none"})` |
 | `background_output(task_id="...")` | `wait_agent(...)` for mailbox signals; after a timeout, run one `list_agents` check for the named child if reassurance is needed |
@@ -87,13 +87,13 @@ This is your **session directory** (`$SESSION_DIR`). All agents append findings 
 
 Launch ALL agents in a SINGLE turn. Every agent uses `run_in_background=true`. No sequential launches. No "let me start with one and see." ALL AT ONCE.
 
-### 1A. Codebase Agents (explore) — spawn 2-4
+### 1A. Codebase Agents (scout) — spawn 2-4
 
-Each explore agent gets a DIFFERENT search angle. Never duplicate angles.
+Each scout agent gets a DIFFERENT search angle. Never duplicate angles.
 
 ```
 task(
-  subagent_type="explore",
+  subagent_type="scout",
   run_in_background=true,
   prompt="ULTRARESEARCH CODEBASE SWEEP — AXIS: [specific axis]
 
@@ -282,7 +282,7 @@ APPEND to $SESSION_DIR/repos-[slug].md
 
 ### Scaling Rules
 
-| Query Scope | explore | librarian | browsing | repo-dive | total min |
+| Query Scope | scout | librarian | browsing | repo-dive | total min |
 |---|---|---|---|---|---|
 | Single topic, codebase only | 3 | 0 | 0 | 0 | 3 |
 | Single topic, web only | 0 | 4 | 1 | 1 | 6 |
@@ -330,7 +330,7 @@ After collecting initial agent results:
 
 ```
 task(
-  subagent_type="librarian",  // or "explore" if codebase-scoped
+  subagent_type="librarian",  // or "scout" if codebase-scoped
   run_in_background=true,
   prompt="ULTRARESEARCH EXPANSION — LEAD: [expand marker text]
 

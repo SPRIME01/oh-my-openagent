@@ -130,7 +130,7 @@ describe("applyCommandConfig", () => {
 
     // then
     const commandConfig = config.command as Record<string, { agent?: string }>;
-    expect(commandConfig["start-work"]?.agent).toBe(getAgentListDisplayName("atlas"));
+    expect(commandConfig["start-work"]?.agent).toBe(getAgentListDisplayName("dispatcher"));
   });
 
   test("normalizes legacy display-name command agents to the runtime list name", async () => {
@@ -140,7 +140,7 @@ describe("applyCommandConfig", () => {
         name: "start-work",
         description: "(builtin) Start work",
         template: "template",
-        agent: getAgentDisplayName("atlas"),
+        agent: getAgentDisplayName("dispatcher"),
       },
     });
     const config: Record<string, unknown> = { command: {} };
@@ -155,7 +155,7 @@ describe("applyCommandConfig", () => {
 
     // then
     const commandConfig = config.command as Record<string, { agent?: string }>;
-    expect(commandConfig["start-work"]?.agent).toBe(getAgentListDisplayName("atlas"));
+    expect(commandConfig["start-work"]?.agent).toBe(getAgentListDisplayName("dispatcher"));
   });
 
   test("includes host config skills declared in config.skills.paths by other plugins", async () => {

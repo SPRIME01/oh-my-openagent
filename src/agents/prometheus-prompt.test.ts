@@ -10,7 +10,7 @@ describe("PROMETHEUS_SYSTEM_PROMPT Momus invocation policy", () => {
     const prompt = PROMETHEUS_SYSTEM_PROMPT
 
     //#when / #then
-    expect(prompt.toLowerCase()).toMatch(/momus.*only.*path|path.*only.*momus/)
+    expect(prompt.toLowerCase()).toMatch(/validator.*only.*path|path.*only.*validator/)
   })
 
   test("should forbid wrapping Momus invocation in explanations or markdown", () => {
@@ -229,7 +229,7 @@ describe("PROMETHEUS_SYSTEM_PROMPT Momus fresh re-review", () => {
 
     //#when / #then
     // Must use fresh task() call with subagent_type="momus"
-    expect(prompt).toContain('subagent_type="momus"')
+    expect(prompt).toContain('subagent_type="validator"')
     // Must pass exact on-disk plan path as prompt
     expect(prompt).toContain(".omo/plans/{name}.md")
     // Must explicitly forbid continuation/task_id reuse for Momus (not yet present)
@@ -243,7 +243,7 @@ describe("PROMETHEUS_GPT_SYSTEM_PROMPT Momus fresh re-review", () => {
     const prompt = PROMETHEUS_GPT_SYSTEM_PROMPT
 
     //#when / #then
-    expect(prompt).toContain('subagent_type="momus"')
+    expect(prompt).toContain('subagent_type="validator"')
     expect(prompt).toContain(".omo/plans/{name}.md")
     expect(prompt).toMatch(/no continuation|must not use task_id|must use a fresh task/i)
   })
@@ -255,7 +255,7 @@ describe("PROMETHEUS_GEMINI_SYSTEM_PROMPT Momus fresh re-review", () => {
     const prompt = PROMETHEUS_GEMINI_SYSTEM_PROMPT
 
     //#when / #then
-    expect(prompt).toContain('subagent_type="momus"')
+    expect(prompt).toContain('subagent_type="validator"')
     expect(prompt).toContain(".omo/plans/{name}.md")
     expect(prompt).toMatch(/no continuation|must not use task_id|must use a fresh task/i)
   })

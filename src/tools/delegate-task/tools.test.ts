@@ -256,20 +256,20 @@ describe("sisyphus-task", () => {
       expect(result).toBe(true)
     })
 
-    test("returns false for 'prometheus' (decoupled from plan)", () => {
+    test("returns true for 'prometheus' (resolves to canonical 'planner')", () => {
       //#given / #when
       const result = isPlanAgent("prometheus")
 
-      //#then - prometheus is NOT a plan agent
-      expect(result).toBe(false)
+      //#then - prometheus resolves to canonical "planner", which is a plan agent
+      expect(result).toBe(true)
     })
 
-    test("returns false for 'planner' (no longer matches via substring)", () => {
+    test("returns true for 'planner' (canonical plan agent ID)", () => {
       //#given / #when
       const result = isPlanAgent("planner")
 
-      //#then - "planner" is NOT an exact match for "plan" (T37 exact match fix)
-      expect(result).toBe(false)
+      //#then - "planner" is a canonical plan agent ID
+      expect(result).toBe(true)
     })
 
     test("returns true for case-insensitive match 'PLAN'", () => {
@@ -280,12 +280,12 @@ describe("sisyphus-task", () => {
       expect(result).toBe(true)
     })
 
-    test("returns false for case-insensitive match 'Prometheus' (decoupled from plan)", () => {
+    test("returns true for case-insensitive match 'Prometheus' (resolves to canonical 'planner')", () => {
       //#given / #when
       const result = isPlanAgent("Prometheus")
 
-      //#then - Prometheus is NOT a plan agent
-      expect(result).toBe(false)
+      //#then - Prometheus resolves to canonical "planner", which is a plan agent
+      expect(result).toBe(true)
     })
 
     test("returns false for 'oracle'", () => {
@@ -320,9 +320,9 @@ describe("sisyphus-task", () => {
       expect(result).toBe(false)
     })
 
-    test("PLAN_AGENT_NAMES contains only plan", () => {
+    test("PLAN_AGENT_NAMES contains plan and planner", () => {
       //#given / #when / #then
-      expect(PLAN_AGENT_NAMES).toEqual(["plan"])
+      expect(PLAN_AGENT_NAMES).toEqual(["plan", "planner"])
     })
 
     test("returns false for non-plan agent display names (regression: isPlanAgent display-name false-positive)", () => {
@@ -341,21 +341,21 @@ describe("sisyphus-task", () => {
       expect(result).toBe(true)
     })
 
-    test("returns true for 'prometheus'", () => {
+    test("returns true for 'prometheus' (resolves to canonical 'planner')", () => {
       //#given / #when
       const result = isPlanFamily("prometheus")
-      //#then
+      //#then - prometheus resolves to canonical "planner"
       expect(result).toBe(true)
     })
 
-    test("returns true for prometheus display name", () => {
+    test("returns true for prometheus display name (resolves to canonical 'planner')", () => {
       //#given / #when
       const result = isPlanFamily(getAgentDisplayName("prometheus"))
       //#then
       expect(result).toBe(true)
     })
 
-    test("returns true for prometheus list display name with zwsp prefix", () => {
+    test("returns true for prometheus list display name (resolves to canonical 'planner')", () => {
       //#given / #when
       const result = isPlanFamily(getAgentListDisplayName("prometheus"))
       //#then
@@ -404,9 +404,9 @@ describe("sisyphus-task", () => {
       expect(isPlanFamily(getAgentDisplayName("atlas"))).toBe(false)
     })
 
-    test("PLAN_FAMILY_NAMES contains plan and prometheus", () => {
+    test("PLAN_FAMILY_NAMES contains plan and planner", () => {
       //#given / #when / #then
-      expect(PLAN_FAMILY_NAMES).toEqual(["plan", "prometheus"])
+      expect(PLAN_FAMILY_NAMES).toEqual(["plan", "planner"])
     })
   })
 
@@ -3611,8 +3611,8 @@ describe("sisyphus-task", () => {
       expect(result).toBe(buildPlanAgentSystemPrepend(availableCategories, availableSkills))
     })
 
-    test("does not prepend plan agent prompt for prometheus agent", () => {
-      //#given - prometheus is NOT a plan agent (decoupled)
+    test("prometheus agent resolves to canonical 'planner' and gets plan agent prompt", () => {
+      //#given - prometheus resolves to canonical "planner" which IS a plan agent
       const { buildSystemContent } = require("./tools")
       const skillContent = "You are a strategic planner"
 
@@ -3622,13 +3622,12 @@ describe("sisyphus-task", () => {
         agentName: "prometheus",
       })
 
-      //#then - prometheus should NOT get plan agent system prepend
-      expect(result).toBe(skillContent)
-      expect(result).not.toContain("MANDATORY CONTEXT GATHERING PROTOCOL")
+      //#then - prometheus (canonical: planner) SHOULD get plan agent system prepend
+      expect(result).toContain("MANDATORY CONTEXT GATHERING PROTOCOL")
     })
 
-    test("does not prepend plan agent prompt for Prometheus (case insensitive)", () => {
-      //#given - Prometheus (capitalized) is NOT a plan agent
+    test("Prometheus (case insensitive) resolves to canonical 'planner' and gets plan agent prompt", () => {
+      //#given - Prometheus (capitalized) resolves to canonical "planner"
       const { buildSystemContent } = require("./tools")
       const skillContent = "You are a strategic planner"
 
@@ -3639,8 +3638,7 @@ describe("sisyphus-task", () => {
       })
 
       //#then
-      expect(result).toBe(skillContent)
-      expect(result).not.toContain("MANDATORY CONTEXT GATHERING PROTOCOL")
+      expect(result).toContain("MANDATORY CONTEXT GATHERING PROTOCOL")
     })
 
     test("combines plan agent prepend with skill content", () => {

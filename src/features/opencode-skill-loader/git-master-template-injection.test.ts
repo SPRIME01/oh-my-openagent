@@ -37,12 +37,16 @@ function withUnixShell<T>(callback: () => T): T {
 		SHELL: process.env.SHELL,
 		PSModulePath: process.env.PSModulePath,
 		MSYSTEM: process.env.MSYSTEM,
+		WSL_DISTRO_NAME: process.env.WSL_DISTRO_NAME,
+		BASH_VERSION: process.env.BASH_VERSION,
 	}
 
 	Object.defineProperty(process, "platform", { value: "linux" })
 	process.env.SHELL = "/bin/bash"
 	delete process.env.PSModulePath
 	delete process.env.MSYSTEM
+	delete process.env.WSL_DISTRO_NAME
+	delete process.env.BASH_VERSION
 
 	try {
 		return callback()
@@ -292,6 +296,8 @@ describe("#given PowerShell shell detection in injectGitMasterConfig", () => {
 			SHELL: process.env.SHELL,
 			PSModulePath: process.env.PSModulePath,
 			MSYSTEM: process.env.MSYSTEM,
+			WSL_DISTRO_NAME: process.env.WSL_DISTRO_NAME,
+			BASH_VERSION: process.env.BASH_VERSION,
 		}
 	})
 
@@ -310,6 +316,8 @@ describe("#given PowerShell shell detection in injectGitMasterConfig", () => {
 		it("#then emits $env: prefix syntax in pwsh code block", () => {
 			delete process.env.SHELL
 			delete process.env.MSYSTEM
+			delete process.env.WSL_DISTRO_NAME
+			delete process.env.BASH_VERSION
 			process.env.PSModulePath = "C:\\Program Files\\PowerShell\\Modules"
 			Object.defineProperty(process, "platform", { value: "win32" })
 
@@ -327,6 +335,8 @@ describe("#given PowerShell shell detection in injectGitMasterConfig", () => {
 		it("#then does NOT prefix bash code blocks with PowerShell syntax", () => {
 			delete process.env.SHELL
 			delete process.env.MSYSTEM
+			delete process.env.WSL_DISTRO_NAME
+			delete process.env.BASH_VERSION
 			process.env.PSModulePath = "C:\\Program Files\\PowerShell\\Modules"
 			Object.defineProperty(process, "platform", { value: "win32" })
 

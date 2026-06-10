@@ -317,9 +317,9 @@ export function buildPlanAgentSystemPrepend(
 
 /**
  * List of agent names that should be treated as plan agents (receive plan system prompt).
- * Case-insensitive matching is used.
+ * Case-insensitive matching is used. Includes both canonical and legacy IDs.
  */
-export const PLAN_AGENT_NAMES = ["plan"]
+export const PLAN_AGENT_NAMES = ["plan", "planner"]
 
 /**
  * Check if the given agent name is a plan agent (receives plan system prompt).
@@ -331,10 +331,10 @@ export function isPlanAgent(agentName: string | undefined): boolean {
 }
 
 /**
- * Plan family: plan + prometheus. Shares mutual delegation blocking and task tool permission.
+ * Plan family: plan + planner. Shares mutual delegation blocking and task tool permission.
  * Does NOT share system prompt (only isPlanAgent controls that).
  */
-export const PLAN_FAMILY_NAMES = ["plan", "prometheus"]
+export const PLAN_FAMILY_NAMES = ["plan", "planner"]
 
 /**
  * Check if the given agent belongs to the plan family (blocking + task permission).
@@ -352,7 +352,7 @@ export function isPlanFamily(category: string | undefined): boolean {
  * arbitrary subagent targets via task(). Delegating to these creates duplicate
  * orchestration and conflicting team state (issue #4027).
  *
- * Scoped to AGENT_ELIGIBILITY_REGISTRY hard-reject entries only — sisyphus and atlas
+ * Scoped to AGENT_ELIGIBILITY_REGISTRY hard-reject entries only — orchestrator and dispatcher
  * are explicitly marked `verdict: "eligible"` for team membership in the registry
  * (src/features/team-mode/types.ts), so they are NOT included here. Adding them would
  * conflict with the team-mode resolver's intentional `allowPrimaryAgentDelegation: true`
@@ -360,7 +360,7 @@ export function isPlanFamily(category: string | undefined): boolean {
  *
  * Symmetric guard to the caller-eligibility check added by PR #4065 for team_create.
  */
-export const COORDINATOR_AGENT_NAMES = ["prometheus"]
+export const COORDINATOR_AGENT_NAMES = ["planner"]
 
 /**
  * Returns true when the given agent name refers to a coordinator/meta agent that

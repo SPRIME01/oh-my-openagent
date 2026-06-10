@@ -60,7 +60,7 @@ describe("Sisyphus prompt identity", () => {
         const config = createSisyphusAgent("anthropic/claude-opus-4-7")
 
         expect(config.prompt).toContain("<agent-identity>")
-        expect(config.prompt).toContain("Sisyphus")
+        expect(config.prompt).toContain("Orchestrator")
         expect(config.prompt).toContain("</agent-identity>")
       })
 
@@ -82,7 +82,7 @@ describe("Sisyphus prompt identity", () => {
         const config = createSisyphusAgent("openai/gpt-5.4")
 
         expect(config.prompt).toContain("<agent-identity>")
-        expect(config.prompt).toContain("Sisyphus")
+        expect(config.prompt).toContain("Orchestrator")
         expect(config.prompt).toContain("</agent-identity>")
       })
     })
@@ -96,7 +96,7 @@ describe("Hephaestus prompt identity", () => {
         const config = createHephaestusAgent("openai/gpt-5.4")
 
         expect(config.prompt).toContain("<agent-identity>")
-        expect(config.prompt).toContain("Hephaestus")
+        expect(config.prompt).toContain("Architect")
         expect(config.prompt).toContain("</agent-identity>")
       })
 
@@ -119,7 +119,7 @@ describe("Agent identity preservation through overrides", () => {
         const merged = mergeAgentConfig(baseConfig, { prompt_append: "Extra instructions here" })
 
         expect(merged.prompt).toContain("<agent-identity>")
-        expect(merged.prompt).toContain("Sisyphus")
+        expect(merged.prompt).toContain("Orchestrator")
         expect(merged.prompt).toContain("</agent-identity>")
         expect(merged.prompt).toContain("Extra instructions here")
       })
@@ -133,7 +133,7 @@ describe("Agent identity preservation through overrides", () => {
         const merged = mergeAgentConfig(baseConfig, { model: "openai/gpt-5.4" })
 
         expect(merged.prompt).toContain("<agent-identity>")
-        expect(merged.prompt).toContain("Sisyphus")
+        expect(merged.prompt).toContain("Orchestrator")
         expect(merged.prompt).toContain("</agent-identity>")
       })
     })

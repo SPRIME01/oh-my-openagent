@@ -20,14 +20,14 @@ const MODE_PROMPT_BASELINES: readonly PromptBaseline[] = [
   {
     name: "search",
     message: SEARCH_MESSAGE,
-    sha256: "aa38d1011edcf083394441321564330661868411ec13b575e5994812fae27f62",
-    byteLength: 311,
+    sha256: "414674cf55d60779e0a762eb5b569167f6cfda88f900050bc3ebc1e442c0abf3",
+    byteLength: 309,
   },
   {
     name: "analyze",
     message: ANALYZE_MESSAGE,
-    sha256: "63f9de6f7afb67ab68bc4abcc7e78c8450a6ce556378a7a5d2b9061a3c519d7f",
-    byteLength: 865,
+    sha256: "9ab60b1a5834010aea7f86492dc2b308f3b497de75aefe63e30949e35347e4a9",
+    byteLength: 862,
   },
   {
     name: "team",

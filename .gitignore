@@ -51,3 +51,6 @@ oauth-success.html
 .debug-journal*.md
 session-ses_*.md
 plans/
+
+
+tmp/

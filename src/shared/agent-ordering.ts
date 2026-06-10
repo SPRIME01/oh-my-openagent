@@ -1,10 +1,10 @@
 import { AGENT_DISPLAY_NAMES, getAgentConfigKey, getAgentListDisplayName } from "./agent-display-names"
 
 export const DEFAULT_AGENT_ORDER = [
-  "sisyphus",
-  "hephaestus",
-  "prometheus",
-  "atlas",
+  "orchestrator",
+  "architect",
+  "planner",
+  "dispatcher",
 ] as const
 
 export type AgentOrderValidation = {

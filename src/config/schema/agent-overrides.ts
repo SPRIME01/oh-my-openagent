@@ -60,6 +60,21 @@ export const AgentOverrideConfigSchema = z.object({
 export const AgentOverridesSchema = z.object({
   build: AgentOverrideConfigSchema.optional(),
   plan: AgentOverrideConfigSchema.optional(),
+  // Canonical (ergonomic) IDs
+  orchestrator: AgentOverrideConfigSchema.optional(),
+  architect: AgentOverrideConfigSchema.extend({
+    allow_non_gpt_model: z.boolean().optional(),
+  }).optional(),
+  planner: AgentOverrideConfigSchema.optional(),
+  dispatcher: AgentOverrideConfigSchema.optional(),
+  implementer: AgentOverrideConfigSchema.optional(),
+  auditor: AgentOverrideConfigSchema.optional(),
+  librarian: AgentOverrideConfigSchema.optional(),
+  scout: AgentOverrideConfigSchema.optional(),
+  critic: AgentOverrideConfigSchema.optional(),
+  validator: AgentOverrideConfigSchema.optional(),
+  visualizer: AgentOverrideConfigSchema.optional(),
+  // Legacy IDs (compatibility aliases)
   sisyphus: AgentOverrideConfigSchema.optional(),
   hephaestus: AgentOverrideConfigSchema.extend({
     allow_non_gpt_model: z.boolean().optional(),
@@ -70,7 +85,6 @@ export const AgentOverridesSchema = z.object({
   metis: AgentOverrideConfigSchema.optional(),
   momus: AgentOverrideConfigSchema.optional(),
   oracle: AgentOverrideConfigSchema.optional(),
-  librarian: AgentOverrideConfigSchema.optional(),
   explore: AgentOverrideConfigSchema.optional(),
   "multimodal-looker": AgentOverrideConfigSchema.optional(),
   atlas: AgentOverrideConfigSchema.optional(),

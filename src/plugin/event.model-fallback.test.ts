@@ -873,7 +873,7 @@ describe("createEventHandler - model fallback", () => {
     clearPendingModelFallback(modelFallback, sessionID)
     const pluginConfig = {
       agents: {
-        sisyphus: {
+        orchestrator: {
           fallback_models: ["quotio/gpt-5.5", "quotio/kimi-k2.5"],
         },
       },

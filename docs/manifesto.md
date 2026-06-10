@@ -79,11 +79,11 @@ Token efficiency matters. But not at the cost of work quality or human cognitive
 
 Two approaches achieve this:
 
-### Approach 1: Prometheus (Interview Mode)
+### Approach 1: Planner (Interview Mode)
 
 You say: "I want to add authentication."
 
-Prometheus:
+Planner:
 - Researches your codebase to understand existing patterns
 - Asks clarifying questions based on actual findings
 - Surfaces edge cases you hadn't considered
@@ -138,7 +138,7 @@ Just like you can assign a task to a capable team member and trust them to handl
 This means:
 - Clear acceptance criteria, verified independently
 - Self-correcting behavior when something goes wrong
-- Escalation (to Oracle, to user) only when truly needed
+- Escalation (to Auditor, to user) only when truly needed
 - Complete work, not "mostly done"
 
 ---
@@ -156,10 +156,11 @@ Everything in Oh My OpenAgent is designed to make this loop work:
 
 | Feature | Purpose |
 |---------|---------|
-| Prometheus | Extract intent through intelligent interview |
-| Metis | Catch ambiguities before they become bugs |
-| Momus | Verify plans are complete before execution |
+| Planner | Extract intent through intelligent interview |
+| Critic | Catch ambiguities before they become bugs |
+| Validator | Verify plans are complete before execution |
 | Orchestrator | Coordinate work without human micromanagement |
+| Dispatcher | Execute plans via systematic task distribution |
 | Todo Continuation | Force completion, prevent "I'm done" lies |
 | Category System | Route to optimal model without human decision |
 | Background Agents | Parallel research without blocking user |

@@ -56,7 +56,7 @@ export function createNoSisyphusGptHook(ctx: PluginInput) {
       const modelID = input.model?.modelID
 
       if (
-        agentKey === "sisyphus"
+        agentKey === "orchestrator"
         && input.model
         && modelID
         && isGptNativeSisyphusModel(modelID)
@@ -69,13 +69,13 @@ export function createNoSisyphusGptHook(ctx: PluginInput) {
         }
       }
 
-      if (agentKey === "sisyphus" && modelID && isGptModel(modelID) && !isGptNativeSisyphusModel(modelID)) {
+      if (agentKey === "orchestrator" && modelID && isGptModel(modelID) && !isGptNativeSisyphusModel(modelID)) {
         showToast(ctx, input.sessionID)
-        input.agent = resolveRegisteredAgentName("hephaestus") ?? "hephaestus"
+        input.agent = resolveRegisteredAgentName("architect") ?? "architect"
         if (output?.message) {
-          output.message.agent = resolveRegisteredAgentName("hephaestus") ?? "hephaestus"
+          output.message.agent = resolveRegisteredAgentName("architect") ?? "architect"
         }
-        updateSessionAgent(input.sessionID, "hephaestus")
+        updateSessionAgent(input.sessionID, "architect")
       }
     },
   }

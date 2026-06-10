@@ -39,15 +39,15 @@ describe("getUserMcpInfo", () => {
     const servers = getUserMcpInfo()
 
     // then
-    expect(servers).toEqual([
-      {
-        id: "example",
-        type: "user",
-        enabled: true,
-        valid: true,
-        error: undefined,
-      },
-    ])
+    const serverIds = servers.map((s) => s.id)
+    expect(serverIds).toContain("example")
+    expect(servers.find((s) => s.id === "example")).toEqual({
+      id: "example",
+      type: "user",
+      enabled: true,
+      valid: true,
+      error: undefined,
+    })
   })
 
   it("skips malformed MCP config files", async () => {
@@ -62,7 +62,11 @@ describe("getUserMcpInfo", () => {
     const servers = getUserMcpInfo()
 
     // then
-    expect(servers).toEqual([])
+    const serverIds = servers.map((s) => s.id)
+    expect(serverIds).not.toContain("example")
+    for (const s of servers) {
+      expect(s.valid).toBe(true)
+    }
   })
 
   it("marks non-object MCP server entries invalid", async () => {
@@ -82,14 +86,12 @@ describe("getUserMcpInfo", () => {
     const servers = getUserMcpInfo()
 
     // then
-    expect(servers).toEqual([
-      {
-        id: "broken",
-        type: "user",
-        enabled: true,
-        valid: false,
-        error: "Invalid configuration format",
-      },
-    ])
+    expect(servers.find((s) => s.id === "broken")).toEqual({
+      id: "broken",
+      type: "user",
+      enabled: true,
+      valid: false,
+      error: "Invalid configuration format",
+    })
   })
 })

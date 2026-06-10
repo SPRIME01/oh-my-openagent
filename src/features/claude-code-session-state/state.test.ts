@@ -138,7 +138,7 @@ describe("claude-code-session-state", () => {
       registerAgentName("Atlas - Plan Executor")
 
       // when / then
-      expect(isAgentRegistered("atlas")).toBe(true)
+      expect(isAgentRegistered("dispatcher")).toBe(true)
       expect(isAgentRegistered("Atlas - Plan Executor")).toBe(true)
     })
 

@@ -1,9 +1,23 @@
 import { getSessionAgent } from "../../features/claude-code-session-state"
 
 export const AGENT_NAMES = [
+  // Canonical IDs
+  "orchestrator",
+  "architect",
+  "planner",
+  "dispatcher",
+  "implementer",
+  "auditor",
+  "librarian",
+  "scout",
+  "critic",
+  "validator",
+  "visualizer",
+  "build",
+  "plan",
+  // Legacy IDs (kept for backward compatibility)
   "sisyphus",
   "oracle",
-  "librarian",
   "explore",
   "prometheus",
   "atlas",
@@ -11,8 +25,6 @@ export const AGENT_NAMES = [
   "momus",
   "hephaestus",
   "sisyphus-junior",
-  "build",
-  "plan",
   "multimodal-looker",
 ]
 

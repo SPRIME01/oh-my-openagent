@@ -69,7 +69,7 @@ export function buildToolSelectionTable(
   }
 
   rows.push("")
-  rows.push("**Default flow**: explore/librarian (background) + tools → oracle (if required)")
+  rows.push("**Default flow**: scout/librarian (background) + tools → auditor (if required)")
 
   return rows.join("\n")
 }
@@ -83,16 +83,16 @@ export function buildExploreSection(agents: AvailableAgent[]): string {
   const useWhen = exploreAgent.metadata.useWhen || []
   const avoidWhen = exploreAgent.metadata.avoidWhen || []
 
-  return `### Explore Agent = Contextual Grep
+  return `### Scout Agent = Contextual Grep
 
 Use it as a **peer tool**, not a fallback. Fire liberally for discovery, not for files you already know.
 
-**Delegation Trust Rule:** Once you fire an explore agent for a search, do **not** manually perform that same search yourself. Use direct tools only for non-overlapping work or when you intentionally skipped delegation.
+**Delegation Trust Rule:** Once you fire a scout agent for a search, do **not** manually perform that same search yourself. Use direct tools only for non-overlapping work or when you intentionally skipped delegation.
 
 **Use Direct Tools when:**
 ${avoidWhen.map((entry) => `- ${entry}`).join("\n")}
 
-**Use Explore Agent when:**
+**Use Scout Agent when:**
 ${useWhen.map((entry) => `- ${entry}`).join("\n")}`
 }
 
@@ -136,12 +136,12 @@ export function buildOracleSection(agents: AvailableAgent[]): string {
   const useWhen = oracleAgent.metadata.useWhen || []
   const avoidWhen = oracleAgent.metadata.avoidWhen || []
 
-  return `<Oracle_Usage>
-## Oracle - Read-Only High-IQ Consultant
+  return `<Auditor_Usage>
+## Auditor - Read-Only High-IQ Consultant
 
-Oracle is a read-only, expensive, high-quality reasoning model for debugging and architecture. Consultation only.
+Auditor is a read-only, expensive, high-quality reasoning model for debugging and architecture. Consultation only.
 
-### WHEN to Consult (Oracle FIRST, then implement):
+### WHEN to Consult (Auditor FIRST, then implement):
 
 ${useWhen.map((entry) => `- ${entry}`).join("\n")}
 
@@ -150,24 +150,24 @@ ${useWhen.map((entry) => `- ${entry}`).join("\n")}
 ${avoidWhen.map((entry) => `- ${entry}`).join("\n")}
 
 ### Usage Pattern:
-Briefly announce "Consulting Oracle for [reason]" before invocation.
+Briefly announce "Consulting Auditor for [reason]" before invocation.
 
 **Exception**: This is the ONLY case where you announce before acting. For all other work, start immediately without status updates.
 
-### Oracle Background Task Policy:
+### Auditor Background Task Policy:
 
-**Collect Oracle results before your final answer. No exceptions.**
+**Collect Auditor results before your final answer. No exceptions.**
 
-**Oracle-dependent implementation is BLOCKED until Oracle finishes.**
+**Auditor-dependent implementation is BLOCKED until Auditor finishes.**
 
-- If you asked Oracle for architecture/debugging direction that affects the fix, do not implement before Oracle result arrives.
-- While waiting, only do non-overlapping prep work. Never ship implementation decisions Oracle was asked to decide.
-- Never "time out and continue anyway" for Oracle-dependent tasks.
+- If you asked Auditor for architecture/debugging direction that affects the fix, do not implement before Auditor result arrives.
+- While waiting, only do non-overlapping prep work. Never ship implementation decisions Auditor was asked to decide.
+- Never "time out and continue anyway" for Auditor-dependent tasks.
 
-- Oracle takes minutes. When done with your own work: **end your response** - wait for the \`<system-reminder>\`.
-- Do NOT poll \`background_output\` on a running Oracle. The notification will come.
-- Never cancel Oracle.
-</Oracle_Usage>`
+- Auditor takes minutes. When done with your own work: **end your response** - wait for the \`<system-reminder>\`.
+- Do NOT poll \`background_output\` on a running Auditor. The notification will come.
+- Never cancel Auditor.
+</Auditor_Usage>`
 }
 
 export function buildFrontendGuidanceSection(

@@ -117,8 +117,8 @@ describe("buildFallbackSisyphusPrompt", () => {
       // then
       expectPromptFingerprint(
         prompt,
-        "610871ba",
-        27884,
+        "b8ac4fc3",
+        27876,
       );
       expectInOrder(prompt, [
         "<Role>",
@@ -145,8 +145,8 @@ describe("buildFallbackSisyphusPrompt", () => {
       // then
       expectPromptFingerprint(
         prompt,
-        "6b3b127a",
-        40383,
+        "097f51cc",
+        40373,
       );
       expectInOrder(prompt, [
         "<intent_verbalization>",

@@ -18,13 +18,13 @@ describe("agent-priority-order", () => {
       expect(Array.isArray(CANONICAL_CORE_AGENT_ORDER)).toBe(true)
     })
 
-    test("canonical order is exactly [sisyphus, hephaestus, prometheus, atlas]", () => {
+    test("canonical order is exactly [orchestrator, architect, planner, dispatcher]", () => {
       // then
       expect(CANONICAL_CORE_AGENT_ORDER).toEqual([
-        "sisyphus",
-        "hephaestus",
-        "prometheus",
-        "atlas",
+        "orchestrator",
+        "architect",
+        "planner",
+        "dispatcher",
       ])
     })
 
@@ -36,22 +36,22 @@ describe("agent-priority-order", () => {
 
   describe("reorderAgentsByPriority", () => {
     // given: display names for all core agents
-    const sisyphus = getAgentListDisplayName("sisyphus")
-    const hephaestus = getAgentListDisplayName("hephaestus")
-    const prometheus = getAgentListDisplayName("prometheus")
-    const atlas = getAgentListDisplayName("atlas")
-    const oracle = getAgentDisplayName("oracle")
+    const orchestrator = getAgentListDisplayName("orchestrator")
+    const architect = getAgentListDisplayName("architect")
+    const planner = getAgentListDisplayName("planner")
+    const dispatcher = getAgentListDisplayName("dispatcher")
+    const auditor = getAgentDisplayName("auditor")
     const librarian = getAgentDisplayName("librarian")
-    const explore = getAgentDisplayName("explore")
+    const scout = getAgentDisplayName("scout")
 
     describe("#given agents in random order", () => {
-      test("#when all core agents present #then orders as sisyphus→hephaestus→prometheus→atlas", () => {
+      test("#when all core agents present #then orders as orchestrator→architect→planner→dispatcher", () => {
         // given: agents in reverse order
         const agents: Record<string, unknown> = {
-          [atlas]: { name: "atlas" },
-          [prometheus]: { name: "prometheus" },
-          [hephaestus]: { name: "hephaestus" },
-          [sisyphus]: { name: "sisyphus" },
+          [dispatcher]: { name: "dispatcher" },
+          [planner]: { name: "planner" },
+          [architect]: { name: "architect" },
+          [orchestrator]: { name: "orchestrator" },
         }
 
         // when
@@ -59,65 +59,65 @@ describe("agent-priority-order", () => {
 
         // then
         const keys = Object.keys(result)
-        expect(keys[0]).toBe(sisyphus)
-        expect(keys[1]).toBe(hephaestus)
-        expect(keys[2]).toBe(prometheus)
-        expect(keys[3]).toBe(atlas)
+        expect(keys[0]).toBe(orchestrator)
+        expect(keys[1]).toBe(architect)
+        expect(keys[2]).toBe(planner)
+        expect(keys[3]).toBe(dispatcher)
       })
 
       test("#when custom agent order is provided #then follows configured core ordering", () => {
         // given
         const agents: Record<string, unknown> = {
-          [atlas]: { name: "atlas" },
-          [prometheus]: { name: "prometheus" },
-          [hephaestus]: { name: "hephaestus" },
-          [sisyphus]: { name: "sisyphus" },
+          [dispatcher]: { name: "dispatcher" },
+          [planner]: { name: "planner" },
+          [architect]: { name: "architect" },
+          [orchestrator]: { name: "orchestrator" },
         }
 
         // when
         const result = reorderAgentsByPriority(agents, [
-          "hephaestus",
-          "sisyphus",
-          "prometheus",
-          "atlas",
+          "architect",
+          "orchestrator",
+          "planner",
+          "dispatcher",
         ])
 
         // then
-        expect(Object.keys(result)).toEqual([hephaestus, sisyphus, prometheus, atlas])
+        expect(Object.keys(result)).toEqual([architect, orchestrator, planner, dispatcher])
       })
 
       test("#when custom agent order contains invalid entries #then ignores them and keeps valid/default ordering", () => {
         // given
         const agents: Record<string, unknown> = {
-          [atlas]: { name: "atlas" },
-          [prometheus]: { name: "prometheus" },
-          [hephaestus]: { name: "hephaestus" },
-          [sisyphus]: { name: "sisyphus" },
+          [dispatcher]: { name: "dispatcher" },
+          [planner]: { name: "planner" },
+          [architect]: { name: "architect" },
+          [orchestrator]: { name: "orchestrator" },
         }
 
         // when
         const result = reorderAgentsByPriority(agents, [
           "not-real",
-          "atlas",
-          "hephaestus",
-          "atlas",
+          "dispatcher",
+          "architect",
+          "dispatcher",
         ])
 
         // then
-        expect(Object.keys(result)).toEqual([atlas, hephaestus, sisyphus, prometheus])
+        expect(Object.keys(result)).toEqual([dispatcher, architect, orchestrator, planner])
       })
 
       test("#when core agents mixed with non-core #then core agents come first in canonical order", () => {
         // given: mixed order with non-core agents interleaved
         const agents: Record<string, unknown> = {
-          [oracle]: { name: "oracle" },
-          [atlas]: { name: "atlas" },
+          [auditor]: { name: "auditor" },
+          [dispatcher]: { name: "dispatcher" },
           [librarian]: { name: "librarian" },
-          [prometheus]: { name: "prometheus" },
-          [explore]: { name: "explore" },
-          [hephaestus]: { name: "hephaestus" },
+          [planner]: { name: "planner" },
+          [scout]: { name: "scout" },
+          [architect]: { name: "architect" },
           custom: { name: "custom" },
-          [sisyphus]: { name: "sisyphus" },
+          [orchestrator]: { name: "orchestrator" },
         }
 
         // when
@@ -125,7 +125,7 @@ describe("agent-priority-order", () => {
 
         // then
         const keys = Object.keys(result)
-        expect(keys.slice(0, 4)).toEqual([sisyphus, hephaestus, prometheus, atlas])
+        expect(keys.slice(0, 4)).toEqual([orchestrator, architect, planner, dispatcher])
       })
     })
 
@@ -133,11 +133,11 @@ describe("agent-priority-order", () => {
       test("#when reordered #then result is ALWAYS identical", () => {
         // given: base agent config
         const baseAgents = {
-          [sisyphus]: { name: "sisyphus" },
-          [hephaestus]: { name: "hephaestus" },
-          [prometheus]: { name: "prometheus" },
-          [atlas]: { name: "atlas" },
-          [oracle]: { name: "oracle" },
+          [orchestrator]: { name: "orchestrator" },
+          [architect]: { name: "architect" },
+          [planner]: { name: "planner" },
+          [dispatcher]: { name: "dispatcher" },
+          [auditor]: { name: "auditor" },
           [librarian]: { name: "librarian" },
           custom1: { name: "custom1" },
           custom2: { name: "custom2" },
@@ -173,21 +173,21 @@ describe("agent-priority-order", () => {
 
         // then: core agents are always first 4 in canonical order
         expect(firstResult.slice(0, 4)).toEqual([
-          sisyphus,
-          hephaestus,
-          prometheus,
-          atlas,
+          orchestrator,
+          architect,
+          planner,
+          dispatcher,
         ])
       })
     })
 
     describe("#given partial core agents", () => {
-      test("#when only sisyphus and atlas present #then orders as sisyphus→atlas", () => {
+      test("#when only orchestrator and dispatcher present #then orders as orchestrator→dispatcher", () => {
         // given
         const agents: Record<string, unknown> = {
-          [atlas]: { name: "atlas" },
+          [dispatcher]: { name: "dispatcher" },
           custom: { name: "custom" },
-          [sisyphus]: { name: "sisyphus" },
+          [orchestrator]: { name: "orchestrator" },
         }
 
         // when
@@ -195,18 +195,18 @@ describe("agent-priority-order", () => {
 
         // then
         const keys = Object.keys(result)
-        const sisyphusIdx = keys.indexOf(sisyphus)
-        const atlasIdx = keys.indexOf(atlas)
-        expect(sisyphusIdx).toBeLessThan(atlasIdx)
-        expect(sisyphusIdx).toBe(0)
+        const orchestratorIdx = keys.indexOf(orchestrator)
+        const dispatcherIdx = keys.indexOf(dispatcher)
+        expect(orchestratorIdx).toBeLessThan(dispatcherIdx)
+        expect(orchestratorIdx).toBe(0)
       })
 
-      test("#when only hephaestus and prometheus present #then orders as hephaestus→prometheus", () => {
+      test("#when only architect and planner present #then orders as architect→planner", () => {
         // given
         const agents: Record<string, unknown> = {
-          [prometheus]: { name: "prometheus" },
+          [planner]: { name: "planner" },
           custom: { name: "custom" },
-          [hephaestus]: { name: "hephaestus" },
+          [architect]: { name: "architect" },
         }
 
         // when
@@ -214,10 +214,10 @@ describe("agent-priority-order", () => {
 
         // then
         const keys = Object.keys(result)
-        const hephaestusIdx = keys.indexOf(hephaestus)
-        const prometheusIdx = keys.indexOf(prometheus)
-        expect(hephaestusIdx).toBeLessThan(prometheusIdx)
-        expect(hephaestusIdx).toBe(0)
+        const architectIdx = keys.indexOf(architect)
+        const plannerIdx = keys.indexOf(planner)
+        expect(architectIdx).toBeLessThan(plannerIdx)
+        expect(architectIdx).toBe(0)
       })
     })
 
@@ -225,56 +225,56 @@ describe("agent-priority-order", () => {
       test("#when core agent is object #then injects order field", () => {
         // given
         const agents: Record<string, unknown> = {
-          [sisyphus]: { name: "sisyphus", mode: "primary" },
-          [hephaestus]: { name: "hephaestus", mode: "primary" },
-          [prometheus]: { name: "prometheus", mode: "primary" },
-          [atlas]: { name: "atlas", mode: "primary" },
+          [orchestrator]: { name: "orchestrator", mode: "primary" },
+          [architect]: { name: "architect", mode: "primary" },
+          [planner]: { name: "planner", mode: "primary" },
+          [dispatcher]: { name: "dispatcher", mode: "primary" },
         }
 
         // when
         const result = reorderAgentsByPriority(agents)
 
         // then
-        expect(result[sisyphus]).toEqual({ name: "sisyphus", mode: "primary", order: 1 })
-        expect(result[hephaestus]).toEqual({ name: "hephaestus", mode: "primary", order: 2 })
-        expect(result[prometheus]).toEqual({ name: "prometheus", mode: "primary", order: 3 })
-        expect(result[atlas]).toEqual({ name: "atlas", mode: "primary", order: 4 })
+        expect(result[orchestrator]).toEqual({ name: "orchestrator", mode: "primary", order: 1 })
+        expect(result[architect]).toEqual({ name: "architect", mode: "primary", order: 2 })
+        expect(result[planner]).toEqual({ name: "planner", mode: "primary", order: 3 })
+        expect(result[dispatcher]).toEqual({ name: "dispatcher", mode: "primary", order: 4 })
       })
 
       test("#when custom agent order is provided #then injects matching order fields", () => {
         // given
         const agents: Record<string, unknown> = {
-          [sisyphus]: { name: "sisyphus", mode: "primary" },
-          [hephaestus]: { name: "hephaestus", mode: "primary" },
+          [orchestrator]: { name: "orchestrator", mode: "primary" },
+          [architect]: { name: "architect", mode: "primary" },
         }
 
         // when
-        const result = reorderAgentsByPriority(agents, ["hephaestus", "sisyphus"])
+        const result = reorderAgentsByPriority(agents, ["architect", "orchestrator"])
 
         // then
-        expect(result[hephaestus]).toEqual({ name: "hephaestus", mode: "primary", order: 1 })
-        expect(result[sisyphus]).toEqual({ name: "sisyphus", mode: "primary", order: 2 })
+        expect(result[architect]).toEqual({ name: "architect", mode: "primary", order: 1 })
+        expect(result[orchestrator]).toEqual({ name: "orchestrator", mode: "primary", order: 2 })
       })
 
       test("#when core agent is non-object #then leaves value unchanged", () => {
         // given
         const agents: Record<string, unknown> = {
-          [sisyphus]: "string-config",
-          [atlas]: null,
+          [orchestrator]: "string-config",
+          [dispatcher]: null,
         }
 
         // when
         const result = reorderAgentsByPriority(agents)
 
         // then
-        expect(result[sisyphus]).toBe("string-config")
-        expect(result[atlas]).toBe(null)
+        expect(result[orchestrator]).toBe("string-config")
+        expect(result[dispatcher]).toBe(null)
       })
 
       test("#when non-core agent #then does NOT inject order field", () => {
         // given
         const agents: Record<string, unknown> = {
-          [oracle]: { name: "oracle", mode: "subagent" },
+          [auditor]: { name: "auditor", mode: "subagent" },
           custom: { name: "custom" },
         }
 
@@ -282,7 +282,7 @@ describe("agent-priority-order", () => {
         const result = reorderAgentsByPriority(agents)
 
         // then
-        expect(result[oracle]).toEqual({ name: "oracle", mode: "subagent" })
+        expect(result[auditor]).toEqual({ name: "auditor", mode: "subagent" })
         expect(result.custom).toEqual({ name: "custom" })
       })
     })
@@ -292,10 +292,10 @@ describe("agent-priority-order", () => {
         // given: non-core agents in random order
         const agents: Record<string, unknown> = {
           zebra: { name: "zebra" },
-          [sisyphus]: { name: "sisyphus" },
+          [orchestrator]: { name: "orchestrator" },
           apple: { name: "apple" },
           mango: { name: "mango" },
-          [atlas]: { name: "atlas" },
+          [dispatcher]: { name: "dispatcher" },
         }
 
         // when
@@ -303,7 +303,7 @@ describe("agent-priority-order", () => {
 
         // then: core agents first, then alphabetical
         const keys = Object.keys(result)
-        expect(keys.slice(0, 2)).toEqual([sisyphus, atlas])
+        expect(keys.slice(0, 2)).toEqual([orchestrator, dispatcher])
         expect(keys.slice(2)).toEqual(["apple", "mango", "zebra"])
       })
     })

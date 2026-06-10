@@ -1,5 +1,6 @@
 import type { AgentOverrides } from "../../config/schema"
 import { getAgentConfigKey } from "../../shared/agent-display-names"
+import { LEGACY_TO_CANONICAL } from "../../shared/migration/agent-names"
 import { fuzzyMatchModel } from "../../shared/model-availability"
 import { buildFallbackChainFromModels } from "../../shared/fallback-chain-from-models"
 import { normalizeModelFormat } from "../../shared/model-format-normalizer"
@@ -16,8 +17,22 @@ import type { AgentInfo } from "./subagent-discovery"
 import type { ResolvedSubagentModel } from "./subagent-resolution-types"
 
 function findAgentOverride(agentOverrides: AgentOverrides | undefined, agentConfigKey: string) {
-  return agentOverrides?.[agentConfigKey]
-    ?? Object.entries(agentOverrides ?? {}).find(([key]) => key.toLowerCase() === agentConfigKey)?.[1]
+  if (!agentOverrides) return undefined
+  // Direct lookup by canonical key
+  const direct = agentOverrides[agentConfigKey as keyof AgentOverrides]
+  if (direct !== undefined) return direct
+  // Case-insensitive lookup
+  const caseInsensitive = Object.entries(agentOverrides).find(([key]) => key.toLowerCase() === agentConfigKey)?.[1]
+  if (caseInsensitive !== undefined) return caseInsensitive
+  // Legacy key lookup: if config key is canonical, also check legacy alias
+  const legacyKey = Object.entries(LEGACY_TO_CANONICAL).find(([, canonical]) => canonical === agentConfigKey)?.[0]
+  if (legacyKey) {
+    const legacyMatch = agentOverrides[legacyKey as keyof AgentOverrides]
+    if (legacyMatch !== undefined) return legacyMatch
+    const legacyCaseInsensitive = Object.entries(agentOverrides).find(([key]) => key.toLowerCase() === legacyKey)?.[1]
+    if (legacyCaseInsensitive !== undefined) return legacyCaseInsensitive
+  }
+  return undefined
 }
 
 export async function resolveSubagentModel(

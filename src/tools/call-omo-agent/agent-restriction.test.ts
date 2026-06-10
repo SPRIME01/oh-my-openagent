@@ -69,7 +69,7 @@ describe("call_omo_agent restricted agent set", () => {
 
     //#then
     expect(result).toContain("Invalid agent type")
-    expect(result).toContain("Only explore, librarian are allowed")
+    expect(result).toContain("Only scout, librarian are allowed")
     expect(launch).not.toHaveBeenCalled()
   })
 
@@ -92,7 +92,7 @@ describe("call_omo_agent restricted agent set", () => {
 
     //#then
     expect(result).toContain("Invalid agent type")
-    expect(result).toContain("Only explore, librarian are allowed")
+    expect(result).toContain("Only scout, librarian are allowed")
     expect(launch).not.toHaveBeenCalled()
   })
 

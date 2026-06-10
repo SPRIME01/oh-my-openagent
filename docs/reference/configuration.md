@@ -15,8 +15,8 @@ Complete reference for Oh My OpenCode plugin configuration. During the rename tr
   - [Model Resolution](#model-resolution)
 - [Task System](#task-system)
   - [Background Tasks](#background-tasks)
-  - [Sisyphus Agent](#sisyphus-agent)
-  - [Sisyphus Tasks](#sisyphus-tasks)
+- [Orchestrator Agent](#orchestrator-agent)
+- [Orchestrator Tasks](#orchestrator-tasks)
 - [Features](#features)
   - [Skills](#skills)
   - [Hooks](#hooks)
@@ -78,20 +78,20 @@ Here's a practical starting configuration:
 
   "agents": {
     // Main orchestrator: Claude Opus or Kimi K2.6 work best
-    "sisyphus": {
+    "orchestrator": {
       "model": "kimi-for-coding/k2p5",
       "ultrawork": { "model": "anthropic/claude-opus-4-7", "variant": "max" },
     },
 
     // Research agents: cheap fast models are fine
     "librarian": { "model": "google/gemini-3-flash" },
-    "explore": { "model": "github-copilot/grok-code-fast-1" },
+    "scout": { "model": "github-copilot/grok-code-fast-1" },
 
     // Architecture consultation: GPT-5.5 or Claude Opus
-    "oracle": { "model": "openai/gpt-5.5", "variant": "high" },
+    "auditor": { "model": "openai/gpt-5.5", "variant": "high" },
 
-    // Prometheus inherits sisyphus model; just add prompt guidance
-    "prometheus": {
+    // Planner inherits orchestrator model; just add prompt guidance
+    "planner": {
       "prompt_append": "Leverage deep & quick agents heavily, always in parallel.",
     },
   },
@@ -148,24 +148,24 @@ Here's a practical starting configuration:
 
 ### Agents
 
-Override built-in agent settings. Available agents: `sisyphus`, `hephaestus`, `prometheus`, `oracle`, `librarian`, `explore`, `multimodal-looker`, `metis`, `momus`, `atlas`, `sisyphus-junior`.
+Override built-in agent settings. Available agents: `orchestrator`, `architect`, `planner`, `auditor`, `librarian`, `scout`, `visualizer`, `critic`, `validator`, `dispatcher`, `implementer`.
 
 ```json
 {
   "agents": {
-    "explore": { "model": "anthropic/claude-haiku-4-5", "temperature": 0.5 },
-    "multimodal-looker": { "disable": true }
+    "scout": { "model": "anthropic/claude-haiku-4-5", "temperature": 0.5 },
+    "visualizer": { "disable": true }
   }
 }
 ```
 
-Disable agents entirely: `{ "disabled_agents": ["oracle", "multimodal-looker"] }`
+Disable agents entirely: `{ "disabled_agents": ["auditor", "visualizer"] }`
 
-Agent tab cycling defaults to Sisyphus, Hephaestus, Prometheus, Atlas. Override known agent ordering with `agent_order`; omitted core agents keep their default relative order. Unknown or duplicate names are ignored and reported with a config toast.
+Agent tab cycling defaults to Orchestrator, Architect, Planner, Dispatcher. Override known agent ordering with `agent_order`; omitted core agents keep their default relative order. Unknown or duplicate names are ignored and reported with a config toast.
 
 ```json
 {
-  "agent_order": ["hephaestus", "sisyphus", "prometheus", "atlas"]
+  "agent_order": ["architect", "orchestrator", "planner", "dispatcher"]
 }
 ```
 
@@ -197,7 +197,7 @@ Agent tab cycling defaults to Sisyphus, Hephaestus, Prometheus, Atlas. Override 
 ```json
 {
   "agents": {
-    "oracle": { "thinking": { "type": "enabled", "budgetTokens": 200000 } }
+    "auditor": { "thinking": { "type": "enabled", "budgetTokens": 200000 } }
   }
 }
 ```
@@ -209,7 +209,7 @@ Control what tools an agent can use:
 ```json
 {
   "agents": {
-    "explore": {
+    "scout": {
       "permission": {
         "edit": "deny",
         "bash": "ask",
@@ -236,7 +236,7 @@ Control what tools an agent can use:
 ```jsonc
 {
   "agents": {
-    "sisyphus": {
+    "orchestrator": {
       "model": "anthropic/claude-opus-4-7",
       "fallback_models": [
         // Simple string fallback
@@ -266,13 +266,13 @@ Both `prompt` and `prompt_append` support loading content from files via `file:/
 ```jsonc
 {
   "agents": {
-    "sisyphus": {
+    "orchestrator": {
       "prompt_append": "file:///absolute/path/to/prompt.txt"
     },
-    "oracle": {
+    "auditor": {
       "prompt": "file://./relative/to/project/prompt.md"
     },
-    "explore": {
+    "scout": {
       "prompt_append": "file://~/home/dir/prompt.txt"
     }
   },
@@ -289,7 +289,7 @@ Paths can be absolute (`file:///abs/path`), relative to project root (`file://./
 
 ### Categories
 
-Domain-specific model delegation used by the `task()` tool. When Sisyphus delegates work, it picks a category, not a model name.
+Domain-specific model delegation used by the `task()` tool. When Orchestrator delegates work, it picks a category, not a model name.
 
 #### Built-in Categories
 
@@ -365,16 +365,16 @@ Capability data comes from provider runtime metadata first. OmO also ships bundl
 
 | Agent                 | Default Model       | Provider Priority                                                            |
 | --------------------- | ------------------- | ---------------------------------------------------------------------------- |
-| **Sisyphus**          | `claude-opus-4-7`   | `anthropic\|github-copilot\|opencode/claude-opus-4-7 (max)` → `opencode-go/kimi-k2.6` → `kimi-for-coding/k2p5` → `opencode\|moonshotai\|moonshotai-cn\|firmware\|ollama-cloud\|aihubmix/kimi-k2.5` → `openai\|github-copilot\|opencode/gpt-5.5 (medium)` → `zai-coding-plan\|opencode/glm-5` → `opencode/big-pickle` |
-| **Hephaestus**        | `gpt-5.5`           | `gpt-5.5 (medium)`                                                           |
-| **oracle**            | `gpt-5.5`           | `openai\|github-copilot\|opencode/gpt-5.5 (high)` → `google\|github-copilot\|opencode/gemini-3.1-pro (high)` → `anthropic\|github-copilot\|opencode/claude-opus-4-7 (max)` → `opencode-go/glm-5.1` |
+| **Orchestrator**      | `claude-opus-4-7`   | `anthropic\|github-copilot\|opencode/claude-opus-4-7 (max)` → `opencode-go/kimi-k2.6` → `kimi-for-coding/k2p5` → `opencode\|moonshotai\|moonshotai-cn\|firmware\|ollama-cloud\|aihubmix/kimi-k2.5` → `openai\|github-copilot\|opencode/gpt-5.5 (medium)` → `zai-coding-plan\|opencode/glm-5` → `opencode/big-pickle` |
+| **Architect**         | `gpt-5.5`           | `gpt-5.5 (medium)`                                                           |
+| **auditor**           | `gpt-5.5`           | `openai\|github-copilot\|opencode/gpt-5.5 (high)` → `google\|github-copilot\|opencode/gemini-3.1-pro (high)` → `anthropic\|github-copilot\|opencode/claude-opus-4-7 (max)` → `opencode-go/glm-5.1` |
 | **librarian**         | `gpt-5.4-mini-fast` | `openai/gpt-5.4-mini-fast` → `opencode-go/qwen3.5-plus` → `vercel/minimax-m2.7-highspeed` → `opencode-go\|vercel/minimax-m3` → `opencode-go\|vercel/minimax-m2.7` → `anthropic\|vercel/claude-haiku-4-5` → `openai\|vercel/gpt-5.4-nano` |
-| **explore**           | `gpt-5.4-mini-fast` | `openai/gpt-5.4-mini-fast` → `opencode-go/qwen3.5-plus` → `vercel/minimax-m2.7-highspeed` → `opencode-go\|vercel/minimax-m3` → `opencode-go\|vercel/minimax-m2.7` → `anthropic\|vercel/claude-haiku-4-5` → `openai\|vercel/gpt-5.4-nano` |
-| **multimodal-looker** | `gpt-5.5`           | `openai\|opencode/gpt-5.5 (medium)` → `opencode-go/kimi-k2.6` → `zai-coding-plan/glm-4.6v` → `openai\|github-copilot\|opencode/gpt-5-nano` |
-| **Prometheus**        | `claude-opus-4-7`   | `anthropic\|github-copilot\|opencode/claude-opus-4-7 (max)` → `openai\|github-copilot\|opencode/gpt-5.5 (high)` → `opencode-go/glm-5.1` → `google\|github-copilot\|opencode/gemini-3.1-pro` |
-| **Metis**             | `claude-sonnet-4-6` | `anthropic\|github-copilot\|opencode/claude-sonnet-4-6` → `anthropic\|github-copilot\|opencode/claude-opus-4-7 (max)` → `openai\|github-copilot\|opencode/gpt-5.5 (high)` → `opencode-go/glm-5.1` → `kimi-for-coding/k2p5` |
-| **Momus**             | `gpt-5.5`           | `openai\|github-copilot\|opencode/gpt-5.5 (xhigh)` → `anthropic\|github-copilot\|opencode/claude-opus-4-7 (max)` → `google\|github-copilot\|opencode/gemini-3.1-pro (high)` → `opencode-go/glm-5.1` |
-| **Atlas**             | `claude-sonnet-4-6` | `anthropic\|github-copilot\|opencode/claude-sonnet-4-6` → `opencode-go/kimi-k2.6` → `openai\|github-copilot\|opencode/gpt-5.5 (medium)` → `opencode-go/minimax-m3` → `opencode-go/minimax-m2.7` |
+| **scout**             | `gpt-5.4-mini-fast` | `openai/gpt-5.4-mini-fast` → `opencode-go/qwen3.5-plus` → `vercel/minimax-m2.7-highspeed` → `opencode-go\|vercel/minimax-m3` → `opencode-go\|vercel/minimax-m2.7` → `anthropic\|vercel/claude-haiku-4-5` → `openai\|vercel/gpt-5.4-nano` |
+| **visualizer**        | `gpt-5.5`           | `openai\|opencode/gpt-5.5 (medium)` → `opencode-go/kimi-k2.6` → `zai-coding-plan/glm-4.6v` → `openai\|github-copilot\|opencode/gpt-5-nano` |
+| **Planner**           | `claude-opus-4-7`   | `anthropic\|github-copilot\|opencode/claude-opus-4-7 (max)` → `openai\|github-copilot\|opencode/gpt-5.5 (high)` → `opencode-go/glm-5.1` → `google\|github-copilot\|opencode/gemini-3.1-pro` |
+| **Critic**            | `claude-sonnet-4-6` | `anthropic\|github-copilot\|opencode/claude-sonnet-4-6` → `anthropic\|github-copilot\|opencode/claude-opus-4-7 (max)` → `openai\|github-copilot\|opencode/gpt-5.5 (high)` → `opencode-go/glm-5.1` → `kimi-for-coding/k2p5` |
+| **Validator**         | `gpt-5.5`           | `openai\|github-copilot\|opencode/gpt-5.5 (xhigh)` → `anthropic\|github-copilot\|opencode/claude-opus-4-7 (max)` → `google\|github-copilot\|opencode/gemini-3.1-pro (high)` → `opencode-go/glm-5.1` |
+| **Dispatcher**        | `claude-sonnet-4-6` | `anthropic\|github-copilot\|opencode/claude-sonnet-4-6` → `opencode-go/kimi-k2.6` → `openai\|github-copilot\|opencode/gpt-5.5 (medium)` → `opencode-go/minimax-m3` → `opencode-go/minimax-m2.7` |
 
 #### Category Provider Chains
 
@@ -421,13 +421,13 @@ Control parallel agent execution and concurrency limits.
 
 Priority: `modelConcurrency` > `providerConcurrency` > `defaultConcurrency`
 
-### Sisyphus Agent
+### Orchestrator Agent
 
 Configure the main orchestration system.
 
 ```json
 {
-  "sisyphus_agent": {
+  "orchestrator_agent": {
     "disabled": false,
     "default_builder_enabled": false,
     "planner_enabled": true,
@@ -438,22 +438,22 @@ Configure the main orchestration system.
 
 | Option                    | Default | Description                                                     |
 | ------------------------- | ------- | --------------------------------------------------------------- |
-| `disabled`                | `false` | Disable all Sisyphus orchestration, restore original build/plan |
+| `disabled`                | `false` | Disable all Orchestrator orchestration, restore original build/plan |
 | `default_builder_enabled` | `false` | Enable OpenCode-Builder agent (off by default)                  |
-| `planner_enabled`         | `true`  | Enable Prometheus (Planner) agent                               |
+| `planner_enabled`         | `true`  | Enable Planner agent                               |
 | `replace_plan`            | `true`  | Demote default plan agent to subagent mode                      |
 
-Sisyphus agents can also be customized under `agents` using their names: `Sisyphus`, `OpenCode-Builder`, `Prometheus (Planner)`, `Metis (Plan Consultant)`.
+Orchestrator agents can also be customized under `agents` using their names: `Orchestrator`, `OpenCode-Builder`, `Planner`, `Critic`.
 
-### Sisyphus Tasks
+### Orchestrator Tasks
 
 File-based task persistence with dependency tracking, used for cross-session task management. The task system is controlled by `experimental.task_system` (defaults to `true` since v3.14). When enabled, `TodoWrite`/`TodoRead` are intercepted and replaced with the Task tools (`task_create`, `task_get`, `task_list`, `task_update`).
 
-The `sisyphus.tasks` section configures **storage options** only:
+The `orchestrator.tasks` section configures **storage options** only:
 
 ```json
 {
-  "sisyphus": {
+  "orchestrator": {
     "tasks": {
       "storage_path": ".omo/tasks",
       "claude_code_compat": false
@@ -537,7 +537,7 @@ Guard hooks such as `team-tool-gating`, `write-existing-file-guard`, `bash-file-
 **Notes:**
 
 - `directory-agents-injector` - auto-disabled on OpenCode 1.1.37+ (native AGENTS.md support)
-- `no-sisyphus-gpt` - **do not disable**. It blocks incompatible GPT models for Sisyphus while allowing the dedicated GPT-5.4 and GPT-5.5 prompt paths.
+- `no-sisyphus-gpt` - **do not disable**. It blocks incompatible GPT models for Orchestrator while allowing the dedicated GPT-5.4 and GPT-5.5 prompt paths.
 - `startup-toast` is a sub-feature of `auto-update-checker`. Disable just the toast by adding `startup-toast` to `disabled_hooks`.
 - `session-recovery` - automatically recovers from recoverable session errors (missing tool results, unavailable tools, thinking block violations). Shows toast notifications during recovery. Enable `experimental.auto_resume` for automatic retry after recovery.
 
@@ -709,7 +709,7 @@ Define `fallback_models` per agent or category:
 ```json
 {
   "agents": {
-    "sisyphus": {
+    "orchestrator": {
       "model": "anthropic/claude-opus-4-7",
       "fallback_models": [
         "openai/gpt-5.5",
@@ -728,7 +728,7 @@ Define `fallback_models` per agent or category:
 ```json
 {
   "agents": {
-    "sisyphus": {
+    "orchestrator": {
       "model": "anthropic/claude-opus-4-7",
       "fallback_models": [
         "openai/gpt-5.5",
@@ -786,7 +786,7 @@ Use strings when you only need an ordered fallback chain:
 ```json
 {
   "agents": {
-    "atlas": {
+    "dispatcher": {
       "model": "anthropic/claude-sonnet-4-6",
       "fallback_models": [
         "anthropic/claude-haiku-4-5",
@@ -805,7 +805,7 @@ If the primary model already establishes the provider, fallback entries can omit
 ```json
 {
   "agents": {
-    "atlas": {
+    "dispatcher": {
       "model": "openai/gpt-5.5",
       "fallback_models": [
         "gpt-5.4-mini",
@@ -829,7 +829,7 @@ Mix string entries and object entries when only some fallback models need specia
 ```json
 {
   "agents": {
-    "sisyphus": {
+    "orchestrator": {
       "model": "anthropic/claude-opus-4-7",
       "fallback_models": [
         "openai/gpt-5.5",
@@ -882,7 +882,7 @@ This shows every supported object-style parameter in one place:
 ```json
 {
   "agents": {
-    "oracle": {
+    "auditor": {
       "model": "openai/gpt-5.5",
       "fallback_models": [
         {
@@ -987,7 +987,7 @@ When enabled, OmO registers the hash-anchored `edit` tool and activates the `has
 | `aggressive_truncation`                  | `false`    | Aggressively truncate when token limit exceeded                                      |
 | `auto_resume`                            | `false`    | Auto-resume after thinking block recovery                                            |
 | `disable_omo_env`                        | `false`    | Disable auto-injected `<omo-env>` block (date/time/locale). Improves cache hit rate. |
-| `task_system`                            | `false`    | Enable Sisyphus task system                                                          |
+| `task_system`                            | `false`    | Enable Orchestrator task system                          |
 | `dynamic_context_pruning.enabled`        | `false`    | Auto-prune old tool outputs to manage context window                                 |
 | `dynamic_context_pruning.notification`   | `detailed` | Pruning notifications: `off` / `minimal` / `detailed`                                |
 | `turn_protection.turns`                  | `3`        | Recent turns protected from pruning (1–10)                                           |
@@ -1033,7 +1033,7 @@ Install [`opencode-antigravity-auth`](https://github.com/NoeFabris/opencode-anti
 ```json
 {
   "agents": {
-    "explore": { "model": "ollama/qwen3-coder" }
+    "scout": { "model": "ollama/qwen3-coder" }
   }
 }
 ```

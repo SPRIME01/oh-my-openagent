@@ -10,7 +10,7 @@ Oh My OpenAgent's orchestration system transforms a simple AI agent into a coord
 | --------------------- | ------------------------- | ---------------------------------------------------------------------------------------- |
 | **Simple**            | Just prompt               | Simple tasks, quick fixes, single-file changes                                           |
 | **Complex + Lazy**    | Type `ulw` or `ultrawork` | Complex tasks where explaining context is tedious. Agent figures it out.                 |
-| **Complex + Precise** | `@plan` → `/start-work`   | Precise, multi-step work requiring true orchestration. Prometheus plans, Atlas executes. |
+| **Complex + Precise** | `@plan` → `/start-work`   | Precise, multi-step work requiring true orchestration. Planner plans, Dispatcher executes. |
 
 **Decision Flow:**
 
@@ -21,7 +21,7 @@ Is it a quick fix or simple task?
   └─ NO  → Is explaining the full context tedious?
               └─ YES → Type "ulw" and let the agent figure it out
               └─ NO  → Do you need precise, verifiable execution?
-                         └─ YES → Use @plan for Prometheus planning, then /start-work
+                          └─ YES → Use @plan for Planner planning, then /start-work
                          └─ NO  → Just use "ulw"
 ```
 
@@ -33,44 +33,44 @@ The orchestration system uses a three-layer architecture that solves context ove
 
 ```mermaid
 flowchart TB
-    subgraph Planning["Planning Layer (Human + Prometheus)"]
+    subgraph Planning["Planning Layer (Human + Planner)"]
         User[(" User")]
-        Prometheus[" Prometheus<br/>(Planner)<br/>claude-opus-4-7 / gpt-5.5 / glm-5"]
-        Metis[" Metis<br/>(Consultant)<br/>claude-sonnet-4-6 / claude-opus-4-7 / gpt-5.5 / glm-5"]
-        Momus[" Momus<br/>(Reviewer)<br/>gpt-5.5 / claude-opus-4-7 / gemini-3.1-pro / glm-5"]
+        Planner[" Planner<br/>(Planner)<br/>claude-opus-4-7 / gpt-5.5 / glm-5"]
+        Critic[" Critic<br/>(Consultant)<br/>claude-sonnet-4-6 / claude-opus-4-7 / gpt-5.5 / glm-5"]
+        Validator[" Validator<br/>(Reviewer)<br/>gpt-5.5 / claude-opus-4-7 / gemini-3.1-pro / glm-5"]
     end
 
     subgraph Execution["Execution Layer (Orchestrator)"]
-        Orchestrator[" Atlas<br/>(Conductor)<br/>claude-sonnet-4-6 / kimi-k2.6 / gpt-5.5 / minimax-m3 / minimax-m2.7"]
+        Orchestrator[" Dispatcher<br/>(Conductor)<br/>claude-sonnet-4-6 / kimi-k2.6 / gpt-5.5 / minimax-m3 / minimax-m2.7"]
     end
 
     subgraph Workers["Worker Layer (Specialized Agents)"]
-        Junior[" Sisyphus-Junior<br/>(Task Executor)<br/>claude-sonnet-4-6 / kimi-k2.6 / gpt-5.5 / minimax-m3 / minimax-m2.7"]
-        Oracle[" Oracle<br/>(Architecture)<br/>gpt-5.5 / gemini-3.1-pro / claude-opus-4-7 / glm-5"]
-        Explore[" Explore<br/>(Codebase Grep)<br/>gpt-5.4-mini-fast / minimax-m2.7-highspeed / minimax-m3 / claude-haiku-4-5"]
+        Junior[" Implementer<br/>(Task Executor)<br/>claude-sonnet-4-6 / kimi-k2.6 / gpt-5.5 / minimax-m3 / minimax-m2.7"]
+        AuditorAgent[" Auditor<br/>(Architecture)<br/>gpt-5.5 / gemini-3.1-pro / claude-opus-4-7 / glm-5"]
+        Scout[" Scout<br/>(Codebase Grep)<br/>gpt-5.4-mini-fast / minimax-m2.7-highspeed / minimax-m3 / claude-haiku-4-5"]
         Librarian[" Librarian<br/>(Docs/OSS)<br/>gpt-5.4-mini-fast / minimax-m2.7-highspeed / minimax-m3 / claude-haiku-4-5"]
         Frontend[" visual-engineering<br/>(category + frontend-ui-ux)<br/>gemini-3.1-pro / glm-5 / claude-opus-4-7"]
     end
 
-    User -->|"Describe work"| Prometheus
-    Prometheus -->|"Consult"| Metis
-    Prometheus -->|"Interview"| User
-    Prometheus -->|"Generate plan"| Plan[".omo/plans/*.md"]
-    Plan -->|"High accuracy?"| Momus
-    Momus -->|"OKAY / REJECT"| Prometheus
+    User -->|"Describe work"| Planner
+    Planner -->|"Consult"| Critic
+    Planner -->|"Interview"| User
+    Planner -->|"Generate plan"| Plan[".omo/plans/*.md"]
+    Plan -->|"High accuracy?"| Validator
+    Validator -->|"OKAY / REJECT"| Planner
 
     User -->|"/start-work"| Orchestrator
     Plan -->|"Read"| Orchestrator
 
     Orchestrator -->|"task(category=deep/quick/unspecified-*)"| Junior
-    Orchestrator -->|"task(subagent_type=oracle)"| Oracle
-    Orchestrator -->|"call_omo_agent(subagent_type=explore)"| Explore
+    Orchestrator -->|"task(subagent_type=auditor)"| AuditorAgent
+    Orchestrator -->|"call_omo_agent(subagent_type=scout)"| Scout
     Orchestrator -->|"call_omo_agent(subagent_type=librarian)"| Librarian
     Orchestrator -->|"task(category=visual-engineering, load_skills=[frontend-ui-ux])"| Frontend
 
     Junior -->|"Results + Learnings"| Orchestrator
-    Oracle -->|"Advice"| Orchestrator
-    Explore -->|"Code patterns"| Orchestrator
+    AuditorAgent -->|"Advice"| Orchestrator
+    Scout -->|"Code patterns"| Orchestrator
     Librarian -->|"Documentation"| Orchestrator
     Frontend -->|"UI code"| Orchestrator
 ```
@@ -81,12 +81,12 @@ Model labels above show the current fallback stacks from `src/shared/model-requi
 
 The system has **11 built-in agents**:
 
-- Primary: `sisyphus`, `hephaestus`, `prometheus`, `atlas`
-- Subagent: `oracle`, `librarian`, `explore`, `multimodal-looker`, `metis`, `momus`, `sisyphus-junior`
+- Primary: `orchestrator`, `architect`, `planner`, `dispatcher`
+- Subagent: `auditor`, `librarian`, `scout`, `visualizer`, `critic`, `validator`, `implementer`
 
 Canonical assembly order for primary agents is:
 
-`Sisyphus → Hephaestus → Prometheus → Atlas`
+`Orchestrator → Architect → Planner → Dispatcher`
 
 Mode distinction:
 
@@ -95,24 +95,24 @@ Mode distinction:
 
 ### Delegation Semantics (Important)
 
-- `task(category="...")` routes to **Sisyphus-Junior** with category-optimized model routing
-- `task(subagent_type="...")` invokes that specific agent directly (for example `oracle`, `explore`, `librarian`)
+- `task(category="...")` routes to **Implementer** with category-optimized model routing
+- `task(subagent_type="...")` invokes that specific agent directly (for example `auditor`, `scout`, `librarian`)
 - Category and `subagent_type` are mutually exclusive inputs in one call
 
 ---
 
-## Planning: Prometheus + Metis + Momus
+## Planning: Planner + Critic + Validator
 
-### Prometheus: Your Strategic Consultant
+### Planner: Your Strategic Consultant
 
-Prometheus is not just a planner, it's an intelligent interviewer that helps you think through what you actually need. It is **READ-ONLY** - can only create or modify markdown files within `.omo/` directory.
+Planner is not just a planner, it's an intelligent interviewer that helps you think through what you actually need. It is **READ-ONLY** - can only create or modify markdown files within `.omo/` directory.
 
 **The Interview Process:**
 
 ```mermaid
 stateDiagram-v2
     [*] --> Interview: User describes work
-    Interview --> Research: Launch explore/librarian agents
+    Interview --> Research: Launch scout/librarian agents
     Research --> Interview: Gather codebase context
     Interview --> ClearanceCheck: After each response
 
@@ -128,33 +128,33 @@ stateDiagram-v2
         Check: Test strategy confirmed?
     }
 
-    PlanGeneration --> MetisConsult: Mandatory gap analysis
-    MetisConsult --> WritePlan: Incorporate findings
+    PlanGeneration --> CriticConsult: Mandatory gap analysis
+    CriticConsult --> WritePlan: Incorporate findings
     WritePlan --> HighAccuracyChoice: Present to user
 
-    HighAccuracyChoice --> MomusLoop: User wants high accuracy
+    HighAccuracyChoice --> ValidatorLoop: User wants high accuracy
     HighAccuracyChoice --> Done: User accepts plan
 
-    MomusLoop --> WritePlan: REJECTED - fix issues
-    MomusLoop --> Done: OKAY - plan approved
+    ValidatorLoop --> WritePlan: REJECTED - fix issues
+    ValidatorLoop --> Done: OKAY - plan approved
 
     Done --> [*]: Guide to /start-work
 ```
 
 **Intent-Specific Strategies:**
 
-Prometheus adapts its interview style based on what you're doing:
+Planner adapts its interview style based on what you're doing:
 
-| Intent                 | Prometheus Focus               | Example Questions                                          |
+| Intent                 | Planner Focus               | Example Questions                                          |
 | ---------------------- | ------------------------------ | ---------------------------------------------------------- |
 | **Refactoring**        | Safety - behavior preservation | "What tests verify current behavior?" "Rollback strategy?" |
 | **Build from Scratch** | Discovery - patterns first     | "Found pattern X in codebase. Follow it or deviate?"       |
 | **Mid-sized Task**     | Guardrails - exact boundaries  | "What must NOT be included? Hard constraints?"             |
 | **Architecture**       | Strategic - long-term impact   | "Expected lifespan? Scale requirements?"                   |
 
-### Metis: The Gap Analyzer
+### Critic: The Gap Analyzer
 
-Before Prometheus writes the plan, Metis catches what Prometheus missed:
+Before Planner writes the plan, Critic catches what Planner missed:
 
 - Hidden intentions in user's request
 - Ambiguities that could derail implementation
@@ -162,22 +162,22 @@ Before Prometheus writes the plan, Metis catches what Prometheus missed:
 - Missing acceptance criteria
 - Edge cases not addressed
 
-**Why Metis Exists:**
+**Why Critic Exists:**
 
-The plan author (Prometheus) has "ADHD working memory" - it makes connections that never make it onto the page. Metis forces externalization of implicit knowledge.
+The plan author (Planner) has "ADHD working memory" - it makes connections that never make it onto the page. Critic forces externalization of implicit knowledge.
 
-### Momus: The Ruthless Reviewer
+### Validator: The Ruthless Reviewer
 
-For high-accuracy mode, Momus validates plans against four core criteria:
+For high-accuracy mode, Validator validates plans against four core criteria:
 
 1. **Clarity**: Does each task specify WHERE to find implementation details?
 2. **Verification**: Are acceptance criteria concrete and measurable?
 3. **Context**: Is there sufficient context to proceed without >10% guesswork?
 4. **Big Picture**: Is the purpose, background, and workflow clear?
 
-**The Momus Loop:**
+**The Validator Loop:**
 
-Momus only says "OKAY" when:
+Validator only says "OKAY" when:
 
 - 100% of file references verified
 - ≥80% of tasks have clear reference sources
@@ -185,19 +185,19 @@ Momus only says "OKAY" when:
 - Zero tasks require assumptions about business logic
 - Zero critical red flags
 
-If REJECTED, Prometheus fixes issues and resubmits. No maximum retry limit.
+If REJECTED, Planner fixes issues and resubmits. No maximum retry limit.
 
 ---
 
-## Execution: Atlas
+## Execution: Dispatcher
 
 ### The Conductor Mindset
 
-Atlas is like an orchestra conductor: it doesn't play instruments, it ensures perfect harmony.
+Dispatcher is like an orchestra conductor: it doesn't play instruments, it ensures perfect harmony.
 
 ```mermaid
 flowchart LR
-    subgraph Orchestrator["Atlas"]
+    subgraph Orchestrator["Dispatcher"]
         Read["1. Read Plan"]
         Analyze["2. Analyze Tasks"]
         Wisdom["3. Accumulate Wisdom"]
@@ -217,14 +217,14 @@ flowchart LR
     Workers -->|"Results + Learnings"| Verify
 ```
 
-**What Atlas CAN do:**
+**What Dispatcher CAN do:**
 
 - Read files to understand context
 - Run commands to verify results
 - Use lsp_diagnostics to check for errors
 - Search patterns with grep/glob/ast-grep
 
-**What Atlas MUST delegate:**
+**What Dispatcher MUST delegate:**
 
 - Writing or editing code files
 - Fixing bugs
@@ -254,9 +254,9 @@ This prevents repeating mistakes and ensures consistent patterns.
 
 ---
 
-## Workers: Sisyphus-Junior and Specialists
+## Workers: Implementer and Specialists
 
-### Sisyphus-Junior: The Task Executor
+### Implementer: The Task Executor
 
 Junior is the workhorse that actually writes code. Key characteristics:
 
@@ -268,14 +268,12 @@ Junior is the workhorse that actually writes code. Key characteristics:
 **Why the fallback chain is sufficient:**
 
 Junior doesn't need to be the smartest - it needs to be reliable. With:
-
-1. Detailed prompts from Atlas (50-200 lines)
+1. Detailed prompts from Dispatcher (50-200 lines)
 2. Accumulated wisdom passed forward
 3. Clear MUST DO / MUST NOT DO constraints
 4. Verification requirements
 
 Even a mid-tier execution model works when the harness is strict. The current fallback order is `claude-sonnet-4-6` → `kimi-k2.5` → `gpt-5.5` → `minimax-m3` → `minimax-m2.7` → `big-pickle`. The intelligence is in the **system**, not a single worker model.
-
 ### System Reminder Mechanism
 
 The hook system ensures Junior never stops halfway:
@@ -326,7 +324,7 @@ Notes:
 
 - Built-in defaults are defined in `src/tools/delegate-task/*-categories.ts` and `src/shared/model-requirements.ts`
 - Projects/users can extend categories via config; additional category names may appear in your session prompt
-- Regardless of category name, category dispatch goes through Sisyphus-Junior
+- Regardless of category name, category dispatch goes through Implementer
 
 ### Skills: Domain-Specific Instructions
 
@@ -372,51 +370,51 @@ Team mode is parallel multi-agent orchestration and is **OFF by default**.
 
 For `subagent_type` team members, current eligibility is:
 
-- Eligible: `sisyphus`, `atlas`, `sisyphus-junior`
-- Conditional: `hephaestus` (requires teammate permission enablement)
-- Hard-reject: `oracle`, `librarian`, `explore`, `multimodal-looker`, `metis`, `momus`, `prometheus`
+- Eligible: `orchestrator`, `dispatcher`, `implementer`
+- Conditional: `architect` (requires teammate permission enablement)
+- Hard-reject: `auditor`, `librarian`, `scout`, `visualizer`, `critic`, `validator`, `planner`
 
-Why `oracle`/`prometheus` are rejected in team members:
+Why `auditor`/`planner` are rejected in team members:
 
-- Oracle is read-only (cannot write/edit/patch/delegate)
-- Prometheus is constrained to `.omo/*.md` writes by the `prometheus-md-only` hook
+- Auditor is read-only (cannot write/edit/patch/delegate)
+- Planner is constrained to `.omo/*.md` writes by the `prometheus-md-only` hook
 
 ---
 
 ## Usage Patterns
 
-### How to Invoke Prometheus
+### How to Invoke Planner
 
-**Method 1: Switch to Prometheus Agent (Tab → Select Prometheus)**
+**Method 1: Switch to Planner Agent (Tab → Select Planner)**
 
 ```
 1. Press Tab at the prompt
-2. Select "Prometheus" from the agent list
+2. Select "Planner" from the agent list
 3. Describe your work: "I want to refactor the auth system"
 4. Answer interview questions
-5. Prometheus creates plan in .omo/plans/{name}.md
+5. Planner creates plan in .omo/plans/{name}.md
 ```
 
-**Method 2: Use @plan Command (in Sisyphus)**
+**Method 2: Use @plan Command (in Orchestrator)**
 
 ```
-1. Stay in Sisyphus (default agent)
+1. Stay in Orchestrator (default agent)
 2. Type: @plan "I want to refactor the auth system"
-3. The @plan command automatically switches to Prometheus
+3. The @plan command automatically switches to Planner
 4. Answer interview questions
-5. Prometheus creates plan in .omo/plans/{name}.md
+5. Planner creates plan in .omo/plans/{name}.md
 ```
 
 **Which Should You Use?**
 
 | Scenario                          | Recommended Method         | Why                                                  |
 | --------------------------------- | -------------------------- | ---------------------------------------------------- |
-| **New session, starting fresh**   | Switch to Prometheus agent | Clean mental model - you're entering "planning mode" |
-| **Already in Sisyphus, mid-work** | Use @plan                  | Convenient, no agent switch needed                   |
-| **Want explicit control**         | Switch to Prometheus agent | Clear separation of planning vs execution contexts   |
+| **New session, starting fresh**   | Switch to Planner agent | Clean mental model - you're entering "planning mode" |
+| **Already in Orchestrator, mid-work** | Use @plan              | Convenient, no agent switch needed                   |
+| **Want explicit control**         | Switch to Planner agent | Clear separation of planning vs execution contexts   |
 | **Quick planning interrupt**      | Use @plan                  | Fastest path from current context                    |
 
-Both methods trigger the same Prometheus planning flow. The @plan command is simply a convenience shortcut.
+Both methods trigger the same Planner planning flow. The @plan command is simply a convenience shortcut.
 
 ### /start-work Behavior and Session Continuity
 
@@ -433,12 +431,12 @@ Check: Does .omo/boulder.json exist?
     │   - Read the existing boulder state
     │   - Calculate progress (checked vs unchecked boxes)
     │   - Inject continuation prompt with remaining tasks
-    │   - Atlas continues where you left off
+    │   - Dispatcher continues where you left off
     │
     └─ NO (fresh start) → INIT MODE
         - Find the most recent plan in .omo/plans/
         - Create new boulder.json tracking this plan
-        - Switch session agent to Atlas
+        - Switch session agent to Dispatcher
         - Begin execution from task 1
 ```
 
@@ -456,38 +454,38 @@ The `boulder.json` file tracks:
 ```
 Monday 9:00 AM
   └─ @plan "Build user authentication"
-  └─ Prometheus interviews and creates plan
-  └─ User: /start-work
-  └─ Atlas begins execution, creates boulder.json
+   └─ Planner interviews and creates plan
+   └─ User: /start-work
+   └─ Dispatcher begins execution, creates boulder.json
   └─ Task 1 complete, Task 2 in progress...
   └─ [Session ends - computer crash, user logout, etc.]
 
 Monday 2:00 PM (NEW SESSION)
-  └─ User opens new session (agent = Sisyphus by default)
-  └─ User: /start-work
-  └─ [start-work hook reads boulder.json]
-  └─ "Resuming 'Build user authentication' - 3 of 8 tasks complete"
-  └─ Atlas continues from Task 3 (no context lost)
+   └─ User opens new session (agent = Orchestrator by default)
+   └─ User: /start-work
+   └─ [start-work hook reads boulder.json]
+   └─ "Resuming 'Build user authentication' - 3 of 8 tasks complete"
+   └─ Dispatcher continues from Task 3 (no context lost)
 ```
 
-Atlas is automatically activated when you run `/start-work`. You don't need to manually switch to Atlas.
+Dispatcher is automatically activated when you run `/start-work`. You don't need to manually switch to Dispatcher.
 
-### Hephaestus vs Sisyphus + ultrawork
+### Architect vs Orchestrator + ultrawork
 
 **Quick Comparison:**
 
-| Aspect          | Hephaestus                                 | Sisyphus + `ulw` / `ultrawork`                       |
+| Aspect          | Architect                                 | Orchestrator + `ulw` / `ultrawork`                       |
 | --------------- | ------------------------------------------ | ---------------------------------------------------- |
 | **Model**       | `gpt-5.5` (`medium`)                       | `claude-opus-4-7` / `kimi-k2.5` / `gpt-5.5` / `glm-5` depending on setup |
 | **Approach**    | Autonomous deep worker                     | Keyword-activated ultrawork mode                     |
 | **Best For**    | Complex architectural work, deep reasoning | General complex tasks, "just do it" scenarios        |
-| **Planning**    | Self-plans during execution                | Uses Prometheus plans if available                   |
-| **Delegation**  | Heavy use of explore/librarian agents      | Uses category-based delegation                       |
+| **Planning**    | Self-plans during execution                | Uses Planner plans if available                      |
+| **Delegation**  | Heavy use of scout/librarian agents        | Uses category-based delegation                       |
 | **Temperature** | 0.1                                        | 0.1                                                  |
 
-**When to Use Hephaestus:**
+**When to Use Architect:**
 
-Switch to Hephaestus (Tab → Select Hephaestus) when:
+Switch to Architect (Tab → Select Architect) when:
 
 1. **Deep architectural reasoning needed**
    - "Design a new plugin system"
@@ -504,9 +502,9 @@ Switch to Hephaestus (Tab → Select Hephaestus) when:
 4. **You specifically want GPT-5.5 reasoning**
    - Some problems benefit from GPT-5.5's training characteristics
 
-**When to Use Sisyphus + `ulw`:**
+**When to Use Orchestrator + `ulw`:**
 
-Use the `ulw` keyword in Sisyphus when:
+Use the `ulw` keyword in Orchestrator when:
 
 1. **You want the agent to figure it out**
    - "ulw fix the failing tests"
@@ -521,13 +519,13 @@ Use the `ulw` keyword in Sisyphus when:
    - Trust the agent to explore and decide
 
 4. **You want to leverage existing plans**
-   - If a Prometheus plan exists, `ulw` mode can use it
+   - If a Planner plan exists, `ulw` mode can use it
    - Falls back to autonomous exploration if no plan
 
 **Recommendation:**
 
-- **For most users**: Use `ulw` keyword in Sisyphus. It's the default path and works excellently for 90% of complex tasks.
-- **For power users**: Switch to Hephaestus when you specifically need GPT-5.5's reasoning style or want the "AmpCode deep mode" experience of fully autonomous exploration and execution.
+- **For most users**: Use `ulw` keyword in Orchestrator. It's the default path and works excellently for 90% of complex tasks.
+- **For power users**: Switch to Architect when you specifically need GPT-5.5's reasoning style or want the "AmpCode deep mode" experience of fully autonomous exploration and execution.
 
 ---
 
@@ -537,16 +535,16 @@ You can control related features in `oh-my-openagent.json`:
 
 ```jsonc
 {
-  "sisyphus_agent": {
-    "disabled": false, // Enable Atlas orchestration (default: false)
-    "planner_enabled": true, // Enable Prometheus (default: true)
-    "replace_plan": true, // Replace default plan agent with Prometheus (default: true)
+  "orchestrator_agent": {
+    "disabled": false, // Enable Dispatcher orchestration (default: false)
+    "planner_enabled": true, // Enable Planner (default: true)
+    "replace_plan": true, // Replace default plan agent with Planner (default: true)
   },
 
   // Hook settings (add to disable)
   "disabled_hooks": [
     // "start-work",             // Disable execution trigger
-    // "prometheus-md-only"      // Remove Prometheus write restrictions (not recommended)
+     // "prometheus-md-only"      // Remove Planner write restrictions (not recommended)
   ],
 }
 ```
@@ -555,30 +553,30 @@ You can control related features in `oh-my-openagent.json`:
 
 ## Troubleshooting
 
-### "I switched to Prometheus but nothing happened"
+### "I switched to Planner but nothing happened"
 
-Prometheus enters interview mode by default. It will ask you questions about your requirements. Answer them, then say "make it a plan" when ready.
+Planner enters interview mode by default. It will ask you questions about your requirements. Answer them, then say "make it a plan" when ready.
 
 ### "/start-work says 'no active plan found'"
 
 Either:
 
-- No plans exist in `.omo/plans/` → Create one with Prometheus first
+- No plans exist in `.omo/plans/` → Create one with Planner first
 - Plans exist but boulder.json points elsewhere → Delete `.omo/boulder.json` and retry
 
 ### "I'm in Atlas but I want to switch back to normal mode"
 
-Type `exit` or start a new session. Atlas is primarily entered via `/start-work` - you don't typically "switch to Atlas" manually.
+Type `exit` or start a new session. Dispatcher is primarily entered via `/start-work` - you don't typically "switch to Dispatcher" manually.
 
-### "What's the difference between @plan and just switching to Prometheus?"
+### "What's the difference between @plan and just switching to Planner?"
 
-**Nothing functional.** Both invoke Prometheus. @plan is a convenience command while switching agents is explicit control. Use whichever feels natural.
+**Nothing functional.** Both invoke Planner. @plan is a convenience command while switching agents is explicit control. Use whichever feels natural.
 
-### "Should I use Hephaestus or type ulw?"
+### "Should I use Architect or type ulw?"
 
-**For most tasks**: Type `ulw` in Sisyphus.
+**For most tasks**: Type `ulw` in Orchestrator.
 
-**Use Hephaestus when**: You specifically need GPT-5.5's reasoning style for deep architectural work or complex debugging.
+**Use Architect when**: You specifically need GPT-5.5's reasoning style for deep architectural work or complex debugging.
 
 ---
 

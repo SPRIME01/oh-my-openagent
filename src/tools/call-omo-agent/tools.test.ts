@@ -156,7 +156,7 @@ describe("createCallOmoAgent", () => {
       )
 
       expect(result).toContain("Invalid agent type")
-      expect(result).toContain("Only explore, librarian are allowed")
+      expect(result).toContain("Only scout, librarian are allowed")
     })
 
     test("should reject unknown non-allowed agents", async () => {

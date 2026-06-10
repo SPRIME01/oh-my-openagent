@@ -35,11 +35,11 @@ interface EventInput {
  * so reminding them to delegate to themselves is counterproductive.
  */
 const ORCHESTRATOR_AGENTS = new Set([
-  "sisyphus",
-  "sisyphus-junior",
-  "atlas",
-  "hephaestus",
-  "prometheus",
+  "orchestrator",
+  "implementer",
+  "dispatcher",
+  "architect",
+  "planner",
 ]);
 
 const MAX_REMINDERS = 3;

@@ -1,4 +1,5 @@
 import { z } from "zod"
+import { canonicalizeAgentId } from "../../shared/migration/agent-names"
 import { createParseMember } from "./member-parser"
 
 export const MESSAGE_KINDS = [
@@ -189,6 +190,51 @@ export const AGENT_ELIGIBILITY_REGISTRY: Readonly<Record<string, {
   verdict: "eligible" | "conditional" | "hard-reject"
   rejectionMessage?: string
 }>> = {
+  // Canonical IDs (ergonomic)
+  orchestrator: { verdict: "eligible" },
+  architect: {
+    verdict: "conditional",
+    rejectionMessage:
+      "Agent 'architect' lacks teammate permission. Either apply D-36 (add teammate: \"allow\" in tool-config-handler.ts) or use subagent_type: \"orchestrator\" instead.",
+  },
+  planner: {
+    verdict: "hard-reject",
+    rejectionMessage:
+      "Agent 'planner' is plan-mode-only; can only write to .omo/*.md (enforced by plannerMdOnly hook). Cannot write to team mailbox. Use delegate-task with subagent_type: 'plan' instead.",
+  },
+  dispatcher: { verdict: "eligible" },
+  implementer: { verdict: "eligible" },
+  auditor: {
+    verdict: "hard-reject",
+    rejectionMessage:
+      "Agent 'auditor' is read-only (cannot write files). Team members must write to mailbox inbox files. Use delegate-task with subagent_type: 'auditor' for read-only analysis instead.",
+  },
+  librarian: {
+    verdict: "hard-reject",
+    rejectionMessage:
+      "Agent 'librarian' is read-only (write/edit denied). Cannot write to mailbox as team member. Use delegate-task for research queries instead.",
+  },
+  scout: {
+    verdict: "hard-reject",
+    rejectionMessage:
+      "Agent 'scout' is read-only (write/edit denied). Cannot write to mailbox as team member. Use delegate-task for codebase exploration instead.",
+  },
+  critic: {
+    verdict: "hard-reject",
+    rejectionMessage:
+      "Agent 'critic' is read-only (pre-planning consultant). Cannot write to mailbox as team member. Use delegate-task for pre-planning analysis instead.",
+  },
+  validator: {
+    verdict: "hard-reject",
+    rejectionMessage:
+      "Agent 'validator' is read-only (plan reviewer). Cannot write to mailbox as team member. Use delegate-task for plan review instead.",
+  },
+  visualizer: {
+    verdict: "hard-reject",
+    rejectionMessage:
+      "Agent 'visualizer' has read-only tool access (only 'read' allowed). Cannot write to mailbox as team member.",
+  },
+  // Legacy IDs (compatibility aliases)
   sisyphus: { verdict: "eligible" },
   hephaestus: {
     verdict: "conditional",
@@ -199,11 +245,6 @@ export const AGENT_ELIGIBILITY_REGISTRY: Readonly<Record<string, {
     verdict: "hard-reject",
     rejectionMessage:
       "Agent 'oracle' is read-only (cannot write files). Team members must write to mailbox inbox files. Use delegate-task with subagent_type: 'oracle' for read-only analysis instead.",
-  },
-  librarian: {
-    verdict: "hard-reject",
-    rejectionMessage:
-      "Agent 'librarian' is read-only (write/edit denied). Cannot write to mailbox as team member. Use delegate-task for research queries instead.",
   },
   explore: {
     verdict: "hard-reject",
@@ -248,11 +289,13 @@ export function parseMember(input: unknown): Member {
 
   const raw = input as Record<string, unknown>
   if (raw.subagent_type !== undefined) {
-    if (typeof raw.subagent_type !== "string" || !(raw.subagent_type in AGENT_ELIGIBILITY_REGISTRY)) {
+    // Canonicalize legacy IDs (e.g., "explore" -> "scout") for registry lookup
+    const canonical = canonicalizeAgentId(String(raw.subagent_type))
+    if (!(canonical in AGENT_ELIGIBILITY_REGISTRY)) {
       return parseMemberBase(input)
     }
 
-    const entry = AGENT_ELIGIBILITY_REGISTRY[raw.subagent_type]
+    const entry = AGENT_ELIGIBILITY_REGISTRY[canonical]
     if (entry.verdict === "hard-reject") {
       throw new Error(entry.rejectionMessage)
     }

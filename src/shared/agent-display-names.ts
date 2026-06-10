@@ -1,7 +1,12 @@
 /**
  * Agent config keys to display names mapping.
- * Config keys are lowercase (e.g., "sisyphus", "atlas").
- * Display names include suffixes for UI/logs (e.g., "Sisyphus - Ultraworker").
+ * Config keys are lowercase (e.g., "orchestrator", "dispatcher").
+ * Display names include suffixes for UI/logs (e.g., "Orchestrator").
+ *
+ * Both canonical IDs (orchestrator, auditor, etc.) and legacy IDs
+ * (sisyphus, oracle, etc.) are present. Canonical IDs produce the
+ * ergonomic display name; legacy IDs are kept for backward compatibility
+ * so `getAgentConfigKey("Sisyphus - ultraworker")` still resolves.
  *
  * IMPORTANT: Display names MUST NOT contain parentheses or other characters
  * that are invalid in HTTP header values per RFC 7230. OpenCode passes the
@@ -10,6 +15,19 @@
  * type selector dropdown. Use ` - ` (space-dash-space) instead of `(...)`.
  */
 export const AGENT_DISPLAY_NAMES: Record<string, string> = {
+  // Canonical (ergonomic) IDs — primary user-facing names
+  orchestrator: "Orchestrator",
+  architect: "Architect",
+  planner: "Planner",
+  dispatcher: "Dispatcher",
+  implementer: "Implementer",
+  auditor: "Auditor",
+  librarian: "Librarian",
+  scout: "Scout",
+  critic: "Critic",
+  validator: "Validator",
+  visualizer: "Visualizer",
+  // Legacy IDs — kept for backward compatibility resolution
   sisyphus: "Sisyphus - ultraworker",
   hephaestus: "Hephaestus - Deep Agent",
   prometheus: "Prometheus - Plan Builder",
@@ -17,12 +35,12 @@ export const AGENT_DISPLAY_NAMES: Record<string, string> = {
   "sisyphus-junior": "Sisyphus-Junior",
   metis: "Metis - Plan Consultant",
   momus: "Momus - Plan Critic",
-  athena: "Athena - Council",
-  "athena-junior": "Athena-Junior - Council",
   oracle: "oracle",
-  librarian: "librarian",
   explore: "explore",
   "multimodal-looker": "multimodal-looker",
+  // Non-renamed agents
+  athena: "Athena - Council",
+  "athena-junior": "Athena-Junior - Council",
   "council-member": "council-member",
 }
 
@@ -93,25 +111,50 @@ const REVERSE_DISPLAY_NAMES: Record<string, string> = Object.fromEntries(
 )
 
 // Legacy parenthesized display names for backward compatibility.
-// Old configs/sessions may reference these names; resolve them to config keys.
+// Old configs/sessions may reference these names; resolve them to canonical config keys.
 const LEGACY_DISPLAY_NAMES: Record<string, string> = {
-  "sisyphus (ultraworker)": "sisyphus",
-  "hephaestus (deep agent)": "hephaestus",
-  "prometheus (plan builder)": "prometheus",
-  "atlas (plan executor)": "atlas",
-  "metis (plan consultant)": "metis",
-  "momus (plan critic)": "momus",
+  "sisyphus (ultraworker)": "orchestrator",
+  "hephaestus (deep agent)": "architect",
+  "prometheus (plan builder)": "planner",
+  "atlas (plan executor)": "dispatcher",
+  "metis (plan consultant)": "critic",
+  "momus (plan critic)": "validator",
   "athena (council)": "athena",
   "athena-junior (council)": "athena-junior",
+  // Legacy dash-separated display names → canonical IDs
+  "sisyphus - ultraworker": "orchestrator",
+  "hephaestus - deep agent": "architect",
+  "prometheus - plan builder": "planner",
+  "atlas - plan executor": "dispatcher",
+  "metis - plan consultant": "critic",
+  "momus - plan critic": "validator",
+}
+
+// Legacy config keys that should resolve to canonical IDs.
+const LEGACY_KEY_TO_CANONICAL: Record<string, string> = {
+  sisyphus: "orchestrator",
+  hephaestus: "architect",
+  prometheus: "planner",
+  atlas: "dispatcher",
+  "sisyphus-junior": "implementer",
+  oracle: "auditor",
+  explore: "scout",
+  metis: "critic",
+  momus: "validator",
+  "multimodal-looker": "visualizer",
 }
 
 function resolveKnownAgentConfigKey(agentName: string): string | undefined {
   const lower = stripAgentListSortPrefix(agentName).trim().toLowerCase()
   const reversed = REVERSE_DISPLAY_NAMES[lower]
-  if (reversed !== undefined) return reversed
+  if (reversed !== undefined) {
+    return LEGACY_KEY_TO_CANONICAL[reversed] ?? reversed
+  }
   const legacy = LEGACY_DISPLAY_NAMES[lower]
   if (legacy !== undefined) return legacy
-  if (AGENT_DISPLAY_NAMES[lower] !== undefined) return lower
+  if (AGENT_DISPLAY_NAMES[lower] !== undefined) {
+    return LEGACY_KEY_TO_CANONICAL[lower] ?? lower
+  }
   return undefined
 }
 

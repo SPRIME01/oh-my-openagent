@@ -55,7 +55,7 @@ Team specs live under `~/.omo/teams/{name}/config.json` (user scope) or `<projec
 {
   "name": "ccapi-explorers",
   "description": "Explore the ccapi project structure.",
-  "lead": { "kind": "subagent_type", "subagent_type": "sisyphus" },
+  "lead": { "kind": "subagent_type", "subagent_type": "orchestrator" },
   "members": [
     { "kind": "category", "name": "scout-1", "category": "deep", "prompt": "Scout the src/ dir for auth patterns." },
     { "kind": "category", "name": "scout-2", "category": "quick", "prompt": "Scout tests for auth coverage." }
@@ -69,14 +69,14 @@ When both scopes define the same team name, project scope wins.
 
 ## Member kinds
 
-- **`kind: "subagent_type"`** — direct agent (atlas, sisyphus, sisyphus-junior, hephaestus). `prompt` optional.
-- **`kind: "category"`** — routed through `sisyphus-junior` with the chosen category model. `prompt` REQUIRED.
+- **`kind: "subagent_type"`** — direct agent (dispatcher, orchestrator, implementer, architect). `prompt` optional.
+- **`kind: "category"`** — routed through `implementer` with the chosen category model. `prompt` REQUIRED.
 
 ## Eligible agents
 
-- **Eligible:** `sisyphus`, `atlas`, `sisyphus-junior`.
-- **Conditional:** `hephaestus` (needs teammate permission `teammate: "allow"`; otherwise use `subagent_type: "sisyphus"`).
-- **Hard-reject:** `oracle`, `librarian`, `explore`, `multimodal-looker`, `metis`, `momus`, `prometheus`.
+- **Eligible:** `orchestrator`, `dispatcher`, `implementer`.
+- **Conditional:** `architect` (needs teammate permission `teammate: "allow"`; otherwise use `subagent_type: "orchestrator"`).
+- **Hard-reject:** `auditor`, `librarian`, `scout`, `visualizer`, `critic`, `validator`, `planner`.
 
 Hard-reject agents fail TeamSpec parsing because they cannot write mailbox state. Use `delegate-task` for those agents.
 

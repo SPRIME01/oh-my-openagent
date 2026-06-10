@@ -59,32 +59,32 @@ const VARIANT_PROMPT_CASES = [
   {
     variant: "default",
     model: "anthropic/claude-sonnet-4-6",
-    expectedHash: "b29612f266994284487c37342c8e253f158b5d08daf95266e71651cbfcf1b9f9",
-    expectedLength: 25847,
+    expectedHash: "316abf82f1d49ab4195f973ae8d6e714b801113978f76d178710052ce686c53d",
+    expectedLength: 25853,
   },
   {
     variant: "gpt",
     model: "openai/gpt-5.5",
-    expectedHash: "187a6d5f63dd166c88b568e9c2e142205eb4d8537386e1c81a38707e4ac59efb",
-    expectedLength: 24707,
+    expectedHash: "fa1a26cd99f44cc1cc584db0756bba93a67a972d88f35b3e68a2807a5f2520fa",
+    expectedLength: 24713,
   },
   {
     variant: "gemini",
     model: "google/gemini-3.1-pro",
-    expectedHash: "194f4508da8c5a885a44a8d253cb6f6504190cf60d634cc42801a794bc4c8d33",
-    expectedLength: 27579,
+    expectedHash: "f20f3d08d5297858d15b7534e68c1bda8b366238a9b39194eb4d0b32d15d8120",
+    expectedLength: 27585,
   },
   {
     variant: "kimi",
     model: "moonshotai/kimi-k2.6",
-    expectedHash: "2d1d3e3fb665493e624f5d810a693e2df637346b3dab7800b9a689b6ed7932bf",
-    expectedLength: 26107,
+    expectedHash: "f9f6fa2c3a2495190872305041735e1ab9506af5e48db00031c4bb6201599d5a",
+    expectedLength: 26113,
   },
   {
     variant: "opus-4-7",
     model: "anthropic/claude-opus-4-7",
-    expectedHash: "353bd5d9ceaeb2b4eb53cb851d65d206a777643c6542505ab32e0bd1993c3de2",
-    expectedLength: 26729,
+    expectedHash: "47317ba5ee1c68ccbf78f4ae8f8162cc8e340058463736f1550ca4c84c5a641d",
+    expectedLength: 26735,
   },
 ] satisfies readonly VariantPromptCase[]
 

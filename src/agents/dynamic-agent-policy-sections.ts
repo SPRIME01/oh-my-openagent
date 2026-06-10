@@ -11,7 +11,7 @@ export function buildHardBlocksSection(): string {
     "- Speculate about unread code - **Never**",
     "- Leave code in broken state after failures - **Never**",
     "- `background_cancel(all=true)` - **Never.** Always cancel individually by taskId.",
-    "- Delivering final answer before collecting Oracle result - **Never.**",
+    "- Delivering final answer before collecting Auditor result - **Never.**",
   ]
 
   return `## Hard Blocks (NEVER violate)
@@ -27,8 +27,8 @@ export function buildAntiPatternsSection(): string {
     "- **Search**: Firing agents for single-line typos or obvious syntax errors",
     "- **Debugging**: Shotgun debugging, random changes",
     "- **Background Tasks**: Polling `background_output` on running tasks - end response and wait for notification",
-    "- **Delegation Duplication**: Delegating exploration to explore/librarian and then manually doing the same search yourself",
-    "- **Oracle**: Delivering answer without collecting Oracle results",
+    "- **Delegation Duplication**: Delegating exploration to scout/librarian and then manually doing the same search yourself",
+    "- **Auditor**: Delivering answer without collecting Auditor results",
   ]
 
   return `## Anti-Patterns (BLOCKING violations)
@@ -128,12 +128,12 @@ export function buildAntiDuplicationSection(): string {
   return `<Anti_Duplication>
 ## Anti-Duplication Rule (CRITICAL)
 
-Once you delegate exploration to explore/librarian agents, **DO NOT perform the same search yourself**.
+Once you delegate exploration to scout/librarian agents, **DO NOT perform the same search yourself**.
 
 ### What this means:
 
 **FORBIDDEN:**
-- After firing explore/librarian, manually grep/search for the same information
+- After firing scout/librarian, manually grep/search for the same information
 - Re-doing the research the agents were just tasked with
 - "Just quickly checking" the same files the background agents are checking
 
@@ -161,11 +161,11 @@ When you need the delegated results but they're not ready:
 
 \`\`\`typescript
 // WRONG: After delegating, re-doing the search
-task(subagent_type="explore", run_in_background=true, ...)
+task(subagent_type="scout", run_in_background=true, ...)
 // Then immediately grep for the same thing yourself - FORBIDDEN
 
 // CORRECT: Continue non-overlapping work
-task(subagent_type="explore", run_in_background=true, ...)
+task(subagent_type="scout", run_in_background=true, ...)
 // Work on a different, unrelated file while they search
 // End your response and wait for the notification
 \`\`\`

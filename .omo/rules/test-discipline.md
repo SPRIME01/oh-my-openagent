@@ -51,7 +51,7 @@ When testing code that builds an LLM prompt, **DO NOT pin the current wording.**
 **BANNED - these tests guard a diff, not behavior:**
 
 ```ts
-expect(prompt).toContain("You are Sisyphus")
+expect(prompt).toContain("You are Orchestrator")
 expect(prompt).toMatchSnapshot()
 expect(prompt).toBe(EXPECTED_PROMPT)
 ```

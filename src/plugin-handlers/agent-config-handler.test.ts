@@ -220,7 +220,7 @@ describe("applyAgentConfig builtin override protection", () => {
     })
 
     // then
-    expect(config.default_agent).toBe(getAgentDisplayName("sisyphus"))
+    expect(config.default_agent).toBe(getAgentDisplayName("orchestrator"))
   })
 
   test("keeps config-key default_agent behavior unchanged", async () => {
@@ -237,7 +237,7 @@ describe("applyAgentConfig builtin override protection", () => {
     })
 
     // then
-    expect(config.default_agent).toBe(getAgentDisplayName("sisyphus"))
+    expect(config.default_agent).toBe(getAgentDisplayName("orchestrator"))
   })
 
   test("keeps fallback default_agent behavior unchanged", async () => {
@@ -565,7 +565,7 @@ describe("applyAgentConfig builtin override protection", () => {
     // then - the lookup mirrors the freshly rebuilt agent config only
     expect(isAgentRegistered("stale-connect-agent")).toBe(false)
     expect(isAgentRegistered(BUILTIN_SISYPHUS_DISPLAY_NAME)).toBe(true)
-    expect(isAgentRegistered("sisyphus")).toBe(true)
+    expect(isAgentRegistered("orchestrator")).toBe(true)
   })
 
   test("includes project and global .agents skills in builtin agent awareness", async () => {

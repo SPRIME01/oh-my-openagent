@@ -2,17 +2,27 @@ import { describe, expect, test } from "bun:test"
 import { AGENT_MODEL_REQUIREMENTS, CATEGORY_MODEL_REQUIREMENTS } from "./model-requirements"
 
 const expectedAgents = [
+  "orchestrator",
+  "architect",
+  "planner",
+  "dispatcher",
+  "implementer",
+  "auditor",
+  "librarian",
+  "scout",
+  "critic",
+  "validator",
+  "visualizer",
   "sisyphus",
   "hephaestus",
-  "oracle",
-  "librarian",
-  "explore",
-  "multimodal-looker",
   "prometheus",
-  "metis",
-  "momus",
   "atlas",
   "sisyphus-junior",
+  "oracle",
+  "explore",
+  "metis",
+  "momus",
+  "multimodal-looker",
 ] as const
 
 const expectedCategories = [

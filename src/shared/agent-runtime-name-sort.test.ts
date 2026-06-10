@@ -47,72 +47,72 @@ describe("OpenCode Agent.list() sort with runtime display names", () => {
 
   describe("#given the four core agents and a mix of non-core agents", () => {
     test("#when sorted using OpenCode-style ordering #then core agents come first in canonical order", () => {
-      const sisyphus = getAgentListDisplayName("sisyphus")
-      const hephaestus = getAgentListDisplayName("hephaestus")
-      const prometheus = getAgentListDisplayName("prometheus")
-      const atlas = getAgentListDisplayName("atlas")
+      const orchestrator = getAgentListDisplayName("orchestrator")
+      const architect = getAgentListDisplayName("architect")
+      const planner = getAgentListDisplayName("planner")
+      const dispatcher = getAgentListDisplayName("dispatcher")
 
       const allAgents = [
-        sisyphus,
-        hephaestus,
-        prometheus,
-        atlas,
+        orchestrator,
+        architect,
+        planner,
+        dispatcher,
         "athena",
-        "explore",
-        "metis",
-        "oracle",
+        "Scout",
+        "Critic",
+        "Auditor",
       ]
 
-      const sorted = simulateOpencodeSort(allAgents, sisyphus)
+      const sorted = simulateOpencodeSort(allAgents, orchestrator)
       const orderedConfigKeys = sorted.map((name) => normalizeAgentForPromptKey(name))
 
       expect(orderedConfigKeys).toEqual([
-        "sisyphus",
-        "hephaestus",
-        "prometheus",
-        "atlas",
+        "orchestrator",
+        "architect",
+        "planner",
+        "dispatcher",
+        "auditor",
+        "critic",
+        "scout",
         "athena",
-        "explore",
-        "metis",
-        "oracle",
       ])
     })
 
     test("#when default_agent is unset #then canonical core order still holds via the sort shim", () => {
-      const sisyphus = getAgentListDisplayName("sisyphus")
-      const hephaestus = getAgentListDisplayName("hephaestus")
-      const prometheus = getAgentListDisplayName("prometheus")
-      const atlas = getAgentListDisplayName("atlas")
+      const orchestrator = getAgentListDisplayName("orchestrator")
+      const architect = getAgentListDisplayName("architect")
+      const planner = getAgentListDisplayName("planner")
+      const dispatcher = getAgentListDisplayName("dispatcher")
 
-      const allAgents = [hephaestus, prometheus, atlas, sisyphus, "athena", "oracle"]
+      const allAgents = [architect, planner, dispatcher, orchestrator, "athena", "oracle"]
 
       const sorted = simulateOpencodeSort(allAgents, "no-such-default-agent")
       const orderedConfigKeys = sorted.map((name) => normalizeAgentForPromptKey(name))
 
       expect(orderedConfigKeys.slice(0, 4)).toEqual([
-        "sisyphus",
-        "hephaestus",
-        "prometheus",
-        "atlas",
+        "orchestrator",
+        "architect",
+        "planner",
+        "dispatcher",
       ])
     })
   })
 
   describe("#given runtime names containing only core agents", () => {
-    test("#when sorted #then sisyphus, hephaestus, prometheus, atlas in that order", () => {
-      const sisyphus = getAgentListDisplayName("sisyphus")
-      const hephaestus = getAgentListDisplayName("hephaestus")
-      const prometheus = getAgentListDisplayName("prometheus")
-      const atlas = getAgentListDisplayName("atlas")
+    test("#when sorted #then orchestrator, architect, planner, dispatcher in that order", () => {
+      const orchestrator = getAgentListDisplayName("orchestrator")
+      const architect = getAgentListDisplayName("architect")
+      const planner = getAgentListDisplayName("planner")
+      const dispatcher = getAgentListDisplayName("dispatcher")
 
-      const sorted = simulateOpencodeSort([atlas, prometheus, hephaestus, sisyphus], sisyphus)
+      const sorted = simulateOpencodeSort([dispatcher, planner, architect, orchestrator], orchestrator)
       const orderedConfigKeys = sorted.map((name) => normalizeAgentForPromptKey(name))
 
       expect(orderedConfigKeys).toEqual([
-        "sisyphus",
-        "hephaestus",
-        "prometheus",
-        "atlas",
+        "orchestrator",
+        "architect",
+        "planner",
+        "dispatcher",
       ])
     })
   })

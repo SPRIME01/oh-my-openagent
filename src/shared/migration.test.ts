@@ -17,7 +17,7 @@ import {
 } from "./migration"
 
 describe("migrateAgentNames", () => {
-  test("migrates legacy OmO names to lowercase", () => {
+  test("migrates legacy OmO names to canonical IDs", () => {
     // given: Config with legacy OmO agent names
     const agents = {
       omo: { model: "anthropic/claude-opus-4-7" },
@@ -28,31 +28,31 @@ describe("migrateAgentNames", () => {
     // when: Migrate agent names
     const { migrated, changed } = migrateAgentNames(agents)
 
-    // then: Legacy names should be migrated to lowercase
+    // then: Legacy names should be migrated to canonical IDs
     expect(changed).toBe(true)
-    expect(migrated["sisyphus"]).toEqual({ temperature: 0.5 })
-    expect(migrated["prometheus"]).toEqual({ prompt: "custom prompt" })
+    expect(migrated["orchestrator"]).toEqual({ temperature: 0.5 })
+    expect(migrated["planner"]).toEqual({ prompt: "custom prompt" })
     expect(migrated["omo"]).toBeUndefined()
     expect(migrated["OmO"]).toBeUndefined()
     expect(migrated["OmO-Plan"]).toBeUndefined()
   })
 
-  test("preserves current agent names unchanged", () => {
-    // given: Config with current agent names
+  test("preserves canonical agent names unchanged", () => {
+    // given: Config with canonical agent names
     const agents = {
-      oracle: { model: "openai/gpt-5.5-preview" },
+      auditor: { model: "openai/gpt-5.5-preview" },
       librarian: { model: "google/gemini-3-flash" },
-      explore: { model: "opencode/gpt-5-nano" },
+      scout: { model: "opencode/gpt-5-nano" },
     }
 
     // when: Migrate agent names
     const { migrated, changed } = migrateAgentNames(agents)
 
-    // then: Current names should remain unchanged
+    // then: Canonical names should remain unchanged
     expect(changed).toBe(false)
-    expect(migrated["oracle"]).toEqual({ model: "openai/gpt-5.5-preview" })
+    expect(migrated["auditor"]).toEqual({ model: "openai/gpt-5.5-preview" })
     expect(migrated["librarian"]).toEqual({ model: "google/gemini-3-flash" })
-    expect(migrated["explore"]).toEqual({ model: "opencode/gpt-5-nano" })
+    expect(migrated["scout"]).toEqual({ model: "opencode/gpt-5-nano" })
   })
 
   test("handles case-insensitive migration", () => {
@@ -66,10 +66,10 @@ describe("migrateAgentNames", () => {
     // when: Migrate agent names
     const { migrated, changed } = migrateAgentNames(agents)
 
-    // then: Case-insensitive lookup should migrate correctly
-    expect(migrated["sisyphus"]).toEqual({ model: "test" })
-    expect(migrated["prometheus"]).toEqual({ prompt: "test" })
-    expect(migrated["atlas"]).toEqual({ model: "openai/gpt-5.4" })
+    // then: Case-insensitive lookup should migrate correctly to canonical IDs
+    expect(migrated["orchestrator"]).toEqual({ model: "test" })
+    expect(migrated["planner"]).toEqual({ prompt: "test" })
+    expect(migrated["dispatcher"]).toEqual({ model: "openai/gpt-5.4" })
   })
 
   test("passes through unknown agent names unchanged", () => {
@@ -86,7 +86,7 @@ describe("migrateAgentNames", () => {
     expect(migrated["custom-agent"]).toEqual({ model: "custom/model" })
   })
 
-  test("migrates orchestrator-sisyphus to atlas", () => {
+  test("migrates orchestrator-sisyphus to dispatcher (canonical)", () => {
     // given: Config with legacy orchestrator-sisyphus agent name
     const agents = {
       "orchestrator-sisyphus": { model: "anthropic/claude-opus-4-7" },
@@ -95,111 +95,111 @@ describe("migrateAgentNames", () => {
     // when: Migrate agent names
     const { migrated, changed } = migrateAgentNames(agents)
 
-    // then: orchestrator-sisyphus should be migrated to atlas
+    // then: orchestrator-sisyphus should be migrated to canonical "dispatcher"
     expect(changed).toBe(true)
-    expect(migrated["atlas"]).toEqual({ model: "anthropic/claude-opus-4-7" })
+    expect(migrated["dispatcher"]).toEqual({ model: "anthropic/claude-opus-4-7" })
     expect(migrated["orchestrator-sisyphus"]).toBeUndefined()
   })
 
-  test("migrates lowercase atlas to atlas", () => {
-    // given: Config with lowercase atlas agent name
+  test("preserves canonical dispatcher unchanged", () => {
+    // given: Config with canonical dispatcher agent name
     const agents = {
-      atlas: { model: "anthropic/claude-opus-4-7" },
+      dispatcher: { model: "anthropic/claude-opus-4-7" },
     }
 
     // when: Migrate agent names
     const { migrated, changed } = migrateAgentNames(agents)
 
-    // then: lowercase atlas should remain atlas (no change needed)
+    // then: canonical "dispatcher" should remain unchanged
     expect(changed).toBe(false)
-    expect(migrated["atlas"]).toEqual({ model: "anthropic/claude-opus-4-7" })
+    expect(migrated["dispatcher"]).toEqual({ model: "anthropic/claude-opus-4-7" })
   })
 
-  test("migrates Sisyphus variants to lowercase", () => {
+  test("migrates Sisyphus variants to orchestrator", () => {
     // given agents config with "Sisyphus" key
     // when migrateAgentNames called
-    // then key becomes "sisyphus"
+    // then key becomes "orchestrator" (canonical)
     const agents = { "Sisyphus": { model: "test" } }
     const { migrated, changed } = migrateAgentNames(agents)
     expect(changed).toBe(true)
-    expect(migrated["sisyphus"]).toEqual({ model: "test" })
+    expect(migrated["orchestrator"]).toEqual({ model: "test" })
     expect(migrated["Sisyphus"]).toBeUndefined()
   })
 
-  test("migrates omo key to sisyphus", () => {
+  test("migrates omo key to orchestrator", () => {
     // given agents config with "omo" key
     // when migrateAgentNames called
-    // then key becomes "sisyphus"
+    // then key becomes "orchestrator" (canonical)
     const agents = { "omo": { model: "test" } }
     const { migrated, changed } = migrateAgentNames(agents)
     expect(changed).toBe(true)
-    expect(migrated["sisyphus"]).toEqual({ model: "test" })
+    expect(migrated["orchestrator"]).toEqual({ model: "test" })
     expect(migrated["omo"]).toBeUndefined()
   })
 
-  test("migrates Atlas variants to lowercase", () => {
+  test("migrates Atlas variants to dispatcher", () => {
     // given agents config with "Atlas" key
     // when migrateAgentNames called
-    // then key becomes "atlas"
+    // then key becomes "dispatcher" (canonical)
     const agents = { "Atlas": { model: "test" } }
     const { migrated, changed } = migrateAgentNames(agents)
     expect(changed).toBe(true)
-    expect(migrated["atlas"]).toEqual({ model: "test" })
+    expect(migrated["dispatcher"]).toEqual({ model: "test" })
     expect(migrated["Atlas"]).toBeUndefined()
   })
 
-  test("migrates Prometheus variants to lowercase", () => {
+  test("migrates Prometheus variants to planner", () => {
     // given agents config with "Prometheus - Plan Builder" key
     // when migrateAgentNames called
-    // then key becomes "prometheus"
+    // then key becomes "planner" (canonical)
     const agents = { "Prometheus - Plan Builder": { model: "test" } }
     const { migrated, changed } = migrateAgentNames(agents)
     expect(changed).toBe(true)
-    expect(migrated["prometheus"]).toEqual({ model: "test" })
+    expect(migrated["planner"]).toEqual({ model: "test" })
     expect(migrated["Prometheus - Plan Builder"]).toBeUndefined()
   })
 
-  test("migrates Metis variants to lowercase", () => {
+  test("migrates Metis variants to critic", () => {
     // given agents config with "Metis - Plan Consultant" key
     // when migrateAgentNames called
-    // then key becomes "metis"
+    // then key becomes "critic" (canonical)
     const agents = { "Metis - Plan Consultant": { model: "test" } }
     const { migrated, changed } = migrateAgentNames(agents)
     expect(changed).toBe(true)
-    expect(migrated["metis"]).toEqual({ model: "test" })
+    expect(migrated["critic"]).toEqual({ model: "test" })
     expect(migrated["Metis - Plan Consultant"]).toBeUndefined()
   })
 
-  test("migrates Momus variants to lowercase", () => {
+  test("migrates Momus variants to validator", () => {
     // given agents config with "Momus - Plan Critic" key
     // when migrateAgentNames called
-    // then key becomes "momus"
+    // then key becomes "validator" (canonical)
     const agents = { "Momus - Plan Critic": { model: "test" } }
     const { migrated, changed } = migrateAgentNames(agents)
     expect(changed).toBe(true)
-    expect(migrated["momus"]).toEqual({ model: "test" })
+    expect(migrated["validator"]).toEqual({ model: "test" })
     expect(migrated["Momus - Plan Critic"]).toBeUndefined()
   })
 
-  test("migrates Sisyphus-Junior to lowercase", () => {
+  test("migrates Sisyphus-Junior to implementer", () => {
     // given agents config with "Sisyphus-Junior" key
     // when migrateAgentNames called
-    // then key becomes "sisyphus-junior"
+    // then key becomes "implementer" (canonical)
     const agents = { "Sisyphus-Junior": { model: "test" } }
     const { migrated, changed } = migrateAgentNames(agents)
     expect(changed).toBe(true)
-    expect(migrated["sisyphus-junior"]).toEqual({ model: "test" })
+    expect(migrated["implementer"]).toEqual({ model: "test" })
     expect(migrated["Sisyphus-Junior"]).toBeUndefined()
   })
 
-  test("preserves lowercase passthrough", () => {
-    // given agents config with "oracle" key
+  test("preserves canonical auditor passthrough", () => {
+    // given agents config with canonical "auditor" key
     // when migrateAgentNames called
-    // then key remains "oracle" (no change needed)
-    const agents = { "oracle": { model: "test" } }
+    // then key remains "auditor" (no change needed)
+    const agents = { "auditor": { model: "test" } }
     const { migrated, changed } = migrateAgentNames(agents)
     expect(changed).toBe(false)
-    expect(migrated["oracle"]).toEqual({ model: "test" })
+    expect(migrated["auditor"]).toEqual({ model: "test" })
   })
 })
 
@@ -403,10 +403,10 @@ describe("migrateConfigFile", () => {
     // when: Migrate config file
     const needsWrite = migrateConfigFile(testConfigPath, rawConfig)
 
-    // then: Agent names should be migrated
+    // then: Agent names should be migrated to canonical IDs
     expect(needsWrite).toBe(true)
     const agents = rawConfig.agents as Record<string, unknown>
-    expect(agents["sisyphus"]).toBeDefined()
+    expect(agents["orchestrator"]).toBeDefined()
   })
 
   test("migrates legacy hook names in disabled_hooks", () => {
@@ -450,11 +450,11 @@ describe("migrateConfigFile", () => {
   })
 
   test("does not write if no migration needed", () => {
-    // given: Config with current names
+    // given: Config with current canonical names
     const rawConfig: Record<string, unknown> = {
       sisyphus_agent: { disabled: false },
       agents: {
-        sisyphus: { model: "test" },
+        orchestrator: { model: "test" },
       },
       disabled_hooks: ["anthropic-context-window-limit-recovery"],
     }
@@ -480,21 +480,21 @@ describe("migrateConfigFile", () => {
      // when: Migrate config file
      const needsWrite = migrateConfigFile(testConfigPath, rawConfig)
 
-     // then: All legacy items should be migrated
+     // then: All legacy items should be migrated to canonical IDs
      expect(needsWrite).toBe(true)
      expect(rawConfig.sisyphus_agent).toEqual({ disabled: false })
      expect(rawConfig.omo_agent).toBeUndefined()
      const agents = rawConfig.agents as Record<string, unknown>
-     expect(agents["sisyphus"]).toBeDefined()
-     expect(agents["prometheus"]).toBeDefined()
+     expect(agents["orchestrator"]).toBeDefined()
+     expect(agents["planner"]).toBeDefined()
      expect(rawConfig.disabled_hooks).toContain("anthropic-context-window-limit-recovery")
    })
 
    test("does not migrate gpt-5.4-codex model versions in agents", () => {
-     // given: Config with old model version in agents
+     // given: Config with old model version in agents (using canonical ID)
      const rawConfig: Record<string, unknown> = {
        agents: {
-         sisyphus: { model: "openai/gpt-5.4-codex", temperature: 0.1 },
+         orchestrator: { model: "openai/gpt-5.4-codex", temperature: 0.1 },
        },
      }
 
@@ -504,7 +504,7 @@ describe("migrateConfigFile", () => {
      // then: Model version should remain unchanged
      expect(needsWrite).toBe(false)
      const agents = rawConfig.agents as Record<string, Record<string, unknown>>
-     expect(agents["sisyphus"].model).toBe("openai/gpt-5.4-codex")
+     expect(agents["orchestrator"].model).toBe("openai/gpt-5.4-codex")
    })
 
    test("migrates model versions in categories", () => {
@@ -525,10 +525,10 @@ describe("migrateConfigFile", () => {
    })
 
    test("does not set needsWrite when no model versions need migration", () => {
-     // given: Config with current model versions
+     // given: Config with current model versions (canonical IDs)
      const rawConfig: Record<string, unknown> = {
        agents: {
-         sisyphus: { model: "openai/gpt-5.4-codex" },
+         orchestrator: { model: "openai/gpt-5.4-codex" },
        },
        categories: {
          "my-category": { model: "anthropic/claude-opus-4-7" },
@@ -544,15 +544,15 @@ describe("migrateConfigFile", () => {
 })
 
 describe("migration maps", () => {
-  test("AGENT_NAME_MAP contains all expected legacy mappings", () => {
+  test("AGENT_NAME_MAP contains all expected legacy-to-canonical mappings", () => {
     // given/#when: Check AGENT_NAME_MAP
-    // then: Should contain all legacy → lowercase mappings
-    expect(AGENT_NAME_MAP["omo"]).toBe("sisyphus")
-    expect(AGENT_NAME_MAP["OmO"]).toBe("sisyphus")
-    expect(AGENT_NAME_MAP["OmO-Plan"]).toBe("prometheus")
-    expect(AGENT_NAME_MAP["omo-plan"]).toBe("prometheus")
-    expect(AGENT_NAME_MAP["Planner-Sisyphus"]).toBe("prometheus")
-    expect(AGENT_NAME_MAP["plan-consultant"]).toBe("metis")
+    // then: Should contain all legacy → canonical mappings
+    expect(AGENT_NAME_MAP["omo"]).toBe("orchestrator")
+    expect(AGENT_NAME_MAP["OmO"]).toBe("orchestrator")
+    expect(AGENT_NAME_MAP["OmO-Plan"]).toBe("planner")
+    expect(AGENT_NAME_MAP["omo-plan"]).toBe("planner")
+    expect(AGENT_NAME_MAP["Planner-Sisyphus"]).toBe("planner")
+    expect(AGENT_NAME_MAP["plan-consultant"]).toBe("critic")
   })
 
   test("HOOK_NAME_MAP contains anthropic-auto-compact migration", () => {
@@ -806,12 +806,12 @@ describe("migrateConfigFile _migrations tracking", () => {
   }
 
   test("records migrations in _migrations field", () => {
-    // given: Config with old model, no prior migrations
+    // given: Config with old model, no prior migrations (canonical ID)
     const tmpDir = tempMigrationDir()
     const configPath = path.join(tmpDir, "oh-my-opencode.json")
     const rawConfig: Record<string, unknown> = {
       agents: {
-        sisyphus: { model: "openai/gpt-5.4-codex" },
+        orchestrator: { model: "openai/gpt-5.4-codex" },
       },
     }
 
@@ -827,12 +827,12 @@ describe("migrateConfigFile _migrations tracking", () => {
   })
 
   test("skips re-migration when _migrations contains the key", () => {
-    // given: Config with old model BUT migration already recorded
+    // given: Config with old model BUT migration already recorded (canonical ID)
     const tmpDir = tempMigrationDir()
     const configPath = path.join(tmpDir, "oh-my-opencode.json")
     const rawConfig: Record<string, unknown> = {
       agents: {
-        sisyphus: { model: "openai/gpt-5.4-codex" },
+        orchestrator: { model: "openai/gpt-5.4-codex" },
       },
       _migrations: ["model-version:openai/gpt-5.4-codex->openai/gpt-5.5"],
     }
@@ -842,8 +842,8 @@ describe("migrateConfigFile _migrations tracking", () => {
 
     // then: Should NOT rewrite (model stays as user set it)
     // Note: result may be true due to other migrations, but model should NOT change
-    const sisyphus = (rawConfig.agents as Record<string, Record<string, unknown>>).sisyphus
-    expect(sisyphus.model).toBe("openai/gpt-5.4-codex")
+    const orchestrator = (rawConfig.agents as Record<string, Record<string, unknown>>).orchestrator
+    expect(orchestrator.model).toBe("openai/gpt-5.4-codex")
 
     // cleanup
     fs.rmSync(tmpDir, { recursive: true })
@@ -855,7 +855,7 @@ describe("migrateConfigFile _migrations tracking", () => {
     const configPath = path.join(tmpDir, "oh-my-opencode.json")
     const rawConfig: Record<string, unknown> = {
       agents: {
-        prometheus: { model: "anthropic/claude-opus-4-4" },
+        planner: { model: "anthropic/claude-opus-4-4" },
       },
       _migrations: ["model-version:openai/gpt-5.4-codex->openai/gpt-5.5"],
     }
@@ -867,7 +867,7 @@ describe("migrateConfigFile _migrations tracking", () => {
     // (legacy + new) is written to the sidecar file exactly once.
     expect(result).toBe(true)
     expect(rawConfig._migrations).toBeUndefined()
-    expect((rawConfig.agents as Record<string, Record<string, unknown>>).prometheus.model).toBe("anthropic/claude-opus-4-7")
+    expect((rawConfig.agents as Record<string, Record<string, unknown>>).planner.model).toBe("anthropic/claude-opus-4-7")
 
     const sidecar = JSON.parse(fs.readFileSync(`${configPath}.migrations.json`, "utf-8"))
     expect(new Set(sidecar.appliedMigrations)).toEqual(new Set([
@@ -1139,8 +1139,8 @@ describe("migrateConfigFile with backup", () => {
     const testConfigPath = tempConfigPath("preserve-model")
     const rawConfig: Record<string, unknown> = {
       agents: {
-        "multimodal-looker": { model: "anthropic/claude-haiku-4-5" },
-        oracle: { model: "openai/gpt-5.5-preview" },
+        visualizer: { model: "anthropic/claude-haiku-4-5" },
+        auditor: { model: "openai/gpt-5.5-preview" },
         "my-custom-agent": { model: "google/gemini-3.1-pro" },
       },
     }
@@ -1155,18 +1155,18 @@ describe("migrateConfigFile with backup", () => {
     expect(needsWrite).toBe(false)
 
     const agents = rawConfig.agents as Record<string, Record<string, unknown>>
-    expect(agents["multimodal-looker"].model).toBe("anthropic/claude-haiku-4-5")
-    expect(agents.oracle.model).toBe("openai/gpt-5.5-preview")
+    expect(agents["visualizer"].model).toBe("anthropic/claude-haiku-4-5")
+    expect(agents.auditor.model).toBe("openai/gpt-5.5-preview")
     expect(agents["my-custom-agent"].model).toBe("google/gemini-3.1-pro")
   })
 
   test("preserves category setting when explicitly set", () => {
-    // given: Config with explicit category setting
+    // given: Config with explicit category setting (canonical IDs)
     const testConfigPath = tempConfigPath("preserve-category")
     const rawConfig: Record<string, unknown> = {
       agents: {
-        "multimodal-looker": { category: "quick" },
-        oracle: { category: "ultrabrain" },
+        visualizer: { category: "quick" },
+        auditor: { category: "ultrabrain" },
       },
     }
 
@@ -1180,8 +1180,8 @@ describe("migrateConfigFile with backup", () => {
     expect(needsWrite).toBe(false)
 
     const agents = rawConfig.agents as Record<string, Record<string, unknown>>
-    expect(agents["multimodal-looker"].category).toBe("quick")
-    expect(agents.oracle.category).toBe("ultrabrain")
+    expect(agents["visualizer"].category).toBe("quick")
+    expect(agents.auditor.category).toBe("ultrabrain")
   })
 
   test("does not write or create backups for experimental.task_system", () => {
@@ -1216,15 +1216,15 @@ describe("migrateConfigFile with backup", () => {
   })
 
   test("does not write when no migration needed", () => {
-     // given: Config with no migrations needed
+     // given: Config with no migrations needed (canonical ID)
      const testConfigPath = tempConfigPath("no-migration")
      const rawConfig: Record<string, unknown> = {
        agents: {
-         sisyphus: { model: "test" },
+         orchestrator: { model: "test" },
        },
      }
 
-     fs.writeFileSync(testConfigPath, globalThis.JSON.stringify({ agents: { sisyphus: { model: "test" } } }, null, 2))
+     fs.writeFileSync(testConfigPath, globalThis.JSON.stringify({ agents: { orchestrator: { model: "test" } } }, null, 2))
      cleanupPaths.push(testConfigPath)
 
      // Clean up any existing backup files from previous test runs
@@ -1352,11 +1352,11 @@ describe("migrateConfigFile with migration tracking via sidecar (#3263)", () => 
   }
 
   test("does not emit migration history when no migration applies", () => {
-    // given: Config with a model that does not appear in MODEL_VERSION_MAP
+    // given: Config with a model that does not appear in MODEL_VERSION_MAP (canonical ID)
     const testConfigPath = tempConfigPath("no-op")
     const rawConfig: Record<string, unknown> = {
       agents: {
-        sisyphus: { model: "openai/gpt-5.4-codex" },
+        orchestrator: { model: "openai/gpt-5.4-codex" },
       },
     }
     fs.writeFileSync(testConfigPath, JSON.stringify(rawConfig, null, 2))
@@ -1365,7 +1365,7 @@ describe("migrateConfigFile with migration tracking via sidecar (#3263)", () => 
 
     expect(needsWrite).toBe(false)
     expect(rawConfig._migrations).toBeUndefined()
-    expect((rawConfig.agents as Record<string, Record<string, unknown>>).sisyphus.model).toBe("openai/gpt-5.4-codex")
+    expect((rawConfig.agents as Record<string, Record<string, unknown>>).orchestrator.model).toBe("openai/gpt-5.4-codex")
     expect(fs.existsSync(sidecarPath(testConfigPath))).toBe(false)
   })
 
@@ -1374,7 +1374,7 @@ describe("migrateConfigFile with migration tracking via sidecar (#3263)", () => 
     const testConfigPath = tempConfigPath("sidecar-write")
     const rawConfig: Record<string, unknown> = {
       agents: {
-        oracle: { model: "anthropic/claude-opus-4-4" },
+        auditor: { model: "anthropic/claude-opus-4-4" },
       },
     }
     fs.writeFileSync(testConfigPath, JSON.stringify(rawConfig, null, 2))
@@ -1382,7 +1382,7 @@ describe("migrateConfigFile with migration tracking via sidecar (#3263)", () => 
     const needsWrite = migrateConfigFile(testConfigPath, rawConfig)
 
     expect(needsWrite).toBe(true)
-    expect((rawConfig.agents as Record<string, Record<string, unknown>>).oracle.model).toBe("anthropic/claude-opus-4-7")
+    expect((rawConfig.agents as Record<string, Record<string, unknown>>).auditor.model).toBe("anthropic/claude-opus-4-7")
     expect(rawConfig._migrations).toBeUndefined()
 
     const sidecar = JSON.parse(fs.readFileSync(sidecarPath(testConfigPath), "utf-8"))
@@ -1405,7 +1405,7 @@ describe("migrateConfigFile with migration tracking via sidecar (#3263)", () => 
     )
     const rawConfig: Record<string, unknown> = {
       agents: {
-        oracle: { model: "openai/gpt-5.4" },
+        auditor: { model: "openai/gpt-5.4" },
       },
     }
     fs.writeFileSync(testConfigPath, JSON.stringify(rawConfig, null, 2))
@@ -1413,7 +1413,7 @@ describe("migrateConfigFile with migration tracking via sidecar (#3263)", () => 
     const needsWrite = migrateConfigFile(testConfigPath, rawConfig)
 
     expect(needsWrite).toBe(false)
-    expect((rawConfig.agents as Record<string, Record<string, unknown>>).oracle.model).toBe("openai/gpt-5.4")
+    expect((rawConfig.agents as Record<string, Record<string, unknown>>).auditor.model).toBe("openai/gpt-5.4")
     expect(rawConfig._migrations).toBeUndefined()
   })
 
@@ -1426,7 +1426,7 @@ describe("migrateConfigFile with migration tracking via sidecar (#3263)", () => 
     const testConfigPath = tempConfigPath("bc-mirror")
     const rawConfig: Record<string, unknown> = {
       agents: {
-        oracle: { model: "openai/gpt-5.4" },
+        auditor: { model: "openai/gpt-5.4" },
       },
       _migrations: ["model-version:openai/gpt-5.4->openai/gpt-5.5"],
     }
@@ -1437,7 +1437,7 @@ describe("migrateConfigFile with migration tracking via sidecar (#3263)", () => 
     // needsWrite is true because we rewrote the config to drop _migrations
     expect(needsWrite).toBe(true)
     expect(rawConfig._migrations).toBeUndefined()
-    expect((rawConfig.agents as Record<string, Record<string, unknown>>).oracle.model).toBe("openai/gpt-5.4")
+    expect((rawConfig.agents as Record<string, Record<string, unknown>>).auditor.model).toBe("openai/gpt-5.4")
 
     const sidecar = JSON.parse(fs.readFileSync(sidecarPath(testConfigPath), "utf-8"))
     expect(sidecar.appliedMigrations).toEqual([
@@ -1462,7 +1462,7 @@ describe("migrateConfigFile with migration tracking via sidecar (#3263)", () => 
     )
     const rawConfig: Record<string, unknown> = {
       agents: {
-        oracle: { model: "anthropic/claude-opus-4-4" },
+        auditor: { model: "anthropic/claude-opus-4-4" },
       },
       _migrations: ["model-version:anthropic/claude-opus-4-4->anthropic/claude-opus-4-7"],
     }
@@ -1473,8 +1473,8 @@ describe("migrateConfigFile with migration tracking via sidecar (#3263)", () => 
     // needsWrite because the legacy _migrations field was stripped
     expect(needsWrite).toBe(true)
     expect(rawConfig._migrations).toBeUndefined()
-    // The reverted opus-4-5 value must be preserved
-    expect((rawConfig.agents as Record<string, Record<string, unknown>>).oracle.model).toBe("anthropic/claude-opus-4-4")
+    // The reverted opus-4-4 value must be preserved
+    expect((rawConfig.agents as Record<string, Record<string, unknown>>).auditor.model).toBe("anthropic/claude-opus-4-4")
 
     const sidecar = JSON.parse(fs.readFileSync(sidecarPath(testConfigPath), "utf-8"))
     expect(sidecar.appliedMigrations).toEqual([
@@ -1523,7 +1523,7 @@ describe("migrateConfigFile with migration tracking via sidecar (#3263)", () => 
     const testConfigPath = tempConfigPath("sidecar-fail")
     const rawConfig: Record<string, unknown> = {
       agents: {
-        oracle: { model: "anthropic/claude-opus-4-4" },
+        auditor: { model: "anthropic/claude-opus-4-4" },
       },
       _migrations: ["model-version:openai/gpt-5.4->openai/gpt-5.5"],
     }
@@ -1539,7 +1539,7 @@ describe("migrateConfigFile with migration tracking via sidecar (#3263)", () => 
     expect(Array.isArray(migrations)).toBe(true)
     expect(migrations).toContain("model-version:openai/gpt-5.4->openai/gpt-5.5")
     expect(migrations.length).toBeGreaterThanOrEqual(1)
-    expect((rawConfig.agents as Record<string, Record<string, unknown>>).oracle.model).toBe("anthropic/claude-opus-4-7")
+    expect((rawConfig.agents as Record<string, Record<string, unknown>>).auditor.model).toBe("anthropic/claude-opus-4-7")
 
     // Sidecar should still be the blocking directory because write failed
     expect(fs.statSync(sidecarPath(testConfigPath)).isDirectory()).toBe(true)
@@ -1550,7 +1550,7 @@ describe("migrateConfigFile with migration tracking via sidecar (#3263)", () => 
     const testConfigPath = tempConfigPath("sidecar-fail-no-prior")
     const rawConfig: Record<string, unknown> = {
       agents: {
-        oracle: { model: "anthropic/claude-opus-4-4" },
+        auditor: { model: "anthropic/claude-opus-4-4" },
       },
     }
     fs.writeFileSync(testConfigPath, JSON.stringify(rawConfig, null, 2))

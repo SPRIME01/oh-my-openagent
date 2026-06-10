@@ -107,36 +107,36 @@ describe("team-mode types", () => {
     }
   })
 
-  test("parseMember rejects hard-reject subagent types with exact messages", () => {
-    // given
+  test("parseMember rejects hard-reject subagent types with exact messages (canonical IDs)", () => {
+    // given - canonical IDs are the primary entries
     const cases = [
       [
-        "oracle",
-        "Agent 'oracle' is read-only (cannot write files). Team members must write to mailbox inbox files. Use delegate-task with subagent_type: 'oracle' for read-only analysis instead.",
+        "auditor",
+        "Agent 'auditor' is read-only (cannot write files). Team members must write to mailbox inbox files. Use delegate-task with subagent_type: 'auditor' for read-only analysis instead.",
       ],
       [
         "librarian",
         "Agent 'librarian' is read-only (write/edit denied). Cannot write to mailbox as team member. Use delegate-task for research queries instead.",
       ],
       [
-        "explore",
-        "Agent 'explore' is read-only (write/edit denied). Cannot write to mailbox as team member. Use delegate-task for codebase exploration instead.",
+        "scout",
+        "Agent 'scout' is read-only (write/edit denied). Cannot write to mailbox as team member. Use delegate-task for codebase exploration instead.",
       ],
       [
-        "multimodal-looker",
-        "Agent 'multimodal-looker' has read-only tool access (only 'read' allowed). Cannot write to mailbox as team member.",
+        "visualizer",
+        "Agent 'visualizer' has read-only tool access (only 'read' allowed). Cannot write to mailbox as team member.",
       ],
       [
-        "metis",
-        "Agent 'metis' is read-only (pre-planning consultant). Cannot write to mailbox as team member. Use delegate-task for pre-planning analysis instead.",
+        "critic",
+        "Agent 'critic' is read-only (pre-planning consultant). Cannot write to mailbox as team member. Use delegate-task for pre-planning analysis instead.",
       ],
       [
-        "momus",
-        "Agent 'momus' is read-only (plan reviewer). Cannot write to mailbox as team member. Use delegate-task for plan review instead.",
+        "validator",
+        "Agent 'validator' is read-only (plan reviewer). Cannot write to mailbox as team member. Use delegate-task for plan review instead.",
       ],
       [
-        "prometheus",
-        "Agent 'prometheus' is plan-mode-only; can only write to .omo/*.md (enforced by prometheusMdOnly hook). Cannot write to team mailbox. Use delegate-task with subagent_type: 'plan' instead.",
+        "planner",
+        "Agent 'planner' is plan-mode-only; can only write to .omo/*.md (enforced by plannerMdOnly hook). Cannot write to team mailbox. Use delegate-task with subagent_type: 'plan' instead.",
       ],
     ] as const
 
@@ -147,6 +147,18 @@ describe("team-mode types", () => {
         parseMember({ kind: "subagent_type", name: "x", subagent_type: subagentType }),
       ).toThrow(expectedMessage)
     }
+  })
+
+  test("parseMember rejects legacy IDs that canonicalize to hard-reject agents", () => {
+    // given - legacy IDs canonicalize and hit the same rejection
+    // when/then
+    expect(() =>
+      parseMember({ kind: "subagent_type", name: "x", subagent_type: "oracle" }),
+    ).toThrow("Agent 'auditor' is read-only")
+
+    expect(() =>
+      parseMember({ kind: "subagent_type", name: "x", subagent_type: "explore" }),
+    ).toThrow("Agent 'scout' is read-only")
   })
 
   test("parseMember returns valid category member", () => {
@@ -261,23 +273,21 @@ describe("team-mode types", () => {
       { eligible: 0, conditional: 0, "hard-reject": 0 },
     )
 
-    // then
-    expect(entries).toHaveLength(11)
-    expect(verdictCounts).toEqual({ eligible: 3, conditional: 1, "hard-reject": 7 })
-    expect(AGENT_ELIGIBILITY_REGISTRY.hephaestus.rejectionMessage).toBe(
-      "Agent 'hephaestus' lacks teammate permission. Either apply D-36 (add teammate: \"allow\" in tool-config-handler.ts) or use subagent_type: \"sisyphus\" instead.",
+    // then - 11 canonical + 10 legacy = 21 entries
+    expect(entries).toHaveLength(21)
+    expect(verdictCounts).toEqual({ eligible: 6, conditional: 2, "hard-reject": 13 })
+    // Canonical entries
+    expect(AGENT_ELIGIBILITY_REGISTRY.architect.rejectionMessage).toBe(
+      "Agent 'architect' lacks teammate permission. Either apply D-36 (add teammate: \"allow\" in tool-config-handler.ts) or use subagent_type: \"orchestrator\" instead.",
     )
-    expect(AGENT_ELIGIBILITY_REGISTRY.oracle.rejectionMessage).toBe(
-      "Agent 'oracle' is read-only (cannot write files). Team members must write to mailbox inbox files. Use delegate-task with subagent_type: 'oracle' for read-only analysis instead.",
+    expect(AGENT_ELIGIBILITY_REGISTRY.auditor.rejectionMessage).toBe(
+      "Agent 'auditor' is read-only (cannot write files). Team members must write to mailbox inbox files. Use delegate-task with subagent_type: 'auditor' for read-only analysis instead.",
     )
     expect(AGENT_ELIGIBILITY_REGISTRY.librarian.rejectionMessage).toBe(
       "Agent 'librarian' is read-only (write/edit denied). Cannot write to mailbox as team member. Use delegate-task for research queries instead.",
     )
-    expect(AGENT_ELIGIBILITY_REGISTRY.explore.rejectionMessage).toBe(
-      "Agent 'explore' is read-only (write/edit denied). Cannot write to mailbox as team member. Use delegate-task for codebase exploration instead.",
-    )
-    expect(AGENT_ELIGIBILITY_REGISTRY["multimodal-looker"].rejectionMessage).toBe(
-      "Agent 'multimodal-looker' has read-only tool access (only 'read' allowed). Cannot write to mailbox as team member.",
+    expect(AGENT_ELIGIBILITY_REGISTRY.scout.rejectionMessage).toBe(
+      "Agent 'scout' is read-only (write/edit denied). Cannot write to mailbox as team member. Use delegate-task for codebase exploration instead.",
     )
     expect(AGENT_ELIGIBILITY_REGISTRY.metis.rejectionMessage).toBe(
       "Agent 'metis' is read-only (pre-planning consultant). Cannot write to mailbox as team member. Use delegate-task for pre-planning analysis instead.",

@@ -66,6 +66,9 @@ describe("executeOnCompleteHook", () => {
       SHELL: process.env.SHELL,
       PSModulePath: process.env.PSModulePath,
       ComSpec: process.env.ComSpec,
+      BASH_VERSION: process.env.BASH_VERSION,
+      MSYSTEM: process.env.MSYSTEM,
+      WSL_DISTRO_NAME: process.env.WSL_DISTRO_NAME,
     }
     logCalls = []
   })
@@ -117,6 +120,9 @@ describe("executeOnCompleteHook", () => {
     Object.defineProperty(process, "platform", { value: "win32" })
     process.env.PSModulePath = "C:\\Program Files\\PowerShell\\Modules"
     delete process.env.SHELL
+    delete process.env.BASH_VERSION
+    delete process.env.MSYSTEM
+    delete process.env.WSL_DISTRO_NAME
     const { deps, spawnCalls } = createHookDeps()
     const executeOnCompleteHook = await importFreshExecuteOnCompleteHook()
 
@@ -139,6 +145,9 @@ describe("executeOnCompleteHook", () => {
     Object.defineProperty(process, "platform", { value: "linux" })
     process.env.PSModulePath = "/usr/local/share/powershell/Modules"
     delete process.env.SHELL
+    delete process.env.BASH_VERSION
+    delete process.env.MSYSTEM
+    delete process.env.WSL_DISTRO_NAME
     const { deps, spawnCalls } = createHookDeps()
     const executeOnCompleteHook = await importFreshExecuteOnCompleteHook()
 
@@ -161,6 +170,9 @@ describe("executeOnCompleteHook", () => {
     Object.defineProperty(process, "platform", { value: "win32" })
     delete process.env.PSModulePath
     delete process.env.SHELL
+    delete process.env.BASH_VERSION
+    delete process.env.MSYSTEM
+    delete process.env.WSL_DISTRO_NAME
     process.env.ComSpec = "C:\\Windows\\System32\\cmd.exe"
     const { deps, spawnCalls } = createHookDeps()
     const executeOnCompleteHook = await importFreshExecuteOnCompleteHook()

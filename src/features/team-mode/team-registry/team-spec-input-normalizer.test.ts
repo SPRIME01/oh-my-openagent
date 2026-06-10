@@ -22,7 +22,7 @@ describe("normalizeTeamSpecInput", () => {
     expect(normalizedSpec).toMatchObject({
       leadAgentId: "lead",
       members: [
-        { name: "lead", kind: "subagent_type", subagent_type: "sisyphus" },
+        { name: "lead", kind: "subagent_type", subagent_type: "orchestrator" },
         { name: "quick-1", kind: "category", category: "quick" },
       ],
     })

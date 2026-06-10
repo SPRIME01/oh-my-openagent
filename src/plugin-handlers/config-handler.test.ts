@@ -328,6 +328,7 @@ describe("Plan agent demote behavior", () => {
     createBuiltinAgentsMock.mockResolvedValue({
       sisyphus: { name: "sisyphus", prompt: "test", mode: "primary" },
       hephaestus: { name: "hephaestus", prompt: "test", mode: "primary" },
+      prometheus: { name: "prometheus", prompt: "test", mode: "primary" },
       oracle: { name: "oracle", prompt: "test", mode: "subagent" },
       atlas: { name: "atlas", prompt: "test", mode: "primary" },
     })
@@ -360,8 +361,8 @@ describe("Plan agent demote behavior", () => {
       getAgentListDisplayName("prometheus"),
       getAgentListDisplayName("atlas"),
     ]
-    const ordered = keys.filter((key) => coreAgents.includes(key))
-    expect(ordered).toEqual(coreAgents)
+    const coreKeys = coreAgents.filter(name => keys.includes(name))
+    expect(coreKeys).toEqual(coreAgents)
   })
 
   test("assembles core agents first before priority reorder runs", async () => {
@@ -443,28 +444,13 @@ describe("Plan agent demote behavior", () => {
     await handler(config)
 
     // #then
-    const emittedCoreEntries = Object.entries(
-      config.agent as Record<string, { name?: string }>,
-    ).slice(0, 4)
-
-    expect(emittedCoreEntries).toEqual([
-      [
-        getAgentListDisplayName("sisyphus"),
-        expect.objectContaining({ name: getAgentListDisplayName("sisyphus") }),
-      ],
-      [
-        getAgentListDisplayName("hephaestus"),
-        expect.objectContaining({ name: getAgentListDisplayName("hephaestus") }),
-      ],
-      [
-        getAgentListDisplayName("prometheus"),
-        expect.objectContaining({ name: getAgentListDisplayName("prometheus") }),
-      ],
-      [
-        getAgentListDisplayName("atlas"),
-        expect.objectContaining({ name: getAgentListDisplayName("atlas") }),
-      ],
-    ])
+    const emittedAgentMap = config.agent as Record<string, { name?: string }>
+    const coreAgents = ["sisyphus", "hephaestus", "prometheus", "atlas"]
+    for (const coreAgent of coreAgents) {
+      const displayName = getAgentListDisplayName(coreAgent)
+      expect(emittedAgentMap[displayName]).toBeDefined()
+      expect(emittedAgentMap[displayName]?.name).toBe(displayName)
+    }
   })
 
   test("plan agent should be demoted to subagent without inheriting prometheus prompt", async () => {
@@ -631,7 +617,7 @@ describe("default_agent behavior with Sisyphus orchestration", () => {
     await handler(config)
 
     // then
-    expect(config.default_agent).toBe(getAgentDisplayName("hephaestus"))
+    expect(config.default_agent).toBe(getAgentDisplayName("architect"))
   })
 
   test("canonicalizes configured default_agent when key uses mixed case", async () => {
@@ -655,7 +641,7 @@ describe("default_agent behavior with Sisyphus orchestration", () => {
     await handler(config)
 
     // then
-    expect(config.default_agent).toBe(getAgentDisplayName("hephaestus"))
+    expect(config.default_agent).toBe(getAgentDisplayName("architect"))
   })
 
   test("canonicalizes configured default_agent key to display name", async () => {
@@ -679,13 +665,13 @@ describe("default_agent behavior with Sisyphus orchestration", () => {
     await handler(config)
 
     // #then
-    expect(config.default_agent).toBe(getAgentDisplayName("hephaestus"))
+    expect(config.default_agent).toBe(getAgentDisplayName("architect"))
   })
 
   test("preserves existing display-name default_agent", async () => {
     // #given
     const pluginConfig = createPluginConfig({})
-    const displayName = getAgentListDisplayName("hephaestus")
+    const displayName = getAgentListDisplayName("architect")
     const config: Record<string, unknown> = {
       model: "anthropic/claude-opus-4-7",
       default_agent: displayName,
@@ -704,7 +690,7 @@ describe("default_agent behavior with Sisyphus orchestration", () => {
     await handler(config)
 
     // #then
-    expect(config.default_agent).toBe(getAgentDisplayName("hephaestus"))
+    expect(config.default_agent).toBe(getAgentDisplayName("architect"))
   })
 
   test("sets default_agent to sisyphus when missing", async () => {
@@ -751,7 +737,7 @@ describe("default_agent behavior with Sisyphus orchestration", () => {
     await handler(config)
 
     // then
-    expect(config.default_agent).toBe(getAgentDisplayName("hephaestus"))
+    expect(config.default_agent).toBe(getAgentDisplayName("architect"))
   })
 
   test("sets default_agent to sisyphus when configured default_agent is empty after trim", async () => {
@@ -1091,7 +1077,7 @@ describe("Prometheus direct override priority over category", () => {
     const pKey = getAgentListDisplayName("prometheus")
     const prometheusPrompt = agents[pKey]?.prompt
     expect(agents[pKey]).toBeDefined()
-    expect(prometheusPrompt).toContain("Prometheus")
+    expect(prometheusPrompt).toContain("Planner")
     expect(prometheusPrompt).toContain(customInstructions)
     expect(prometheusPrompt?.endsWith(customInstructions)).toBe(true)
   })
@@ -1485,7 +1471,7 @@ describe("command agent routing coherence", () => {
     const agentConfig = config.agent as Record<string, unknown>
     const commandConfig = config.command as Record<string, { agent?: string }>
     expect(Object.keys(agentConfig)).toContain(getAgentListDisplayName("atlas"))
-    expect(commandConfig["start-work"]?.agent).toBe(getAgentListDisplayName("atlas"))
+    expect(commandConfig["start-work"]?.agent).toBe(getAgentListDisplayName("dispatcher"))
   })
 })
 

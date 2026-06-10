@@ -20,32 +20,32 @@ function makeSpec(overrides: Partial<TeamSpec> = {}): TeamSpec {
 }
 
 describe("resolveCallerTeamLead", () => {
-  test("returns an eligible sisyphus lead for the plain display name", () => {
+  test("returns an eligible orchestrator lead for the legacy display name", () => {
     // given
     const rawAgentName = "Sisyphus"
 
     // when
     const result = resolveCallerTeamLead(rawAgentName)
 
-    // then
+    // then - "Sisyphus" resolves to canonical "orchestrator"
     expect(result).toEqual({
-      agentTypeId: "sisyphus",
+      agentTypeId: "orchestrator",
       displayName: "Sisyphus",
       isEligibleForTeamLead: true,
     })
   })
 
-  test("returns an eligible sisyphus lead for the suffixed display name", () => {
+  test("returns an eligible orchestrator lead for the suffixed display name", () => {
     // given
     const rawAgentName = "Sisyphus - Ultraworker"
 
     // when
     const result = resolveCallerTeamLead(rawAgentName)
 
-    // then
+    // then - resolves to canonical "orchestrator" but preserves original display name
     expect(result).toEqual({
-      agentTypeId: "sisyphus",
-      displayName: "Sisyphus - ultraworker",
+      agentTypeId: "orchestrator",
+      displayName: "Sisyphus - Ultraworker",
       isEligibleForTeamLead: true,
     })
   })
@@ -59,7 +59,7 @@ describe("resolveCallerTeamLead", () => {
 
     // then
     expect(result).toEqual({
-      agentTypeId: "sisyphus",
+      agentTypeId: "orchestrator",
       displayName: "Sisyphus",
       isEligibleForTeamLead: true,
     })
@@ -76,14 +76,14 @@ describe("resolveCallerTeamLead", () => {
     expect(result).toEqual({ isEligibleForTeamLead: false })
   })
 
-  test("returns not eligible for read-only agents", () => {
+  test("returns not eligible for read-only agents (canonical: auditor)", () => {
     // given
     const rawAgentName = "Oracle"
 
     // when
     const result = resolveCallerTeamLead(rawAgentName)
 
-    // then
+    // then - "Oracle" resolves to canonical "auditor" which is hard-reject
     expect(result).toEqual({
       displayName: "Oracle",
       isEligibleForTeamLead: false,

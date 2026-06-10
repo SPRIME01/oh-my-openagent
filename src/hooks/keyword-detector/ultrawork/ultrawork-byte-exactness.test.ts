@@ -19,28 +19,28 @@ const ULTRAWORK_PROMPT_BASELINES: readonly UltraworkPromptBaseline[] = [
     agentName: "sisyphus",
     modelID: "claude-sonnet-4-6",
     expectedSource: "default",
-    sha256: "4485ef94d3b4b0835b20e42f2874e12b886a0dbed7256c0a2ce37d5e35aa6692",
+    sha256: "64faa01cc05d8d934519e08fea95cbf85cbcab4828565b9c65b68d040657400e",
   },
   {
     name: "gpt",
     agentName: "sisyphus",
     modelID: "gpt-5.5",
     expectedSource: "gpt",
-    sha256: "538980d3a2ff0847409d8682c5dd3343e2e26f1a9ed8f02398a6688769940337",
+    sha256: "3b4fbad77e36c67c4350d5b80791a62b824b3b561b8832337d528b63ae324380",
   },
   {
     name: "gemini",
     agentName: "sisyphus",
     modelID: "gemini-3.1-pro",
     expectedSource: "gemini",
-    sha256: "16c26365148818a38009fa4e8acbd13172a26ddb84c276cff5e671b10da24511",
+    sha256: "e7e926321398763858d827026daef0b831a648be4fef4be56fd12937b9624cb9",
   },
   {
     name: "planner",
     agentName: "prometheus",
     modelID: "gpt-5.5",
     expectedSource: "planner",
-    sha256: "bdb4573634cde51b7c593cdc4a6c8dcf37d405a9963d77a24bf8dd88bbfe93d7",
+    sha256: "41737317f558cb57e9cd0d06984ca63da85690af8b82649a7d54f08b2b8bd6f7",
   },
 ]
 

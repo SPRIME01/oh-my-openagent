@@ -1,11 +1,23 @@
 import { z } from "zod"
 
 export const BuiltinAgentNameSchema = z.enum([
+  // Canonical (ergonomic) IDs — primary
+  "orchestrator",
+  "architect",
+  "planner",
+  "dispatcher",
+  "implementer",
+  "auditor",
+  "librarian",
+  "scout",
+  "critic",
+  "validator",
+  "visualizer",
+  // Legacy IDs — accepted as compatibility aliases
   "sisyphus",
   "hephaestus",
   "prometheus",
   "oracle",
-  "librarian",
   "explore",
   "multimodal-looker",
   "metis",
@@ -31,6 +43,19 @@ export const BuiltinSkillNameSchema = z.enum([
 export const OverridableAgentNameSchema = z.enum([
   "build",
   "plan",
+  // Canonical IDs
+  "orchestrator",
+  "architect",
+  "planner",
+  "dispatcher",
+  "implementer",
+  "auditor",
+  "librarian",
+  "scout",
+  "critic",
+  "validator",
+  "visualizer",
+  // Legacy IDs
   "sisyphus",
   "hephaestus",
   "sisyphus-junior",
@@ -39,7 +64,6 @@ export const OverridableAgentNameSchema = z.enum([
   "metis",
   "momus",
   "oracle",
-  "librarian",
   "explore",
   "multimodal-looker",
   "atlas",

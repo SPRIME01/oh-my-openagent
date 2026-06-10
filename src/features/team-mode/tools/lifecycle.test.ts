@@ -102,7 +102,7 @@ describe("team lifecycle tools", () => {
       config,
       backgroundManager,
       undefined,
-      { callerAgentTypeId: "sisyphus", parentMessageID: expect.any(String) },
+      { callerAgentTypeId: "orchestrator", parentMessageID: expect.any(String) },
     )
   })
 
@@ -345,7 +345,7 @@ describe("team lifecycle tools", () => {
 
     // then
     expect(errorMessage).toContain("team_create denied")
-    expect(errorMessage).toContain("prometheus")
+    expect(errorMessage).toContain("planner")
     expect(errorMessage).toContain("hard-reject")
     expect(createTeamRunMock).not.toHaveBeenCalled()
   })

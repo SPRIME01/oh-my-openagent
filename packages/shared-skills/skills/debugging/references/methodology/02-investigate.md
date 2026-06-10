@@ -50,7 +50,7 @@ When the `team_*` tools are present, create a **debug-squad** team and split inv
 ```json
 {
   "name": "debug-squad",
-  "lead": { "kind": "subagent_type", "subagent_type": "sisyphus" },
+  "lead": { "kind": "subagent_type", "subagent_type": "orchestrator" },
   "members": [
     {
       "kind": "category",
@@ -70,7 +70,7 @@ When the `team_*` tools are present, create a **debug-squad** team and split inv
     {
       "kind": "category",
       "category": "deep",
-      "prompt": "You are the Trace Correlator. Your job: take findings from the other members and cross-link them. Build a causal chain from symptom to suspected cause. Identify missing evidence. Propose the next single most-decisive runtime query. Never edit source code; only reason across already-captured evidence. If hypotheses diverge sharply after correlation, tell the Lead immediately — that is the signal for the Oracle Triple."
+      "prompt": "You are the Trace Correlator. Your job: take findings from the other members and cross-link them. Build a causal chain from symptom to suspected cause. Identify missing evidence. Propose the next single most-decisive runtime query. Never edit source code; only reason across already-captured evidence. If hypotheses diverge sharply after correlation, tell the Lead immediately — that is the signal for the Auditor Triple."
     }
   ]
 }
@@ -84,17 +84,17 @@ When the `team_*` tools are present, create a **debug-squad** team and split inv
 - Synthesize member reports into updated hypothesis statuses.
 - Decide when to disband: `team_shutdown_request` → `team_approve_shutdown` → `team_delete`.
 
-**Team does NOT include Oracle** — Oracle is a hard-reject team member type. Oracle is used separately in Phase 4 (see `04-oracle-triple.md`).
+**Team does NOT include Auditor** — Auditor is a hard-reject team member type. Auditor is used separately in Phase 4 (see `04-oracle-triple.md`).
 
 ### Path B: Team mode DISABLED
 
-Fan out async explore/deep subagents instead. Same rule: one hypothesis per subagent.
+Fan out async scout/deep subagents instead. Same rule: one hypothesis per subagent.
 
 ```
-task(subagent_type="explore", load_skills=[], run_in_background=true,
+task(subagent_type="scout", load_skills=[], run_in_background=true,
      prompt="[CONTEXT: bug summary + which hypothesis you own + what state to look at]
      Runtime state investigation for hypothesis 1: ...")
-task(subagent_type="explore", load_skills=[], run_in_background=true,
+task(subagent_type="scout", load_skills=[], run_in_background=true,
      prompt="Log/timing investigation for hypothesis 2: ...")
 task(category="deep", load_skills=[], run_in_background=true,
      prompt="Reproduction minimizer for hypothesis 3: ...")

@@ -90,7 +90,7 @@ let readProviderModelsCacheSpy: { mockRestore: () => void } | undefined
 function createPluginConfig(mode: HarnessMode) {
   return unsafeTestValue<EventHandlerArgs["pluginConfig"]>({
     agents: {
-      sisyphus: {
+      orchestrator: {
         fallback_models: CLIPROXYAPI_FALLBACKS,
       },
     },
@@ -255,7 +255,7 @@ async function primeMainSession(
           content: [],
           modelID: PRIMARY_MODEL.modelID,
           providerID: PRIMARY_MODEL.providerID,
-          agent: "Sisyphus - Ultraworker",
+          agent: "Orchestrator",
           path: { cwd: "/tmp", root: "/tmp" },
         },
       },
@@ -285,7 +285,7 @@ async function triggerSessionError(
       type: "session.error",
       properties: {
         sessionID,
-        agent: "sisyphus",
+        agent: "orchestrator",
         providerID: PRIMARY_MODEL.providerID,
         modelID: PRIMARY_MODEL.modelID,
         model: PRIMARY_MODEL_STRING,
@@ -307,7 +307,7 @@ async function triggerSessionStatusRetry(
       type: "session.status",
       properties: {
         sessionID,
-        agent: "sisyphus",
+        agent: "orchestrator",
         model: PRIMARY_MODEL_STRING,
         status: {
           type: "retry",
@@ -337,7 +337,7 @@ async function triggerAssistantMessageError(
           model: PRIMARY_MODEL_STRING,
           modelID: PRIMARY_MODEL.modelID,
           providerID: PRIMARY_MODEL.providerID,
-          agent: "Sisyphus - Ultraworker",
+          agent: "Orchestrator",
           path: { cwd: "/tmp", root: "/tmp" },
           error: {
             statusCode: 529,
@@ -382,7 +382,7 @@ describe("CLIProxyAPI-only fallback matrix", () => {
 
     const output = await sendNextMessage(harness.chatMessageHandler, {
       sessionID,
-      agent: "sisyphus",
+      agent: "orchestrator",
       model: PRIMARY_MODEL,
     })
 
@@ -401,7 +401,7 @@ describe("CLIProxyAPI-only fallback matrix", () => {
 
     const output = await sendNextMessage(harness.chatMessageHandler, {
       sessionID,
-      agent: "sisyphus",
+      agent: "orchestrator",
       model: PRIMARY_MODEL,
     })
 
@@ -420,7 +420,7 @@ describe("CLIProxyAPI-only fallback matrix", () => {
 
     const output = await sendNextMessage(harness.chatMessageHandler, {
       sessionID,
-      agent: "sisyphus",
+      agent: "orchestrator",
       model: PRIMARY_MODEL,
     })
 
@@ -439,7 +439,7 @@ describe("CLIProxyAPI-only fallback matrix", () => {
 
     const output = await sendNextMessage(harness.chatMessageHandler, {
       sessionID,
-      agent: "sisyphus",
+      agent: "orchestrator",
       model: PRIMARY_MODEL,
     })
 
@@ -458,7 +458,7 @@ describe("CLIProxyAPI-only fallback matrix", () => {
 
     const output = await sendNextMessage(harness.chatMessageHandler, {
       sessionID,
-      agent: "sisyphus",
+      agent: "orchestrator",
     })
 
     expect(harness.abortCalls).toEqual([])
@@ -477,7 +477,7 @@ describe("CLIProxyAPI-only fallback matrix", () => {
 
     const output = await sendNextMessage(harness.chatMessageHandler, {
       sessionID,
-      agent: "sisyphus",
+      agent: "orchestrator",
     })
 
     expect(harness.abortCalls).toEqual([sessionID])
@@ -496,7 +496,7 @@ describe("CLIProxyAPI-only fallback matrix", () => {
 
     const output = await sendNextMessage(harness.chatMessageHandler, {
       sessionID,
-      agent: "sisyphus",
+      agent: "orchestrator",
     })
 
     expect(harness.abortCalls).toEqual([])
@@ -515,7 +515,7 @@ describe("CLIProxyAPI-only fallback matrix", () => {
 
     const output = await sendNextMessage(harness.chatMessageHandler, {
       sessionID,
-      agent: "sisyphus",
+      agent: "orchestrator",
     })
 
     expect(harness.abortCalls).toEqual([])
@@ -534,7 +534,7 @@ describe("CLIProxyAPI-only fallback matrix", () => {
 
     const output = await sendNextMessage(harness.chatMessageHandler, {
       sessionID,
-      agent: "sisyphus",
+      agent: "orchestrator",
     })
 
     expect(harness.abortCalls).toEqual([sessionID])
@@ -553,7 +553,7 @@ describe("CLIProxyAPI-only fallback matrix", () => {
 
     const output = await sendNextMessage(harness.chatMessageHandler, {
       sessionID,
-      agent: "sisyphus",
+      agent: "orchestrator",
     })
 
     expect(harness.abortCalls).toEqual([])

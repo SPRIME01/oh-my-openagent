@@ -118,7 +118,7 @@ describe("executeSync", () => {
     const promptInput = recorder.getCapturedInput()
     expect(promptInput).toBeDefined()
     expect(promptInput?.path.id).toBe("ses-test-123")
-    expect(promptInput?.body.agent).toBe("explore")
+    expect(promptInput?.body.agent).toBe("Scout")
     expect(promptInput?.body.tools.question).toBe(false)
     expect(promptInput?.body.tools.task).toBe(false)
     expect(promptInput?.body.parts).toEqual([{ type: "text", text: "find something" }])
@@ -142,10 +142,10 @@ describe("executeSync", () => {
 
     //#then
     const promptInput = recorder.getCapturedInput()
-    expect(promptInput?.body.agent).toBe("Sisyphus - ultraworker")
+    expect(promptInput?.body.agent).toBe("Orchestrator")
   })
 
-  test("#given subagent_type is the lowercase config key 'hephaestus' #when executeSync runs #then prompt receives the registered display name 'Hephaestus - Deep Agent'", async () => {
+  test("#given subagent_type is the lowercase config key 'hephaestus' #when executeSync runs #then prompt receives the canonical display name 'Architect'", async () => {
     //#given
     const executeSync = await importExecuteSync()
     const deps = createDependencies()
@@ -163,10 +163,10 @@ describe("executeSync", () => {
 
     //#then — SDK rejects raw config keys with UnknownError; the dispatch must translate
     const promptInput = recorder.getCapturedInput()
-    expect(promptInput?.body.agent).toBe("Hephaestus - Deep Agent")
+    expect(promptInput?.body.agent).toBe("Architect")
   })
 
-  test("#given subagent_type is the lowercase config key 'sisyphus-junior' #when executeSync runs #then prompt receives the registered display name 'Sisyphus-Junior'", async () => {
+  test("#given subagent_type is the lowercase config key 'sisyphus-junior' #when executeSync runs #then prompt receives the canonical display name 'Implementer'", async () => {
     //#given
     const executeSync = await importExecuteSync()
     const deps = createDependencies()
@@ -184,17 +184,17 @@ describe("executeSync", () => {
 
     //#then
     const promptInput = recorder.getCapturedInput()
-    expect(promptInput?.body.agent).toBe("Sisyphus-Junior")
+    expect(promptInput?.body.agent).toBe("Implementer")
   })
 
-  test("#given subagent_type is already a display name like 'explore' (config key == display name) #when executeSync runs #then prompt receives 'explore' unchanged", async () => {
-    //#given a same-keyed agent must not be double-translated
+  test("#given subagent_type is a canonical key 'scout' #when executeSync runs #then prompt receives 'Scout' display name", async () => {
+    //#given a canonical-keyed agent must resolve to its display name
     const executeSync = await importExecuteSync()
     const deps = createDependencies()
     const toolContext = createToolContext()
     const recorder = createPromptAsyncRecorder()
     const args = {
-      subagent_type: "explore",
+      subagent_type: "scout",
       description: "task",
       prompt: "do the thing",
       run_in_background: false,
@@ -205,7 +205,7 @@ describe("executeSync", () => {
 
     //#then
     const promptInput = recorder.getCapturedInput()
-    expect(promptInput?.body.agent).toBe("explore")
+    expect(promptInput?.body.agent).toBe("Scout")
   })
 
   test("returns processed response with task metadata footer", async () => {
@@ -390,7 +390,7 @@ describe("executeSync", () => {
       )
 
       //#then
-      expect(observed[0]?.agent).toBe("explore")
+      expect(observed[0]?.agent).toBe("Scout")
       expect(observed[0]?.tools?.question).toBe(false)
       expect(observed[0]?.tools?.task).toBe(false)
       expect(observed[0]?.bootstrap?.retryParts[0]?.text).toContain("collect bootstrap evidence")
@@ -451,7 +451,7 @@ describe("executeSync", () => {
 
     //#then
     const promptInput = recorder.getCapturedInput()
-    expect(promptInput?.body.agent).toBe("Sisyphus - ultraworker")
+    expect(promptInput?.body.agent).toBe("Orchestrator")
   })
 
   test("returns generic prompt failure with task metadata", async () => {
@@ -643,7 +643,7 @@ describe("executeSync", () => {
     await executeSync(args, toolContext, createContext(recorder.promptAsync) as never, deps)
 
     //#then
-    expect(recorder.getCapturedInput()?.body.agent).toBe("Hephaestus - Deep Agent")
+    expect(recorder.getCapturedInput()?.body.agent).toBe("Architect")
   })
 })
 

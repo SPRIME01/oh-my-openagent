@@ -31,7 +31,7 @@ ultrawork
 
 That's it. The agent figures everything out — explores your codebase, researches patterns, implements the feature, verifies with diagnostics. Keeps working until done.
 
-Want more control? Press **Tab** to enter [Prometheus mode](./orchestration.md) for interview-based planning, then run `/start-work` for full orchestration.
+Want more control? Press **Tab** to enter [Planner mode](./orchestration.md) for interview-based planning, then run `/start-work` for full orchestration.
 
 ---
 
@@ -56,17 +56,17 @@ User Request
     ↓
 [IntentGate] — Classifies what you actually want
     ↓
-[Sisyphus] — Main orchestrator, plans and delegates
+[Orchestrator] — Main orchestrator, plans and delegates
     ↓
-    ├─→ [Prometheus] — Strategic planning (interview mode)
-    ├─→ [Atlas] — Todo orchestration and execution
-    ├─→ [Oracle] — Architecture consultation
+    ├─→ [Planner] — Strategic planning (interview mode)
+    ├─→ [Dispatcher] — Todo orchestration and execution
+    ├─→ [Auditor] — Architecture consultation
     ├─→ [Librarian] — Documentation/code search
-    ├─→ [Explore] — Fast codebase grep
+    ├─→ [Scout] — Fast codebase grep
     └─→ [Category-based agents] — Specialized by task type
 ```
 
-When Sisyphus delegates to a subagent, it doesn't pick a model name. It picks a **category** — `visual-engineering`, `ultrabrain`, `deep`, `artistry`, `quick`, `unspecified-low`, `unspecified-high`, `writing`. The category automatically maps to the right model. You touch nothing.
+When Orchestrator delegates to a subagent, it doesn't pick a model name. It picks a **category** — `visual-engineering`, `ultrabrain`, `deep`, `artistry`, `quick`, `unspecified-low`, `unspecified-high`, `writing`. The category automatically maps to the right model. You touch nothing.
 
 For a deep dive into how agents collaborate, see the [Orchestration System Guide](./orchestration.md).
 
@@ -74,58 +74,58 @@ For a deep dive into how agents collaborate, see the [Orchestration System Guide
 
 ## Meet the Agents
 
-### Sisyphus: The Discipline Agent
+### Orchestrator: The Discipline Agent
 
 Named after the Greek myth. He rolls the boulder every day. Never stops. Never gives up.
 
-Sisyphus is your main orchestrator. He plans, delegates to specialists, and drives tasks to completion with aggressive parallel execution. He doesn't stop halfway. He doesn't get distracted. He finishes.
+Orchestrator is your main orchestrator. He plans, delegates to specialists, and drives tasks to completion with aggressive parallel execution. He doesn't stop halfway. He doesn't get distracted. He finishes.
 
 **Recommended models:**
 
-- **Claude Opus 4.7** — Best overall experience. Sisyphus was built with Claude-optimized prompts.
-- **Kimi K2.6** / **K2.5** — Great Claude-like alternatives. K2.6 is the current default fallback in the primary Sisyphus chain; many users run K2.6 or the K2.5/K2.6 combo exclusively.
+- **Claude Opus 4.7** — Best overall experience. Orchestrator was built with Claude-optimized prompts.
+- **Kimi K2.6** / **K2.5** — Great Claude-like alternatives. K2.6 is the current default fallback in the primary Orchestrator chain; many users run K2.6 or the K2.5/K2.6 combo exclusively.
 - **GLM 5** — Solid option, especially via Z.ai.
 
-Sisyphus works best on Claude Opus 4.7, Kimi K2.6 (or K2.5), and GLM 5.1. GPT-5.4 and GPT-5.5 now have dedicated prompt paths, but older GPT models are still a poor fit and should route to Hephaestus instead.
+Orchestrator works best on Claude Opus 4.7, Kimi K2.6 (or K2.5), and GLM 5.1. GPT-5.4 and GPT-5.5 now have dedicated prompt paths, but older GPT models are still a poor fit and should route to Architect instead.
 
-### Hephaestus: The Legitimate Craftsman
+### Architect: The Legitimate Craftsman
 
 Named with intentional irony. Anthropic blocked OpenCode from using their API because of this project. So the team built an autonomous GPT-native agent instead.
 
-Hephaestus runs on GPT-5.5. Give him a goal, not a recipe. He explores the codebase, researches patterns, and executes end-to-end without hand-holding. He is the legitimate craftsman because he was born from necessity, not privilege.
+Architect runs on GPT-5.5. Give him a goal, not a recipe. He explores the codebase, researches patterns, and executes end-to-end without hand-holding. He is the legitimate craftsman because he was born from necessity, not privilege.
 
-Use Hephaestus when you need deep architectural reasoning, complex debugging across many files, or cross-domain knowledge synthesis. Switch to him explicitly when the work demands GPT-5.5's particular strengths.
+Use Architect when you need deep architectural reasoning, complex debugging across many files, or cross-domain knowledge synthesis. Switch to him explicitly when the work demands GPT-5.5's particular strengths.
 
 **Why this beats vanilla Codex CLI:**
 
-- **Multi-model orchestration.** Pure Codex is single-model. OmO routes different tasks to different models automatically. GPT for deep reasoning. Gemini for frontend. GPT-5.4 Mini for speed. The right brain for the right job.
+- **Architect.** Pure Codex is single-model. OmO routes different tasks to different models automatically. GPT for deep reasoning. Gemini for frontend. GPT-5.4 Mini for speed. The right brain for the right job.
 - **Background agents.** Fire 5+ agents in parallel. Something Codex simply cannot do. While one agent writes code, another researches patterns, another checks documentation. Like a real dev team.
 - **Category system.** Tasks are routed by intent, not model name. `visual-engineering` gets Gemini. `ultrabrain` gets GPT-5.5 xhigh. `deep` gets GPT-5.5. `artistry` gets Gemini. `quick` gets GPT-5.4 Mini. `unspecified-low` gets fast cheap models. `unspecified-high` gets Claude Opus. `writing` gets prose-optimized models. No manual juggling.
 - **Accumulated wisdom.** Subagents learn from previous results. Conventions discovered in task 1 are passed to task 5. Mistakes made early aren't repeated. The system gets smarter as it works.
 
-### Prometheus: The Strategic Planner
+### Planner: The Strategic Planner
 
-Prometheus interviews you like a real engineer. Asks clarifying questions. Identifies scope and ambiguities. Builds a detailed plan before a single line of code is touched.
+Planner interviews you like a real engineer. Asks clarifying questions. Identifies scope and ambiguities. Builds a detailed plan before a single line of code is touched.
 
-Press **Tab** to enter Prometheus mode, or type `@plan "your task"` from Sisyphus.
+Press **Tab** to enter Planner mode, or type `@plan "your task"` from Orchestrator.
 
-### Atlas: The Conductor
+### Dispatcher: The Conductor
 
-Atlas executes Prometheus plans. Distributes tasks to specialized subagents. Accumulates learnings across tasks. Verifies completion independently.
+Dispatcher executes Planner plans. Distributes tasks to specialized subagents. Accumulates learnings across tasks. Verifies completion independently.
 
-Run `/start-work` to activate Atlas on your latest plan.
+Run `/start-work` to activate Dispatcher on your latest plan.
 
-### Oracle: The Consultant
+### Auditor: The Consultant
 
-Read-only high-IQ consultant for architecture decisions and complex debugging. Consult Oracle when facing unfamiliar patterns, security concerns, or multi-system tradeoffs.
+Read-only high-IQ consultant for architecture decisions and complex debugging. Consult Auditor when facing unfamiliar patterns, security concerns, or multi-system tradeoffs.
 
 ### Supporting Cast
 
-- **Metis** — Gap analyzer. Catches what Prometheus missed before plans are finalized.
-- **Momus** — Ruthless reviewer. Validates plans against clarity, verification, and context criteria.
-- **Explore** — Fast codebase grep. Uses speed-focused models for pattern discovery.
+- **Critic** — Gap analyzer. Catches what Planner missed before plans are finalized.
+- **Validator** — Ruthless reviewer. Validates plans against clarity, verification, and context criteria.
+- **Scout** — Fast codebase grep. Uses speed-focused models for pattern discovery.
 - **Librarian** — Documentation and OSS code search. Stays current on library APIs and best practices.
-- **Multimodal Looker** — Vision and screenshot analysis.
+- **Visualizer** — Vision and screenshot analysis.
 
 ---
 
@@ -139,15 +139,15 @@ The agent figures everything out. Explores your codebase. Researches patterns. I
 
 This is the "just do it" mode. Full automatic. You don't have to think deep because the agent thinks deep for you.
 
-### Prometheus Mode: For the Precise
+### Planner Mode: For the Precise
 
-Press **Tab** to enter Prometheus mode.
+Press **Tab** to enter Planner mode.
 
-Prometheus interviews you like a real engineer. Asks clarifying questions. Identifies scope and ambiguities. Builds a detailed plan before a single line of code is touched.
+Planner interviews you like a real engineer. Asks clarifying questions. Identifies scope and ambiguities. Builds a detailed plan before a single line of code is touched.
 
-Then run `/start-work` and Atlas takes over. Tasks are distributed to specialized subagents. Each completion is verified independently. Learnings accumulate across tasks. Progress tracks across sessions.
+Then run `/start-work` and Dispatcher takes over. Tasks are distributed to specialized subagents. Each completion is verified independently. Learnings accumulate across tasks. Progress tracks across sessions.
 
-Use Prometheus for multi-day projects, critical production changes, complex refactoring, or when you want a documented decision trail.
+Use Planner for multi-day projects, critical production changes, complex refactoring, or when you want a documented decision trail.
 
 ---
 
@@ -171,17 +171,17 @@ You can override specific agents or categories in your config:
 
   "agents": {
     // Main orchestrator: Claude Opus or Kimi K2.6 work best
-    "sisyphus": {
+    "orchestrator": {
       "model": "kimi-for-coding/k2p5",
       "ultrawork": { "model": "anthropic/claude-opus-4-7", "variant": "max" },
     },
 
     // Research agents: cheaper models are fine
     "librarian": { "model": "google/gemini-3-flash" },
-    "explore": { "model": "github-copilot/grok-code-fast-1" },
+    "scout": { "model": "github-copilot/grok-code-fast-1" },
 
     // Architecture consultation: GPT or Claude Opus
-    "oracle": { "model": "openai/gpt-5.5", "variant": "high" },
+    "auditor": { "model": "openai/gpt-5.5", "variant": "high" },
   },
 
   "categories": {
@@ -225,7 +225,7 @@ You can override specific agents or categories in your config:
 
 **GPT models** (explicit reasoning, principle-driven):
 
-- GPT-5.5 — deep coding powerhouse, required for Hephaestus and default for Oracle
+- GPT-5.5 — deep coding powerhouse, required for Architect and default for Auditor
 - GPT-5.4 Mini — fast and cheap utility tasks
 
 **Different-behavior models**:
@@ -262,7 +262,7 @@ Oh My OpenAgent turns that into a coordinated team:
 
 ## IntentGate
 
-Before acting on any request, Sisyphus classifies your true intent.
+Before acting on any request, Orchestrator classifies your true intent.
 
 Are you asking for research? Implementation? Investigation? A fix? The Intent Gate figures out what you actually want, not just the literal words you typed. This means the agent understands context, nuance, and the real goal behind your request.
 
@@ -273,7 +273,7 @@ Claude Code doesn't have this. It takes your prompt and runs. Oh My OpenAgent th
 ## What's Next
 
 - **[Installation Guide](./installation.md)** — Complete setup instructions, provider authentication, and troubleshooting
-- **[Orchestration Guide](./orchestration.md)** — Deep dive into agent collaboration, planning with Prometheus, and execution with Atlas
+- **[Orchestration Guide](./orchestration.md)** — Deep dive into agent collaboration, planning with Planner, and execution with Dispatcher
 - **[Agent-Model Matching Guide](./agent-model-matching.md)** — Which models work best for each agent and how to customize
 - **[Team Mode Guide](./team-mode.md)** — Parallel multi-agent coordination (OFF by default); 12 `team_*` tools, shared mailbox, shared task list, optional tmux layout
 - **[Configuration Reference](../reference/configuration.md)** — Full config options with examples

@@ -119,7 +119,7 @@ describe("createCallOmoAgent edge cases", () => {
       )
 
       expect(result).toContain("Invalid agent type")
-      expect(result).toContain("Only explore, librarian are allowed")
+      expect(result).toContain("Only scout, librarian are allowed")
     })
   })
 

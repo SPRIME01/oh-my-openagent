@@ -8,6 +8,7 @@ import type { DelegatedModelConfig } from "../../shared/model-resolution-types"
 import type { FallbackEntry } from "../../shared/model-requirements"
 import { AGENT_MODEL_REQUIREMENTS } from "../../shared/model-requirements"
 import { getAgentConfigKey, stripInvisibleAgentCharacters } from "../../shared/agent-display-names"
+import { canonicalizeAgentId, LEGACY_TO_CANONICAL } from "../../shared/migration/agent-names"
 import { normalizeFallbackModels } from "../../shared/model-resolver"
 import { buildFallbackChainFromModels } from "../../shared/fallback-chain-from-models"
 import { log } from "../../shared"
@@ -47,6 +48,13 @@ function resolveModelAndFallbackChain(args: {
     ?? (agentOverrides
       ? Object.entries(agentOverrides).find(([key]) => key.toLowerCase() === agentConfigKey)?.[1]
       : undefined)
+    ?? (() => {
+      // Also check legacy key alias (e.g., "oracle" when config key is canonical "auditor")
+      const legacyKey = Object.entries(LEGACY_TO_CANONICAL).find(([, canonical]) => canonical === agentConfigKey)?.[0]
+      if (!legacyKey || !agentOverrides) return undefined
+      return agentOverrides[legacyKey as keyof AgentOverrides]
+        ?? Object.entries(agentOverrides).find(([key]) => key.toLowerCase() === legacyKey)?.[1]
+    })()
   const agentCategoryModel = agentOverride?.category
     ? userCategories?.[agentOverride.category]?.model
     : undefined
@@ -146,21 +154,25 @@ export function createCallOmoAgent(
 
       const callableAgents = await resolveCallableAgents(ctx.client);
 
-      // Strip ZWSP and case-insensitive agent validation - allows "Explore", "EXPLORE", "explore" etc.
-      const strippedAgentType = stripInvisibleAgentCharacters(args.subagent_type)
+      // Normalize legacy IDs to canonical (e.g., "explore" -> "scout")
+      // Then validate against canonical ALLOWED_AGENTS
+      const canonicalAgent = canonicalizeAgentId(stripInvisibleAgentCharacters(args.subagent_type))
       if (
         !callableAgents.some(
-          (name) => name.toLowerCase() === strippedAgentType.toLowerCase(),
+          (name) => name.toLowerCase() === canonicalAgent.toLowerCase(),
         )
       ) {
         return `Error: Invalid agent type "${args.subagent_type}". Only ${callableAgents.join(", ")} are allowed.`;
       }
 
-      const normalizedAgent = strippedAgentType.toLowerCase();
+      const normalizedAgent = canonicalAgent;
       args = { ...args, subagent_type: normalizedAgent };
 
-      // Check if agent is disabled
-      if (disabledAgents.some((disabled) => stripInvisibleAgentCharacters(disabled).toLowerCase() === normalizedAgent)) {
+      // Check if agent is disabled (check both canonical and legacy forms)
+      if (disabledAgents.some((disabled) => {
+        const canonicalDisabled = canonicalizeAgentId(stripInvisibleAgentCharacters(disabled))
+        return canonicalDisabled === normalizedAgent
+      })) {
         return `Error: Agent "${normalizedAgent}" is disabled via disabled_agents configuration. Remove it from disabled_agents in your ${CONFIG_BASENAME}.json to use it.`
       }
 

@@ -126,7 +126,7 @@ Map their answer to:
    - **no** → `--claude=no`
 
 2. **Do you have an OpenAI/ChatGPT Plus Subscription?**
-   - **yes** → `--openai=yes` (enables GPT-5.5 for Oracle and Hephaestus)
+   - **yes** → `--openai=yes` (enables GPT-5.5 for Auditor and Architect)
    - **no** → `--openai=no` (default)
 
 3. **Will you integrate Gemini models?**
@@ -159,7 +159,7 @@ Map their answer to:
 
 **Provider selection is agent-specific.** There is no single global provider priority — each of the 11 agents has its own fallback chain.
 
-**MUST STRONGLY WARN, WHEN USER SAID THEY DON'T HAVE CLAUDE SUBSCRIPTION, SISYPHUS AGENT MIGHT NOT WORK IDEALLY.**
+**MUST STRONGLY WARN, WHEN USER SAID THEY DON'T HAVE CLAUDE SUBSCRIPTION, ORCHESTRATOR AGENT MIGHT NOT WORK IDEALLY.**
 
 ### Step 1: Prerequisites
 
@@ -349,7 +349,7 @@ Override the agent models in your plugin config file (`oh-my-openagent.jsonc` or
 ```json
 {
   "agents": {
-    "multimodal-looker": { "model": "google/antigravity-gemini-3-flash" }
+    "visualizer": { "model": "google/antigravity-gemini-3-flash" }
   }
 }
 ```
@@ -378,10 +378,10 @@ GitHub Copilot is supported as a **fallback provider** when native providers are
 
 | Agent         | Model                              |
 | ------------- | ---------------------------------- |
-| **Sisyphus**  | `github-copilot/claude-opus-4.7`   |
-| **Oracle**    | `github-copilot/gpt-5.5`           |
-| **Explore**   | `github-copilot/grok-code-fast-1`  |
-| **Atlas**     | `github-copilot/claude-sonnet-4.6` |
+| **Orchestrator**  | `github-copilot/claude-opus-4.7`   |
+| **Auditor**    | `github-copilot/gpt-5.5`           |
+| **Scout**   | `github-copilot/grok-code-fast-1`  |
+| **Dispatcher**     | `github-copilot/claude-sonnet-4.6` |
 
 Copilot acts as a proxy provider, routing requests to underlying models based on your subscription. Some agents (like Librarian) are not installed from Copilot alone and instead rely on other providers or runtime fallback.
 
@@ -393,10 +393,10 @@ When Z.ai is the primary provider, the most important fallbacks are:
 
 | Agent                  | Model                      |
 | ---------------------- | -------------------------- |
-| **Sisyphus**           | `zai-coding-plan/glm-5`    |
+| **Orchestrator**           | `zai-coding-plan/glm-5`    |
 | **visual-engineering** | `zai-coding-plan/glm-5`    |
 | **unspecified-high**   | `zai-coding-plan/glm-5`    |
-| **Multimodal-Looker**  | `zai-coding-plan/glm-4.6v` |
+| **Visualizer**  | `zai-coding-plan/glm-4.6v` |
 
 ##### OpenCode Zen
 
@@ -406,9 +406,9 @@ When OpenCode Zen is the best available provider, common examples:
 
 | Agent         | Model                                                |
 | ------------- | ---------------------------------------------------- |
-| **Sisyphus**  | `opencode/claude-opus-4-7`                           |
-| **Oracle**    | `opencode/gpt-5.5`                                   |
-| **Explore**   | `opencode/minimax-m2.7`                              |
+| **Orchestrator**  | `opencode/claude-opus-4-7`                           |
+| **Auditor**    | `opencode/gpt-5.5`                                   |
+| **Scout**   | `opencode/minimax-m2.7`                              |
 
 Run the installer with `--opencode-zen=yes` and select "Yes" for OpenCode Zen at the prompt. If your OpenCode environment prompts for provider authentication, follow the OpenCode provider flow for `opencode/` models.
 
@@ -422,14 +422,14 @@ Not all models behave the same way. Understanding "similar" families helps you m
 
 | Model                    | Provider(s)                         | Notes                                                                                       |
 | ------------------------ | ----------------------------------- | ------------------------------------------------------------------------------------------- |
-| **Claude Opus 4.7**      | anthropic, github-copilot, opencode | Best overall. Default for Sisyphus.                                                         |
+| **Claude Opus 4.7**      | anthropic, github-copilot, opencode | Best overall. Default for Orchestrator.                                                         |
 | **Claude Sonnet 4.6**    | anthropic, github-copilot, opencode | Faster, cheaper. Good balance.                                                              |
 | **Claude Haiku 4.5**     | anthropic, vercel                   | Fast and cheap. Good for quick tasks.                                                       |
-| **Kimi K2.6**            | opencode-go, vercel                 | Current default fallback after Claude Opus in primary Sisyphus chain. Claude-like behavior. |
+| **Kimi K2.6**            | opencode-go, vercel                 | Current default fallback after Claude Opus in primary Orchestrator chain. Claude-like behavior. |
 | **Kimi K2.5**            | kimi-for-coding, opencode, moonshotai, moonshotai-cn, firmware, ollama-cloud, aihubmix | Claude-like, available on multiple providers, still in active fallback chains. |
 | **Kimi K2.5 Free**       | opencode                            | Free-tier Kimi. Rate-limited but functional.                                                |
 | **GLM 5.1**              | opencode-go, vercel                 | Claude-like behavior. Upgraded from GLM-5 on opencode-go.                                   |
-| **GLM 5**                | zai-coding-plan, opencode           | Claude-like behavior. Good for broad tasks.                                                 |
+| **GLM 5.1**                | zai-coding-plan, opencode           | Claude-like behavior. Good for broad tasks.                                                 |
 | **Big Pickle (GLM 4.6)** | opencode                            | Free-tier GLM. Decent fallback.                                                             |
 
 **GPT Models** (explicit reasoning, principle-driven):
@@ -437,7 +437,7 @@ Not all models behave the same way. Understanding "similar" families helps you m
 | Model             | Provider(s)                      | Notes                                                                            |
 | ----------------- | -------------------------------- | -------------------------------------------------------------------------------- |
 | **GPT-5.5-codex** | openai, github-copilot, opencode | Deep coding powerhouse. Available for deep category and explicit overrides.      |
-| **GPT-5.5**       | openai, github-copilot, opencode | High intelligence. Default for Oracle, Hephaestus, and deep GPT-native fallbacks.|
+| **GPT-5.5**       | openai, github-copilot, opencode | High intelligence. Default for Auditor, Architect, and deep GPT-native fallbacks.|
 | **GPT-5.4 Mini**  | openai, github-copilot, opencode | Fast + strong reasoning. Default for quick category.                             |
 | **GPT-5-Nano**    | opencode                         | Ultra-cheap, fast. Good for simple utility tasks.                                |
 
@@ -449,14 +449,14 @@ Not all models behave the same way. Understanding "similar" families helps you m
 | **Gemini 3 Flash**         | google, github-copilot, opencode | Fast, good for doc search and light tasks.                  |
 | **MiniMax M3**             | opencode-go, vercel              | Latest MiniMax flagship. Primary utility fallback, ahead of M2.7.   |
 | **MiniMax M2.7**           | opencode-go, opencode, vercel    | Fast and smart. Utility fallback for various chains.        |
-| **MiniMax M2.7 Highspeed** | vercel, opencode                 | Faster utility variant used in Explore and retrieval chains.|
-| **Qwen 3.5 Plus**          | opencode-go                      | 1M context, high-speed reasoning. Default for Explore and Librarian when GPT-5.4 Mini Fast is unavailable. |
+| **MiniMax M2.7 Highspeed** | vercel, opencode                 | Faster utility variant used in Scout and retrieval chains.|
+| **Qwen 3.5 Plus**          | opencode-go                      | 1M context, high-speed reasoning. Default for Scout and Librarian when GPT-5.4 Mini Fast is unavailable. |
 
 **Speed-Focused Models**:
 
 | Model                      | Provider(s)         | Speed          | Notes                                                                          |
 | -------------------------- | ------------------- | -------------- | ------------------------------------------------------------------------------ |
-| **Grok Code Fast 1**       | github-copilot, xai | Very fast      | Optimized for code grep/search. Default for Explore.                          |
+| **Grok Code Fast 1**       | github-copilot, xai | Very fast      | Optimized for code grep/search. Default for Scout.                          |
 | **Claude Haiku 4.5**       | anthropic, vercel   | Fast           | Good balance of speed and intelligence.                                       |
 | **MiniMax M2.7 Highspeed** | vercel, opencode    | Very fast      | High-speed MiniMax utility fallback used by runtime chains.                   |
 | **GPT-5.5-codex-spark**    | openai              | Extremely fast | Blazing but compacts too aggressively. Not recommended for omo agents.        |
@@ -467,8 +467,8 @@ Not all models behave the same way. Understanding "similar" families helps you m
 
 | Agent        | Role             | Default Chain                                              |
 | ------------ | ---------------- | ---------------------------------------------------------- |
-| **Sisyphus** | Main ultraworker | anthropic\|github-copilot\|opencode/claude-opus-4-7 (max) → opencode-go/kimi-k2.6 → kimi-for-coding/k2p5 → opencode\|moonshotai\|moonshotai-cn\|firmware\|ollama-cloud\|aihubmix/kimi-k2.5 → openai\|github-copilot\|opencode/gpt-5.5 (medium) → zai-coding-plan\|opencode/glm-5 → opencode/big-pickle |
-| **Metis**    | Plan review      | anthropic\|github-copilot\|opencode/claude-sonnet-4-6 → anthropic\|github-copilot\|opencode/claude-opus-4-7 (max) → openai\|github-copilot\|opencode/gpt-5.5 (high) → opencode-go/glm-5.1 → kimi-for-coding/k2p5 |
+| **Orchestrator** | Main ultraworker | anthropic\|github-copilot\|opencode/claude-opus-4-7 (max) → opencode-go/kimi-k2.6 → kimi-for-coding/k2p5 → opencode\|moonshotai\|moonshotai-cn\|firmware\|ollama-cloud\|aihubmix/kimi-k2.5 → openai\|github-copilot\|opencode/gpt-5.5 (medium) → zai-coding-plan\|opencode/glm-5 → opencode/big-pickle |
+| **Critic**    | Plan review      | anthropic\|github-copilot\|opencode/claude-sonnet-4-6 → anthropic\|github-copilot\|opencode/claude-opus-4-7 (max) → openai\|github-copilot\|opencode/gpt-5.5 (high) → opencode-go/glm-5.1 → kimi-for-coding/k2p5 |
 
 **Dual-Prompt Agents** (auto-switch between Claude and GPT prompts at runtime via `isGptModel()`):
 
@@ -476,33 +476,33 @@ Priority: **Claude > GPT > Claude-like models**
 
 | Agent          | Role              | Default Chain                                                                      | GPT Prompt? |
 | -------------- | ----------------- | ---------------------------------------------------------------------------------- | ----------- |
-| **Prometheus** | Strategic planner | anthropic\|github-copilot\|opencode/claude-opus-4-7 (max) → openai\|github-copilot\|opencode/gpt-5.5 (high) → opencode-go/glm-5.1 → google\|github-copilot\|opencode/gemini-3.1-pro | Yes — XML-tagged, principle-driven (~300 lines vs ~1,100 Claude) |
-| **Atlas**      | Todo orchestrator | anthropic\|github-copilot\|opencode/claude-sonnet-4-6 → opencode-go/kimi-k2.6 → openai\|github-copilot\|opencode/gpt-5.5 (medium) → opencode-go/minimax-m3 → opencode-go/minimax-m2.7 | Yes — GPT-optimized todo management |
+| **Planner** | Strategic planner | anthropic\|github-copilot\|opencode/claude-opus-4-7 (max) → openai\|github-copilot\|opencode/gpt-5.5 (high) → opencode-go/glm-5.1 → google\|github-copilot\|opencode/gemini-3.1-pro | Yes — XML-tagged, principle-driven (~300 lines vs ~1,100 Claude) |
+| **Dispatcher**      | Todo orchestrator | anthropic\|github-copilot\|opencode/claude-sonnet-4-6 → opencode-go/kimi-k2.6 → openai\|github-copilot\|opencode/gpt-5.5 (medium) → opencode-go/minimax-m3 → opencode-go/minimax-m2.7 | Yes — GPT-optimized todo management |
 
 **GPT-Native Agents** (built for GPT, don't override to Claude):
 
 | Agent          | Role                   | Default Chain                          | Notes                                                  |
 | -------------- | ---------------------- | -------------------------------------- | ------------------------------------------------------ |
-| **Hephaestus** | Deep autonomous worker | GPT-5.5 (medium) only                  | "Codex on steroids." No fallback. Requires GPT access. |
-| **Oracle**     | Architecture/debugging | openai\|github-copilot\|opencode/gpt-5.5 (high) → google\|github-copilot\|opencode/gemini-3.1-pro (high) → anthropic\|github-copilot\|opencode/claude-opus-4-7 (max) → opencode-go/glm-5.1 | High-IQ strategic backup. GPT preferred. |
-| **Momus**      | High-accuracy reviewer | openai\|github-copilot\|opencode/gpt-5.5 (xhigh) → anthropic\|github-copilot\|opencode/claude-opus-4-7 (max) → google\|github-copilot\|opencode/gemini-3.1-pro (high) → opencode-go/glm-5.1 | Verification agent. GPT preferred. |
+| **Architect** | Deep autonomous worker | GPT-5.5 (medium) only                  | "Codex on steroids." No fallback. Requires GPT access. |
+| **Auditor**     | Architecture/debugging | openai\|github-copilot\|opencode/gpt-5.5 (high) → google\|github-copilot\|opencode/gemini-3.1-pro (high) → anthropic\|github-copilot\|opencode/claude-opus-4-7 (max) → opencode-go/glm-5.1 | High-IQ strategic backup. GPT preferred. |
+| **Validator**      | High-accuracy reviewer | openai\|github-copilot\|opencode/gpt-5.5 (xhigh) → anthropic\|github-copilot\|opencode/claude-opus-4-7 (max) → google\|github-copilot\|opencode/gemini-3.1-pro (high) → opencode-go/glm-5.1 | Verification agent. GPT preferred. |
 
 **Utility Agents** (speed over intelligence — do not "upgrade" them):
 
 | Agent                 | Role               | Default Chain                                                          |
 | --------------------- | ------------------ | ---------------------------------------------------------------------- |
-| **Explore**           | Fast codebase grep | openai/gpt-5.4-mini-fast → opencode-go/qwen3.5-plus → vercel/minimax-m2.7-highspeed → opencode-go\|vercel/minimax-m3 → opencode-go\|vercel/minimax-m2.7 → anthropic\|vercel/claude-haiku-4-5 → openai\|vercel/gpt-5.4-nano |
-| **Librarian**         | Docs/code search   | (same chain as Explore)                                                |
-| **Multimodal Looker** | Vision/screenshots | openai\|opencode/gpt-5.5 (medium) → opencode-go/kimi-k2.6 → zai-coding-plan/glm-4.6v → openai\|github-copilot\|opencode/gpt-5-nano |
+| **Scout**           | Fast codebase grep | openai/gpt-5.4-mini-fast → opencode-go/qwen3.5-plus → vercel/minimax-m2.7-highspeed → opencode-go\|vercel/minimax-m3 → opencode-go\|vercel/minimax-m2.7 → anthropic\|vercel/claude-haiku-4-5 → openai\|vercel/gpt-5.4-nano |
+| **Librarian**         | Docs/code search   | (same chain as Scout)                                                |
+| **Visualizer** | Vision/screenshots | openai\|opencode/gpt-5.5 (medium) → opencode-go/kimi-k2.6 → zai-coding-plan/glm-4.6v → openai\|github-copilot\|opencode/gpt-5-nano |
 
 #### Why different models need different prompts
 
 - **Claude models** respond well to **mechanics-driven** prompts — detailed checklists, templates, step-by-step procedures. More rules = more compliance.
 - **GPT models** (especially 5.2+) respond better to **principle-driven** prompts — concise principles, XML-tagged structure, explicit decision criteria. More rules = more contradiction surface = more drift.
 
-Key insight from Codex Plan Mode analysis: Codex Plan Mode achieves the same results with 3 principles in ~121 lines that Prometheus's Claude prompt needs ~1,100 lines across 7 files. The core concept is **"Decision Complete"** — a plan must leave ZERO decisions to the implementer. GPT follows this literally when stated as a principle; Claude needs enforcement mechanisms.
+Key insight from Codex Plan Mode analysis: Codex Plan Mode achieves the same results with 3 principles in ~121 lines that Planner's Claude prompt needs ~1,100 lines across 7 files. The core concept is **"Decision Complete"** — a plan must leave ZERO decisions to the implementer. GPT follows this literally when stated as a principle; Claude needs enforcement mechanisms.
 
-This is why Prometheus and Atlas ship separate prompts per model family — they auto-detect and switch at runtime.
+This is why Planner and Dispatcher ship separate prompts per model family — they auto-detect and switch at runtime.
 
 #### Custom model configuration
 
@@ -511,15 +511,15 @@ If the user wants to override which model an agent uses, edit the plugin config 
 ```jsonc
 {
   "agents": {
-    "sisyphus": { "model": "kimi-for-coding/k2p5" },
-    "prometheus": { "model": "openai/gpt-5.5" }, // Auto-switches to the GPT prompt
+    "orchestrator": { "model": "kimi-for-coding/k2p5" },
+    "planner": { "model": "openai/gpt-5.5" }, // Auto-switches to the GPT prompt
   },
 }
 ```
 
-**Safe overrides** (same family): Sisyphus Opus → Sonnet/Kimi K2.6/GLM 5; Prometheus Opus → GPT-5.5 (auto-switch); Atlas Kimi K2.6 → Sonnet/GPT-5.5 (auto-switch).
+**Safe overrides** (same family): Orchestrator Opus → Sonnet/Kimi K2.6/GLM 5.1; Planner Opus → GPT-5.5 (auto-switch); Dispatcher Kimi K2.6 → Sonnet/GPT-5.5 (auto-switch).
 
-**Dangerous overrides** (no prompt support): Sisyphus → older GPT models (only 5.4/5.5 have dedicated GPT paths); Hephaestus → Claude (built for Codex); Explore → Opus (massive cost waste); Librarian → Opus (same).
+**Dangerous overrides** (no prompt support): Orchestrator → older GPT models (only 5.4/5.5 have dedicated GPT paths); Architect → Claude (built for Codex); Scout → Opus (massive cost waste); Librarian → Opus (same).
 
 #### Provider resolution
 
@@ -549,7 +549,7 @@ All built-in slash commands are **Ultimate-only** — Codex CLI does not have a 
 | Command | Editions | Purpose |
 |---------|:--------:|---------|
 | `/init-deep` | Ultimate | Auto-generate hierarchical `AGENTS.md` files throughout the project |
-| `/start-work` | Ultimate | Spawn Prometheus to interview the user and build a plan, then execute |
+| `/start-work` | Ultimate | Spawn Planner to interview the user and build a plan, then execute |
 | `/ralph-loop` | Ultimate | Self-referential dev loop until 100% done |
 | `/ulw-loop` | Ultimate | Ultrawork-mode variant of the loop |
 | `/cancel-ralph` | Ultimate | Stop an active Ralph loop |
@@ -561,19 +561,19 @@ All built-in slash commands are **Ultimate-only** — Codex CLI does not have a 
 
 #### Agents (11) — Ultimate only
 
-All 11 discipline agents are part of the Ultimate edition. The Light edition does not ship agent orchestration — Codex CLI's own model selection takes that role. Sisyphus delegates to these; you don't usually call them directly, but knowing the cast helps:
+All 11 discipline agents are part of the Ultimate edition. The Light edition does not ship agent orchestration — Codex CLI's own model selection takes that role. Orchestrator delegates to these; you don't usually call them directly, but knowing the cast helps:
 
-- **Sisyphus** — main orchestrator. Plans, delegates, drives to completion.
-- **Hephaestus** — "Codex on steroids." Deep autonomous worker, GPT-native.
-- **Prometheus** — strategic planner, interviews you before code is written.
-- **Atlas** — todo-list orchestrator.
-- **Oracle** — architecture/debugging consultant.
+- **Orchestrator** — main orchestrator. Plans, delegates, drives to completion.
+- **Architect** — "Codex on steroids." Deep autonomous worker, GPT-native.
+- **Planner** — strategic planner, interviews you before code is written.
+- **Dispatcher** — todo-list orchestrator.
+- **Auditor** — architecture/debugging consultant.
 - **Librarian** — external docs/code search.
-- **Explore** — fast codebase grep.
-- **Multimodal-Looker** — vision/PDF analysis.
-- **Metis** — pre-planning consultant, reviews Prometheus plans for gaps.
-- **Momus** — high-accuracy plan reviewer.
-- **Sisyphus-Junior** — category-spawned executor for delegated tasks.
+- **Scout** — fast codebase grep.
+- **Visualizer** — vision/PDF analysis.
+- **Critic** — pre-planning consultant, reviews Planner plans for gaps.
+- **Validator** — high-accuracy plan reviewer.
+- **Implementer** — category-spawned executor for delegated tasks.
 
 #### Skills
 
@@ -594,9 +594,9 @@ Add custom skills under `.opencode/skills/<name>/SKILL.md` (project scope) or `~
 
 After verification, tell the user:
 
-1. **Sisyphus strongly recommends Opus 4.7.** Using other models may noticeably degrade the experience.
+1. **Orchestrator strongly recommends Opus 4.7.** Using other models may noticeably degrade the experience.
 2. **Feeling lazy?** Just include `ultrawork` (or `ulw`) in your prompt. The agent figures out the rest.
-3. **Need precision?** Press **Tab** to enter Prometheus (Planner) mode, then run `/start-work` to execute the verified plan.
+3. **Need precision?** Press **Tab** to enter Planner mode, then run `/start-work` to execute the verified plan.
 4. **Your own agent/category setup?** Read [`docs/guide/agent-model-matching.md`](agent-model-matching.md) — the assistant can interview the user and tune the config.
 
 Ask the user to star both repositories if the install helped:
@@ -681,9 +681,9 @@ Team storage lives under `~/.omo/teams/{name}/` (user scope) or `<project>/.omo/
 
 Member eligibility:
 
-- **Eligible**: `sisyphus`, `atlas`, `sisyphus-junior`
-- **Conditional**: `hephaestus` (needs `teammate: "allow"` permission)
-- **Hard-rejected at parse**: `oracle`, `librarian`, `explore`, `multimodal-looker`, `metis`, `momus`, `prometheus` (use `task`/`delegate-task` instead)
+- **Eligible**: `orchestrator`, `dispatcher`, `implementer`
+- **Conditional**: `architect` (needs `teammate: "allow"` permission)
+- **Hard-rejected at parse**: `auditor`, `librarian`, `scout`, `visualizer`, `critic`, `validator`, `planner` (use `task`/`delegate-task` instead)
 
 Two skills already ride on top of Team Mode:
 
@@ -725,7 +725,7 @@ Every agent, hook, skill, MCP, command, and tool is configurable via `disabled_*
 
 ```jsonc
 {
-  "disabled_agents": ["multimodal-looker"],
+  "disabled_agents": ["visualizer"],
   "disabled_hooks": ["ralph-loop", "ultrawork"],
   "disabled_skills": ["playwright-cli"],
   "disabled_mcps": ["grep_app"],

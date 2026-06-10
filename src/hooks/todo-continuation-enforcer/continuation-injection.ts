@@ -136,9 +136,10 @@ export async function injectContinuation(args: {
 
   const agentConfigKey = getAgentConfigKey(agentName ?? "")
   const registeredAgentName = resolveRegisteredAgentName(agentName)
-  const promptAgent = registeredAgentName !== undefined && registeredAgentName !== agentConfigKey
+  const normalizedAgent = normalizeAgentForPrompt(agentName)
+  const promptAgent = registeredAgentName !== undefined && registeredAgentName !== stripAgentListSortPrefix(agentName ?? "").trim()
     ? registeredAgentName
-    : normalizeAgentForPrompt(agentName)
+    : normalizedAgent
   const launchAgent = promptAgent ? stripAgentListSortPrefix(promptAgent).trim() || undefined : undefined
 
   if (promptAgent && skipAgents.some(s => getAgentConfigKey(s) === getAgentConfigKey(promptAgent))) {

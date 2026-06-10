@@ -19,7 +19,7 @@ function createWorkdir(): string {
 function createLegacyConfig(): Record<string, unknown> {
   return {
     agents: {
-      prometheus: { model: "anthropic/claude-opus-4-4" },
+      planner: { model: "anthropic/claude-opus-4-4" },
     },
   }
 }
@@ -45,13 +45,13 @@ describe("migrateConfigFile sidecar write ordering", () => {
     // then
     expect(needsWrite).toBe(true)
     expect(rawConfig._migrations).toBeUndefined()
-    expect((rawConfig.agents as Record<string, Record<string, unknown>>).prometheus.model).toBe(
+    expect((rawConfig.agents as Record<string, Record<string, unknown>>).planner.model).toBe(
       "anthropic/claude-opus-4-7",
     )
 
     const persistedConfig = JSON.parse(readFileSync(configPath, "utf-8")) as Record<string, unknown>
     expect(persistedConfig._migrations).toBeUndefined()
-    expect((persistedConfig.agents as Record<string, Record<string, unknown>>).prometheus.model).toBe(
+    expect((persistedConfig.agents as Record<string, Record<string, unknown>>).planner.model).toBe(
       "anthropic/claude-opus-4-7",
     )
 
@@ -86,7 +86,7 @@ describe("migrateConfigFile sidecar write ordering", () => {
     // then
     expect(retriedNeedsWrite).toBe(true)
     expect(retriedConfig._migrations).toBeUndefined()
-    expect((retriedConfig.agents as Record<string, Record<string, unknown>>).prometheus.model).toBe(
+    expect((retriedConfig.agents as Record<string, Record<string, unknown>>).planner.model).toBe(
       "anthropic/claude-opus-4-7",
     )
     expect(existsSync(getSidecarPath(configPath))).toBe(true)
@@ -107,13 +107,13 @@ describe("migrateConfigFile sidecar write ordering", () => {
     // then
     expect(needsWrite).toBe(true)
     expect(rawConfig._migrations).toEqual([MIGRATION_KEY])
-    expect((rawConfig.agents as Record<string, Record<string, unknown>>).prometheus.model).toBe(
+    expect((rawConfig.agents as Record<string, Record<string, unknown>>).planner.model).toBe(
       "anthropic/claude-opus-4-7",
     )
 
     const persistedConfig = JSON.parse(readFileSync(configPath, "utf-8")) as Record<string, unknown>
     expect(persistedConfig._migrations).toEqual([MIGRATION_KEY])
-    expect((persistedConfig.agents as Record<string, Record<string, unknown>>).prometheus.model).toBe(
+    expect((persistedConfig.agents as Record<string, Record<string, unknown>>).planner.model).toBe(
       "anthropic/claude-opus-4-7",
     )
     expect(statSync(getSidecarPath(configPath)).isDirectory()).toBe(true)
@@ -122,10 +122,10 @@ describe("migrateConfigFile sidecar write ordering", () => {
   test("treats top-level appliedMigrations as migration history and does not reapply the model update", () => {
     // given
     const workdir = createWorkdir()
-    const configPath = join(workdir, "oh-my-openagent.json")
+    const configPath = join(workdir, "oh-my-opencode.json")
     const rawConfig: Record<string, unknown> = {
       agents: {
-        oracle: { model: "anthropic/claude-opus-4-6" },
+        auditor: { model: "anthropic/claude-opus-4-6" },
       },
       appliedMigrations: ["model-version:anthropic/claude-opus-4-6->anthropic/claude-opus-4-7"],
     }
@@ -138,7 +138,7 @@ describe("migrateConfigFile sidecar write ordering", () => {
     // then
     expect(needsWrite).toBe(true)
     expect(rawConfig.appliedMigrations).toBeUndefined()
-    expect((rawConfig.agents as Record<string, Record<string, unknown>>).oracle.model).toBe(
+    expect((rawConfig.agents as Record<string, Record<string, unknown>>).auditor.model).toBe(
       "anthropic/claude-opus-4-6",
     )
 
@@ -183,7 +183,7 @@ describe("migrateConfigFile backup skipping", () => {
     const configPath = join(workdir, "oh-my-opencode.json")
     const rawConfig = {
       agents: {
-        prometheus: { model: "anthropic/claude-opus-4-4" },
+        planner: { model: "anthropic/claude-opus-4-4" },
       },
     }
 
@@ -229,7 +229,7 @@ describe("migrateConfigFile orphan lsp key", () => {
     const configPath = join(workdir, "oh-my-opencode.json")
     const rawConfig: Record<string, unknown> = {
       agents: {
-        sisyphus: { model: "anthropic/claude-opus-4-7" },
+        orchestrator: { model: "anthropic/claude-opus-4-7" },
       },
     }
     writeFileSync(configPath, JSON.stringify(rawConfig, null, 2) + "\n")
@@ -239,8 +239,192 @@ describe("migrateConfigFile orphan lsp key", () => {
 
     // then - no rewrite triggered by the lsp migrator, agents block untouched
     expect(needsWrite).toBe(false)
-    expect((rawConfig.agents as Record<string, Record<string, unknown>>).sisyphus.model).toBe(
+    expect((rawConfig.agents as Record<string, Record<string, unknown>>).orchestrator.model).toBe(
       "anthropic/claude-opus-4-7",
     )
+  })
+})
+
+describe("migrateConfigFile legacy agent ID migration", () => {
+  test("migrates legacy agent config key to canonical ID", () => {
+    // given - config with legacy agent key "oracle"
+    const workdir = createWorkdir()
+    const configPath = join(workdir, "oh-my-opencode.json")
+    const rawConfig: Record<string, unknown> = {
+      agents: {
+        oracle: { model: "gpt-5.5" },
+      },
+    }
+    writeFileSync(configPath, JSON.stringify(rawConfig, null, 2) + "\n")
+
+    // when
+    const needsWrite = migrateConfigFile(configPath, rawConfig)
+
+    // then - legacy key migrated to canonical
+    expect(needsWrite).toBe(true)
+    expect((rawConfig.agents as Record<string, unknown>).oracle).toBeUndefined()
+    expect((rawConfig.agents as Record<string, Record<string, unknown>>).auditor).toEqual({ model: "gpt-5.5" })
+  })
+
+  test("canonical key wins when both legacy and canonical exist", () => {
+    // given - config with both legacy "oracle" and canonical "auditor"
+    const workdir = createWorkdir()
+    const configPath = join(workdir, "oh-my-opencode.json")
+    const rawConfig: Record<string, unknown> = {
+      agents: {
+        oracle: { model: "x" },
+        auditor: { model: "y" },
+      },
+    }
+    writeFileSync(configPath, JSON.stringify(rawConfig, null, 2) + "\n")
+
+    // when
+    const needsWrite = migrateConfigFile(configPath, rawConfig)
+
+    // then - canonical wins
+    expect(needsWrite).toBe(true)
+    expect((rawConfig.agents as Record<string, unknown>).oracle).toBeUndefined()
+    expect((rawConfig.agents as Record<string, Record<string, unknown>>).auditor).toEqual({ model: "y" })
+  })
+
+  test("migrates legacy sisyphus config key to orchestrator", () => {
+    // given - config with legacy agent key "sisyphus"
+    const workdir = createWorkdir()
+    const configPath = join(workdir, "oh-my-opencode.json")
+    const rawConfig: Record<string, unknown> = {
+      agents: {
+        sisyphus: { model: "anthropic/claude-opus-4-7" },
+      },
+    }
+    writeFileSync(configPath, JSON.stringify(rawConfig, null, 2) + "\n")
+
+    // when
+    const needsWrite = migrateConfigFile(configPath, rawConfig)
+
+    // then - legacy key migrated to canonical
+    expect(needsWrite).toBe(true)
+    expect((rawConfig.agents as Record<string, unknown>).sisyphus).toBeUndefined()
+    expect((rawConfig.agents as Record<string, Record<string, unknown>>).orchestrator).toEqual({
+      model: "anthropic/claude-opus-4-7",
+    })
+  })
+
+  test("migrates legacy hephaestus config key to architect", () => {
+    // given - config with legacy agent key "hephaestus"
+    const workdir = createWorkdir()
+    const configPath = join(workdir, "oh-my-opencode.json")
+    const rawConfig: Record<string, unknown> = {
+      agents: {
+        hephaestus: { model: "openai/gpt-5.5" },
+      },
+    }
+    writeFileSync(configPath, JSON.stringify(rawConfig, null, 2) + "\n")
+
+    // when
+    const needsWrite = migrateConfigFile(configPath, rawConfig)
+
+    // then - legacy key migrated to canonical
+    expect(needsWrite).toBe(true)
+    expect((rawConfig.agents as Record<string, unknown>).hephaestus).toBeUndefined()
+    expect((rawConfig.agents as Record<string, Record<string, unknown>>).architect).toEqual({
+      model: "openai/gpt-5.5",
+    })
+  })
+
+  test("migrates legacy prometheus config key to planner", () => {
+    // given - config with legacy agent key "prometheus"
+    const workdir = createWorkdir()
+    const configPath = join(workdir, "oh-my-opencode.json")
+    const rawConfig: Record<string, unknown> = {
+      agents: {
+        prometheus: { model: "anthropic/claude-opus-4-7" },
+      },
+    }
+    writeFileSync(configPath, JSON.stringify(rawConfig, null, 2) + "\n")
+
+    // when
+    const needsWrite = migrateConfigFile(configPath, rawConfig)
+
+    // then - legacy key migrated to canonical
+    expect(needsWrite).toBe(true)
+    expect((rawConfig.agents as Record<string, unknown>).prometheus).toBeUndefined()
+    expect((rawConfig.agents as Record<string, Record<string, unknown>>).planner).toEqual({
+      model: "anthropic/claude-opus-4-7",
+    })
+  })
+
+  test("migrates legacy explore config key to scout", () => {
+    // given - config with legacy agent key "explore"
+    const workdir = createWorkdir()
+    const configPath = join(workdir, "oh-my-opencode.json")
+    const rawConfig: Record<string, unknown> = {
+      agents: {
+        explore: { model: "openai/gpt-5.4-mini" },
+      },
+    }
+    writeFileSync(configPath, JSON.stringify(rawConfig, null, 2) + "\n")
+
+    // when
+    const needsWrite = migrateConfigFile(configPath, rawConfig)
+
+    // then - legacy key migrated to canonical
+    expect(needsWrite).toBe(true)
+    expect((rawConfig.agents as Record<string, unknown>).explore).toBeUndefined()
+    expect((rawConfig.agents as Record<string, Record<string, unknown>>).scout).toEqual({
+      model: "openai/gpt-5.4-mini",
+    })
+  })
+
+  test("canonical key wins for sisyphus/orchestrator conflict", () => {
+    // given - config with both legacy "sisyphus" and canonical "orchestrator"
+    const workdir = createWorkdir()
+    const configPath = join(workdir, "oh-my-opencode.json")
+    const rawConfig: Record<string, unknown> = {
+      agents: {
+        sisyphus: { model: "a" },
+        orchestrator: { model: "b" },
+      },
+    }
+    writeFileSync(configPath, JSON.stringify(rawConfig, null, 2) + "\n")
+
+    // when
+    const needsWrite = migrateConfigFile(configPath, rawConfig)
+
+    // then - canonical wins
+    expect(needsWrite).toBe(true)
+    expect((rawConfig.agents as Record<string, unknown>).sisyphus).toBeUndefined()
+    expect((rawConfig.agents as Record<string, Record<string, unknown>>).orchestrator).toEqual({ model: "b" })
+  })
+
+  test("records migration in sidecar to prevent reapplication", () => {
+    // given - config with multiple legacy agent keys
+    const workdir = createWorkdir()
+    const configPath = join(workdir, "oh-my-opencode.json")
+    const rawConfig: Record<string, unknown> = {
+      agents: {
+        sisyphus: { model: "a" },
+        hephaestus: { model: "b" },
+        explore: { model: "c" },
+      },
+    }
+    writeFileSync(configPath, JSON.stringify(rawConfig, null, 2) + "\n")
+
+    // when
+    const firstWrite = migrateConfigFile(configPath, rawConfig)
+
+    // then - all migrated
+    expect(firstWrite).toBe(true)
+    expect((rawConfig.agents as Record<string, Record<string, unknown>>).orchestrator).toEqual({ model: "a" })
+    expect((rawConfig.agents as Record<string, Record<string, unknown>>).architect).toEqual({ model: "b" })
+    expect((rawConfig.agents as Record<string, Record<string, unknown>>).scout).toEqual({ model: "c" })
+
+    // when - run migration again on already-migrated config
+    const secondConfig = JSON.parse(JSON.stringify(rawConfig)) as Record<string, unknown>
+    writeFileSync(configPath, JSON.stringify(secondConfig, null, 2) + "\n")
+    const secondWrite = migrateConfigFile(configPath, secondConfig)
+
+    // then - no re-migration
+    expect(secondWrite).toBe(false)
+    expect((secondConfig.agents as Record<string, Record<string, unknown>>).orchestrator).toEqual({ model: "a" })
   })
 })

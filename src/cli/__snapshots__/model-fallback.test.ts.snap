@@ -4,13 +4,28 @@ exports[`generateModelConfig no providers available returns ULTIMATE_FALLBACK fo
 {
   "$schema": "https://raw.githubusercontent.com/code-yeongyu/oh-my-openagent/dev/assets/oh-my-opencode.schema.json",
   "agents": {
+    "architect": {
+      "model": "opencode/gpt-5-nano",
+    },
     "atlas": {
+      "model": "opencode/gpt-5-nano",
+    },
+    "auditor": {
+      "model": "opencode/gpt-5-nano",
+    },
+    "critic": {
+      "model": "opencode/gpt-5-nano",
+    },
+    "dispatcher": {
       "model": "opencode/gpt-5-nano",
     },
     "explore": {
       "model": "opencode/gpt-5-nano",
     },
     "hephaestus": {
+      "model": "opencode/gpt-5-nano",
+    },
+    "implementer": {
       "model": "opencode/gpt-5-nano",
     },
     "librarian": {
@@ -28,10 +43,22 @@ exports[`generateModelConfig no providers available returns ULTIMATE_FALLBACK fo
     "oracle": {
       "model": "opencode/gpt-5-nano",
     },
+    "planner": {
+      "model": "opencode/gpt-5-nano",
+    },
     "prometheus": {
       "model": "opencode/gpt-5-nano",
     },
+    "scout": {
+      "model": "opencode/gpt-5-nano",
+    },
     "sisyphus-junior": {
+      "model": "opencode/gpt-5-nano",
+    },
+    "validator": {
+      "model": "opencode/gpt-5-nano",
+    },
+    "visualizer": {
       "model": "opencode/gpt-5-nano",
     },
   },
@@ -71,8 +98,27 @@ exports[`generateModelConfig single native provider uses Claude models when only
     "atlas": {
       "model": "anthropic/claude-sonnet-4-6",
     },
+    "auditor": {
+      "model": "anthropic/claude-opus-4-7",
+      "variant": "max",
+    },
+    "critic": {
+      "fallback_models": [
+        {
+          "model": "anthropic/claude-opus-4-7",
+          "variant": "max",
+        },
+      ],
+      "model": "anthropic/claude-sonnet-4-6",
+    },
+    "dispatcher": {
+      "model": "anthropic/claude-sonnet-4-6",
+    },
     "explore": {
       "model": "anthropic/claude-haiku-4-5",
+    },
+    "implementer": {
+      "model": "anthropic/claude-sonnet-4-6",
     },
     "librarian": {
       "model": "anthropic/claude-haiku-4-5",
@@ -97,9 +143,20 @@ exports[`generateModelConfig single native provider uses Claude models when only
       "model": "anthropic/claude-opus-4-7",
       "variant": "max",
     },
+    "orchestrator": {
+      "model": "anthropic/claude-opus-4-7",
+      "variant": "max",
+    },
+    "planner": {
+      "model": "anthropic/claude-opus-4-7",
+      "variant": "max",
+    },
     "prometheus": {
       "model": "anthropic/claude-opus-4-7",
       "variant": "max",
+    },
+    "scout": {
+      "model": "anthropic/claude-haiku-4-5",
     },
     "sisyphus": {
       "model": "anthropic/claude-opus-4-7",
@@ -107,6 +164,13 @@ exports[`generateModelConfig single native provider uses Claude models when only
     },
     "sisyphus-junior": {
       "model": "anthropic/claude-sonnet-4-6",
+    },
+    "validator": {
+      "model": "anthropic/claude-opus-4-7",
+      "variant": "max",
+    },
+    "visualizer": {
+      "model": "opencode/gpt-5-nano",
     },
   },
   "categories": {
@@ -149,8 +213,27 @@ exports[`generateModelConfig single native provider uses Claude models with isMa
     "atlas": {
       "model": "anthropic/claude-sonnet-4-6",
     },
+    "auditor": {
+      "model": "anthropic/claude-opus-4-7",
+      "variant": "max",
+    },
+    "critic": {
+      "fallback_models": [
+        {
+          "model": "anthropic/claude-opus-4-7",
+          "variant": "max",
+        },
+      ],
+      "model": "anthropic/claude-sonnet-4-6",
+    },
+    "dispatcher": {
+      "model": "anthropic/claude-sonnet-4-6",
+    },
     "explore": {
       "model": "anthropic/claude-haiku-4-5",
+    },
+    "implementer": {
+      "model": "anthropic/claude-sonnet-4-6",
     },
     "librarian": {
       "model": "anthropic/claude-haiku-4-5",
@@ -175,9 +258,20 @@ exports[`generateModelConfig single native provider uses Claude models with isMa
       "model": "anthropic/claude-opus-4-7",
       "variant": "max",
     },
+    "orchestrator": {
+      "model": "anthropic/claude-opus-4-7",
+      "variant": "max",
+    },
+    "planner": {
+      "model": "anthropic/claude-opus-4-7",
+      "variant": "max",
+    },
     "prometheus": {
       "model": "anthropic/claude-opus-4-7",
       "variant": "max",
+    },
+    "scout": {
+      "model": "anthropic/claude-haiku-4-5",
     },
     "sisyphus": {
       "model": "anthropic/claude-opus-4-7",
@@ -185,6 +279,13 @@ exports[`generateModelConfig single native provider uses Claude models with isMa
     },
     "sisyphus-junior": {
       "model": "anthropic/claude-sonnet-4-6",
+    },
+    "validator": {
+      "model": "anthropic/claude-opus-4-7",
+      "variant": "max",
+    },
+    "visualizer": {
+      "model": "opencode/gpt-5-nano",
     },
   },
   "categories": {
@@ -225,14 +326,39 @@ exports[`generateModelConfig single native provider uses OpenAI models when only
 {
   "$schema": "https://raw.githubusercontent.com/code-yeongyu/oh-my-openagent/dev/assets/oh-my-opencode.schema.json",
   "agents": {
+    "architect": {
+      "model": "openai/gpt-5.5",
+      "variant": "medium",
+    },
     "atlas": {
       "model": "openai/gpt-5.5",
       "variant": "medium",
     },
+    "auditor": {
+      "model": "openai/gpt-5.5",
+      "variant": "high",
+    },
+    "critic": {
+      "model": "openai/gpt-5.5",
+      "variant": "high",
+    },
+    "dispatcher": {
+      "model": "openai/gpt-5.5",
+      "variant": "medium",
+    },
     "explore": {
+      "fallback_models": [
+        {
+          "model": "openai/gpt-5.4-nano",
+        },
+      ],
       "model": "openai/gpt-5.4-mini-fast",
     },
     "hephaestus": {
+      "model": "openai/gpt-5.5",
+      "variant": "medium",
+    },
+    "implementer": {
       "model": "openai/gpt-5.5",
       "variant": "medium",
     },
@@ -260,15 +386,39 @@ exports[`generateModelConfig single native provider uses OpenAI models when only
       "model": "openai/gpt-5.5",
       "variant": "high",
     },
+    "orchestrator": {
+      "model": "openai/gpt-5.5",
+      "variant": "medium",
+    },
+    "planner": {
+      "model": "openai/gpt-5.5",
+      "variant": "high",
+    },
     "prometheus": {
       "model": "openai/gpt-5.5",
       "variant": "high",
+    },
+    "scout": {
+      "model": "openai/gpt-5.4-mini-fast",
     },
     "sisyphus": {
       "model": "openai/gpt-5.5",
       "variant": "medium",
     },
     "sisyphus-junior": {
+      "model": "openai/gpt-5.5",
+      "variant": "medium",
+    },
+    "validator": {
+      "model": "openai/gpt-5.5",
+      "variant": "xhigh",
+    },
+    "visualizer": {
+      "fallback_models": [
+        {
+          "model": "openai/gpt-5-nano",
+        },
+      ],
       "model": "openai/gpt-5.5",
       "variant": "medium",
     },
@@ -313,14 +463,39 @@ exports[`generateModelConfig single native provider uses OpenAI models with isMa
 {
   "$schema": "https://raw.githubusercontent.com/code-yeongyu/oh-my-openagent/dev/assets/oh-my-opencode.schema.json",
   "agents": {
+    "architect": {
+      "model": "openai/gpt-5.5",
+      "variant": "medium",
+    },
     "atlas": {
       "model": "openai/gpt-5.5",
       "variant": "medium",
     },
+    "auditor": {
+      "model": "openai/gpt-5.5",
+      "variant": "high",
+    },
+    "critic": {
+      "model": "openai/gpt-5.5",
+      "variant": "high",
+    },
+    "dispatcher": {
+      "model": "openai/gpt-5.5",
+      "variant": "medium",
+    },
     "explore": {
+      "fallback_models": [
+        {
+          "model": "openai/gpt-5.4-nano",
+        },
+      ],
       "model": "openai/gpt-5.4-mini-fast",
     },
     "hephaestus": {
+      "model": "openai/gpt-5.5",
+      "variant": "medium",
+    },
+    "implementer": {
       "model": "openai/gpt-5.5",
       "variant": "medium",
     },
@@ -348,15 +523,39 @@ exports[`generateModelConfig single native provider uses OpenAI models with isMa
       "model": "openai/gpt-5.5",
       "variant": "high",
     },
+    "orchestrator": {
+      "model": "openai/gpt-5.5",
+      "variant": "medium",
+    },
+    "planner": {
+      "model": "openai/gpt-5.5",
+      "variant": "high",
+    },
     "prometheus": {
       "model": "openai/gpt-5.5",
       "variant": "high",
+    },
+    "scout": {
+      "model": "openai/gpt-5.4-mini-fast",
     },
     "sisyphus": {
       "model": "openai/gpt-5.5",
       "variant": "medium",
     },
     "sisyphus-junior": {
+      "model": "openai/gpt-5.5",
+      "variant": "medium",
+    },
+    "validator": {
+      "model": "openai/gpt-5.5",
+      "variant": "xhigh",
+    },
+    "visualizer": {
+      "fallback_models": [
+        {
+          "model": "openai/gpt-5-nano",
+        },
+      ],
       "model": "openai/gpt-5.5",
       "variant": "medium",
     },
@@ -404,7 +603,20 @@ exports[`generateModelConfig single native provider uses Gemini models when only
     "atlas": {
       "model": "opencode/gpt-5-nano",
     },
+    "auditor": {
+      "model": "google/gemini-3.1-pro-preview",
+      "variant": "high",
+    },
+    "critic": {
+      "model": "opencode/gpt-5-nano",
+    },
+    "dispatcher": {
+      "model": "opencode/gpt-5-nano",
+    },
     "explore": {
+      "model": "opencode/gpt-5-nano",
+    },
+    "implementer": {
       "model": "opencode/gpt-5-nano",
     },
     "metis": {
@@ -421,10 +633,23 @@ exports[`generateModelConfig single native provider uses Gemini models when only
       "model": "google/gemini-3.1-pro-preview",
       "variant": "high",
     },
+    "planner": {
+      "model": "google/gemini-3.1-pro-preview",
+    },
     "prometheus": {
       "model": "google/gemini-3.1-pro-preview",
     },
+    "scout": {
+      "model": "opencode/gpt-5-nano",
+    },
     "sisyphus-junior": {
+      "model": "opencode/gpt-5-nano",
+    },
+    "validator": {
+      "model": "google/gemini-3.1-pro-preview",
+      "variant": "high",
+    },
+    "visualizer": {
       "model": "opencode/gpt-5-nano",
     },
   },
@@ -468,7 +693,20 @@ exports[`generateModelConfig single native provider uses Gemini models with isMa
     "atlas": {
       "model": "opencode/gpt-5-nano",
     },
+    "auditor": {
+      "model": "google/gemini-3.1-pro-preview",
+      "variant": "high",
+    },
+    "critic": {
+      "model": "opencode/gpt-5-nano",
+    },
+    "dispatcher": {
+      "model": "opencode/gpt-5-nano",
+    },
     "explore": {
+      "model": "opencode/gpt-5-nano",
+    },
+    "implementer": {
       "model": "opencode/gpt-5-nano",
     },
     "metis": {
@@ -485,10 +723,23 @@ exports[`generateModelConfig single native provider uses Gemini models with isMa
       "model": "google/gemini-3.1-pro-preview",
       "variant": "high",
     },
+    "planner": {
+      "model": "google/gemini-3.1-pro-preview",
+    },
     "prometheus": {
       "model": "google/gemini-3.1-pro-preview",
     },
+    "scout": {
+      "model": "opencode/gpt-5-nano",
+    },
     "sisyphus-junior": {
+      "model": "opencode/gpt-5-nano",
+    },
+    "validator": {
+      "model": "google/gemini-3.1-pro-preview",
+      "variant": "high",
+    },
+    "visualizer": {
       "model": "opencode/gpt-5-nano",
     },
   },
@@ -529,7 +780,47 @@ exports[`generateModelConfig all native providers uses preferred models from fal
 {
   "$schema": "https://raw.githubusercontent.com/code-yeongyu/oh-my-openagent/dev/assets/oh-my-opencode.schema.json",
   "agents": {
+    "architect": {
+      "model": "openai/gpt-5.5",
+      "variant": "medium",
+    },
     "atlas": {
+      "fallback_models": [
+        {
+          "model": "openai/gpt-5.5",
+          "variant": "medium",
+        },
+      ],
+      "model": "anthropic/claude-sonnet-4-6",
+    },
+    "auditor": {
+      "fallback_models": [
+        {
+          "model": "google/gemini-3.1-pro-preview",
+          "variant": "high",
+        },
+        {
+          "model": "anthropic/claude-opus-4-7",
+          "variant": "max",
+        },
+      ],
+      "model": "openai/gpt-5.5",
+      "variant": "high",
+    },
+    "critic": {
+      "fallback_models": [
+        {
+          "model": "anthropic/claude-opus-4-7",
+          "variant": "max",
+        },
+        {
+          "model": "openai/gpt-5.5",
+          "variant": "high",
+        },
+      ],
+      "model": "anthropic/claude-sonnet-4-6",
+    },
+    "dispatcher": {
       "fallback_models": [
         {
           "model": "openai/gpt-5.5",
@@ -552,6 +843,15 @@ exports[`generateModelConfig all native providers uses preferred models from fal
     "hephaestus": {
       "model": "openai/gpt-5.5",
       "variant": "medium",
+    },
+    "implementer": {
+      "fallback_models": [
+        {
+          "model": "openai/gpt-5.5",
+          "variant": "medium",
+        },
+      ],
+      "model": "anthropic/claude-sonnet-4-6",
     },
     "librarian": {
       "fallback_models": [
@@ -614,6 +914,29 @@ exports[`generateModelConfig all native providers uses preferred models from fal
       "model": "openai/gpt-5.5",
       "variant": "high",
     },
+    "orchestrator": {
+      "fallback_models": [
+        {
+          "model": "openai/gpt-5.5",
+          "variant": "medium",
+        },
+      ],
+      "model": "anthropic/claude-opus-4-7",
+      "variant": "max",
+    },
+    "planner": {
+      "fallback_models": [
+        {
+          "model": "openai/gpt-5.5",
+          "variant": "high",
+        },
+        {
+          "model": "google/gemini-3.1-pro-preview",
+        },
+      ],
+      "model": "anthropic/claude-opus-4-7",
+      "variant": "max",
+    },
     "prometheus": {
       "fallback_models": [
         {
@@ -626,6 +949,17 @@ exports[`generateModelConfig all native providers uses preferred models from fal
       ],
       "model": "anthropic/claude-opus-4-7",
       "variant": "max",
+    },
+    "scout": {
+      "fallback_models": [
+        {
+          "model": "anthropic/claude-haiku-4-5",
+        },
+        {
+          "model": "openai/gpt-5.4-nano",
+        },
+      ],
+      "model": "openai/gpt-5.4-mini-fast",
     },
     "sisyphus": {
       "fallback_models": [
@@ -645,6 +979,29 @@ exports[`generateModelConfig all native providers uses preferred models from fal
         },
       ],
       "model": "anthropic/claude-sonnet-4-6",
+    },
+    "validator": {
+      "fallback_models": [
+        {
+          "model": "anthropic/claude-opus-4-7",
+          "variant": "max",
+        },
+        {
+          "model": "google/gemini-3.1-pro-preview",
+          "variant": "high",
+        },
+      ],
+      "model": "openai/gpt-5.5",
+      "variant": "xhigh",
+    },
+    "visualizer": {
+      "fallback_models": [
+        {
+          "model": "openai/gpt-5-nano",
+        },
+      ],
+      "model": "openai/gpt-5.5",
+      "variant": "medium",
     },
   },
   "categories": {
@@ -750,7 +1107,47 @@ exports[`generateModelConfig all native providers uses preferred models with isM
 {
   "$schema": "https://raw.githubusercontent.com/code-yeongyu/oh-my-openagent/dev/assets/oh-my-opencode.schema.json",
   "agents": {
+    "architect": {
+      "model": "openai/gpt-5.5",
+      "variant": "medium",
+    },
     "atlas": {
+      "fallback_models": [
+        {
+          "model": "openai/gpt-5.5",
+          "variant": "medium",
+        },
+      ],
+      "model": "anthropic/claude-sonnet-4-6",
+    },
+    "auditor": {
+      "fallback_models": [
+        {
+          "model": "google/gemini-3.1-pro-preview",
+          "variant": "high",
+        },
+        {
+          "model": "anthropic/claude-opus-4-7",
+          "variant": "max",
+        },
+      ],
+      "model": "openai/gpt-5.5",
+      "variant": "high",
+    },
+    "critic": {
+      "fallback_models": [
+        {
+          "model": "anthropic/claude-opus-4-7",
+          "variant": "max",
+        },
+        {
+          "model": "openai/gpt-5.5",
+          "variant": "high",
+        },
+      ],
+      "model": "anthropic/claude-sonnet-4-6",
+    },
+    "dispatcher": {
       "fallback_models": [
         {
           "model": "openai/gpt-5.5",
@@ -773,6 +1170,15 @@ exports[`generateModelConfig all native providers uses preferred models with isM
     "hephaestus": {
       "model": "openai/gpt-5.5",
       "variant": "medium",
+    },
+    "implementer": {
+      "fallback_models": [
+        {
+          "model": "openai/gpt-5.5",
+          "variant": "medium",
+        },
+      ],
+      "model": "anthropic/claude-sonnet-4-6",
     },
     "librarian": {
       "fallback_models": [
@@ -835,6 +1241,29 @@ exports[`generateModelConfig all native providers uses preferred models with isM
       "model": "openai/gpt-5.5",
       "variant": "high",
     },
+    "orchestrator": {
+      "fallback_models": [
+        {
+          "model": "openai/gpt-5.5",
+          "variant": "medium",
+        },
+      ],
+      "model": "anthropic/claude-opus-4-7",
+      "variant": "max",
+    },
+    "planner": {
+      "fallback_models": [
+        {
+          "model": "openai/gpt-5.5",
+          "variant": "high",
+        },
+        {
+          "model": "google/gemini-3.1-pro-preview",
+        },
+      ],
+      "model": "anthropic/claude-opus-4-7",
+      "variant": "max",
+    },
     "prometheus": {
       "fallback_models": [
         {
@@ -847,6 +1276,17 @@ exports[`generateModelConfig all native providers uses preferred models with isM
       ],
       "model": "anthropic/claude-opus-4-7",
       "variant": "max",
+    },
+    "scout": {
+      "fallback_models": [
+        {
+          "model": "anthropic/claude-haiku-4-5",
+        },
+        {
+          "model": "openai/gpt-5.4-nano",
+        },
+      ],
+      "model": "openai/gpt-5.4-mini-fast",
     },
     "sisyphus": {
       "fallback_models": [
@@ -866,6 +1306,29 @@ exports[`generateModelConfig all native providers uses preferred models with isM
         },
       ],
       "model": "anthropic/claude-sonnet-4-6",
+    },
+    "validator": {
+      "fallback_models": [
+        {
+          "model": "anthropic/claude-opus-4-7",
+          "variant": "max",
+        },
+        {
+          "model": "google/gemini-3.1-pro-preview",
+          "variant": "high",
+        },
+      ],
+      "model": "openai/gpt-5.5",
+      "variant": "xhigh",
+    },
+    "visualizer": {
+      "fallback_models": [
+        {
+          "model": "openai/gpt-5-nano",
+        },
+      ],
+      "model": "openai/gpt-5.5",
+      "variant": "medium",
     },
   },
   "categories": {
@@ -969,7 +1432,47 @@ exports[`generateModelConfig fallback providers uses OpenCode Zen models when on
 {
   "$schema": "https://raw.githubusercontent.com/code-yeongyu/oh-my-openagent/dev/assets/oh-my-opencode.schema.json",
   "agents": {
+    "architect": {
+      "model": "opencode/gpt-5.5",
+      "variant": "medium",
+    },
     "atlas": {
+      "fallback_models": [
+        {
+          "model": "opencode/gpt-5.5",
+          "variant": "medium",
+        },
+      ],
+      "model": "opencode/claude-sonnet-4-6",
+    },
+    "auditor": {
+      "fallback_models": [
+        {
+          "model": "opencode/gemini-3.1-pro",
+          "variant": "high",
+        },
+        {
+          "model": "opencode/claude-opus-4-7",
+          "variant": "max",
+        },
+      ],
+      "model": "opencode/gpt-5.5",
+      "variant": "high",
+    },
+    "critic": {
+      "fallback_models": [
+        {
+          "model": "opencode/claude-opus-4-7",
+          "variant": "max",
+        },
+        {
+          "model": "opencode/gpt-5.5",
+          "variant": "high",
+        },
+      ],
+      "model": "opencode/claude-sonnet-4-6",
+    },
+    "dispatcher": {
       "fallback_models": [
         {
           "model": "opencode/gpt-5.5",
@@ -984,6 +1487,18 @@ exports[`generateModelConfig fallback providers uses OpenCode Zen models when on
     "hephaestus": {
       "model": "opencode/gpt-5.5",
       "variant": "medium",
+    },
+    "implementer": {
+      "fallback_models": [
+        {
+          "model": "opencode/gpt-5.5",
+          "variant": "medium",
+        },
+        {
+          "model": "opencode/big-pickle",
+        },
+      ],
+      "model": "opencode/claude-sonnet-4-6",
     },
     "metis": {
       "fallback_models": [
@@ -1035,6 +1550,38 @@ exports[`generateModelConfig fallback providers uses OpenCode Zen models when on
       "model": "opencode/gpt-5.5",
       "variant": "high",
     },
+    "orchestrator": {
+      "fallback_models": [
+        {
+          "model": "opencode/kimi-k2.5",
+        },
+        {
+          "model": "opencode/gpt-5.5",
+          "variant": "medium",
+        },
+        {
+          "model": "opencode/glm-5",
+        },
+        {
+          "model": "opencode/big-pickle",
+        },
+      ],
+      "model": "opencode/claude-opus-4-7",
+      "variant": "max",
+    },
+    "planner": {
+      "fallback_models": [
+        {
+          "model": "opencode/gpt-5.5",
+          "variant": "high",
+        },
+        {
+          "model": "opencode/gemini-3.1-pro",
+        },
+      ],
+      "model": "opencode/claude-opus-4-7",
+      "variant": "max",
+    },
     "prometheus": {
       "fallback_models": [
         {
@@ -1047,6 +1594,9 @@ exports[`generateModelConfig fallback providers uses OpenCode Zen models when on
       ],
       "model": "opencode/claude-opus-4-7",
       "variant": "max",
+    },
+    "scout": {
+      "model": "opencode/gpt-5-nano",
     },
     "sisyphus": {
       "fallback_models": [
@@ -1078,6 +1628,29 @@ exports[`generateModelConfig fallback providers uses OpenCode Zen models when on
         },
       ],
       "model": "opencode/claude-sonnet-4-6",
+    },
+    "validator": {
+      "fallback_models": [
+        {
+          "model": "opencode/claude-opus-4-7",
+          "variant": "max",
+        },
+        {
+          "model": "opencode/gemini-3.1-pro",
+          "variant": "high",
+        },
+      ],
+      "model": "opencode/gpt-5.5",
+      "variant": "xhigh",
+    },
+    "visualizer": {
+      "fallback_models": [
+        {
+          "model": "opencode/gpt-5-nano",
+        },
+      ],
+      "model": "opencode/gpt-5.5",
+      "variant": "medium",
     },
   },
   "categories": {
@@ -1186,7 +1759,47 @@ exports[`generateModelConfig fallback providers uses OpenCode Zen models with is
 {
   "$schema": "https://raw.githubusercontent.com/code-yeongyu/oh-my-openagent/dev/assets/oh-my-opencode.schema.json",
   "agents": {
+    "architect": {
+      "model": "opencode/gpt-5.5",
+      "variant": "medium",
+    },
     "atlas": {
+      "fallback_models": [
+        {
+          "model": "opencode/gpt-5.5",
+          "variant": "medium",
+        },
+      ],
+      "model": "opencode/claude-sonnet-4-6",
+    },
+    "auditor": {
+      "fallback_models": [
+        {
+          "model": "opencode/gemini-3.1-pro",
+          "variant": "high",
+        },
+        {
+          "model": "opencode/claude-opus-4-7",
+          "variant": "max",
+        },
+      ],
+      "model": "opencode/gpt-5.5",
+      "variant": "high",
+    },
+    "critic": {
+      "fallback_models": [
+        {
+          "model": "opencode/claude-opus-4-7",
+          "variant": "max",
+        },
+        {
+          "model": "opencode/gpt-5.5",
+          "variant": "high",
+        },
+      ],
+      "model": "opencode/claude-sonnet-4-6",
+    },
+    "dispatcher": {
       "fallback_models": [
         {
           "model": "opencode/gpt-5.5",
@@ -1201,6 +1814,18 @@ exports[`generateModelConfig fallback providers uses OpenCode Zen models with is
     "hephaestus": {
       "model": "opencode/gpt-5.5",
       "variant": "medium",
+    },
+    "implementer": {
+      "fallback_models": [
+        {
+          "model": "opencode/gpt-5.5",
+          "variant": "medium",
+        },
+        {
+          "model": "opencode/big-pickle",
+        },
+      ],
+      "model": "opencode/claude-sonnet-4-6",
     },
     "metis": {
       "fallback_models": [
@@ -1252,6 +1877,38 @@ exports[`generateModelConfig fallback providers uses OpenCode Zen models with is
       "model": "opencode/gpt-5.5",
       "variant": "high",
     },
+    "orchestrator": {
+      "fallback_models": [
+        {
+          "model": "opencode/kimi-k2.5",
+        },
+        {
+          "model": "opencode/gpt-5.5",
+          "variant": "medium",
+        },
+        {
+          "model": "opencode/glm-5",
+        },
+        {
+          "model": "opencode/big-pickle",
+        },
+      ],
+      "model": "opencode/claude-opus-4-7",
+      "variant": "max",
+    },
+    "planner": {
+      "fallback_models": [
+        {
+          "model": "opencode/gpt-5.5",
+          "variant": "high",
+        },
+        {
+          "model": "opencode/gemini-3.1-pro",
+        },
+      ],
+      "model": "opencode/claude-opus-4-7",
+      "variant": "max",
+    },
     "prometheus": {
       "fallback_models": [
         {
@@ -1264,6 +1921,9 @@ exports[`generateModelConfig fallback providers uses OpenCode Zen models with is
       ],
       "model": "opencode/claude-opus-4-7",
       "variant": "max",
+    },
+    "scout": {
+      "model": "opencode/gpt-5-nano",
     },
     "sisyphus": {
       "fallback_models": [
@@ -1295,6 +1955,29 @@ exports[`generateModelConfig fallback providers uses OpenCode Zen models with is
         },
       ],
       "model": "opencode/claude-sonnet-4-6",
+    },
+    "validator": {
+      "fallback_models": [
+        {
+          "model": "opencode/claude-opus-4-7",
+          "variant": "max",
+        },
+        {
+          "model": "opencode/gemini-3.1-pro",
+          "variant": "high",
+        },
+      ],
+      "model": "opencode/gpt-5.5",
+      "variant": "xhigh",
+    },
+    "visualizer": {
+      "fallback_models": [
+        {
+          "model": "opencode/gpt-5-nano",
+        },
+      ],
+      "model": "opencode/gpt-5.5",
+      "variant": "medium",
     },
   },
   "categories": {
@@ -1407,7 +2090,47 @@ exports[`generateModelConfig fallback providers uses GitHub Copilot models when 
 {
   "$schema": "https://raw.githubusercontent.com/code-yeongyu/oh-my-openagent/dev/assets/oh-my-opencode.schema.json",
   "agents": {
+    "architect": {
+      "model": "github-copilot/gpt-5.5",
+      "variant": "medium",
+    },
     "atlas": {
+      "fallback_models": [
+        {
+          "model": "github-copilot/gpt-5.5",
+          "variant": "medium",
+        },
+      ],
+      "model": "github-copilot/claude-sonnet-4.6",
+    },
+    "auditor": {
+      "fallback_models": [
+        {
+          "model": "github-copilot/gemini-3.1-pro-preview",
+          "variant": "high",
+        },
+        {
+          "model": "github-copilot/claude-opus-4.7",
+          "variant": "max",
+        },
+      ],
+      "model": "github-copilot/gpt-5.5",
+      "variant": "high",
+    },
+    "critic": {
+      "fallback_models": [
+        {
+          "model": "github-copilot/claude-opus-4.7",
+          "variant": "max",
+        },
+        {
+          "model": "github-copilot/gpt-5.5",
+          "variant": "high",
+        },
+      ],
+      "model": "github-copilot/claude-sonnet-4.6",
+    },
+    "dispatcher": {
       "fallback_models": [
         {
           "model": "github-copilot/gpt-5.5",
@@ -1422,6 +2145,15 @@ exports[`generateModelConfig fallback providers uses GitHub Copilot models when 
     "hephaestus": {
       "model": "github-copilot/gpt-5.5",
       "variant": "medium",
+    },
+    "implementer": {
+      "fallback_models": [
+        {
+          "model": "github-copilot/gpt-5.5",
+          "variant": "medium",
+        },
+      ],
+      "model": "github-copilot/claude-sonnet-4.6",
     },
     "metis": {
       "fallback_models": [
@@ -1467,6 +2199,29 @@ exports[`generateModelConfig fallback providers uses GitHub Copilot models when 
       "model": "github-copilot/gpt-5.5",
       "variant": "high",
     },
+    "orchestrator": {
+      "fallback_models": [
+        {
+          "model": "github-copilot/gpt-5.5",
+          "variant": "medium",
+        },
+      ],
+      "model": "github-copilot/claude-opus-4.7",
+      "variant": "max",
+    },
+    "planner": {
+      "fallback_models": [
+        {
+          "model": "github-copilot/gpt-5.5",
+          "variant": "high",
+        },
+        {
+          "model": "github-copilot/gemini-3.1-pro-preview",
+        },
+      ],
+      "model": "github-copilot/claude-opus-4.7",
+      "variant": "max",
+    },
     "prometheus": {
       "fallback_models": [
         {
@@ -1479,6 +2234,9 @@ exports[`generateModelConfig fallback providers uses GitHub Copilot models when 
       ],
       "model": "github-copilot/claude-opus-4.7",
       "variant": "max",
+    },
+    "scout": {
+      "model": "github-copilot/gpt-5-mini",
     },
     "sisyphus": {
       "fallback_models": [
@@ -1498,6 +2256,23 @@ exports[`generateModelConfig fallback providers uses GitHub Copilot models when 
         },
       ],
       "model": "github-copilot/claude-sonnet-4.6",
+    },
+    "validator": {
+      "fallback_models": [
+        {
+          "model": "github-copilot/claude-opus-4.7",
+          "variant": "max",
+        },
+        {
+          "model": "github-copilot/gemini-3.1-pro-preview",
+          "variant": "high",
+        },
+      ],
+      "model": "github-copilot/gpt-5.5",
+      "variant": "xhigh",
+    },
+    "visualizer": {
+      "model": "github-copilot/gpt-5-nano",
     },
   },
   "categories": {
@@ -1591,7 +2366,47 @@ exports[`generateModelConfig fallback providers uses GitHub Copilot models with 
 {
   "$schema": "https://raw.githubusercontent.com/code-yeongyu/oh-my-openagent/dev/assets/oh-my-opencode.schema.json",
   "agents": {
+    "architect": {
+      "model": "github-copilot/gpt-5.5",
+      "variant": "medium",
+    },
     "atlas": {
+      "fallback_models": [
+        {
+          "model": "github-copilot/gpt-5.5",
+          "variant": "medium",
+        },
+      ],
+      "model": "github-copilot/claude-sonnet-4.6",
+    },
+    "auditor": {
+      "fallback_models": [
+        {
+          "model": "github-copilot/gemini-3.1-pro-preview",
+          "variant": "high",
+        },
+        {
+          "model": "github-copilot/claude-opus-4.7",
+          "variant": "max",
+        },
+      ],
+      "model": "github-copilot/gpt-5.5",
+      "variant": "high",
+    },
+    "critic": {
+      "fallback_models": [
+        {
+          "model": "github-copilot/claude-opus-4.7",
+          "variant": "max",
+        },
+        {
+          "model": "github-copilot/gpt-5.5",
+          "variant": "high",
+        },
+      ],
+      "model": "github-copilot/claude-sonnet-4.6",
+    },
+    "dispatcher": {
       "fallback_models": [
         {
           "model": "github-copilot/gpt-5.5",
@@ -1606,6 +2421,15 @@ exports[`generateModelConfig fallback providers uses GitHub Copilot models with 
     "hephaestus": {
       "model": "github-copilot/gpt-5.5",
       "variant": "medium",
+    },
+    "implementer": {
+      "fallback_models": [
+        {
+          "model": "github-copilot/gpt-5.5",
+          "variant": "medium",
+        },
+      ],
+      "model": "github-copilot/claude-sonnet-4.6",
     },
     "metis": {
       "fallback_models": [
@@ -1651,6 +2475,29 @@ exports[`generateModelConfig fallback providers uses GitHub Copilot models with 
       "model": "github-copilot/gpt-5.5",
       "variant": "high",
     },
+    "orchestrator": {
+      "fallback_models": [
+        {
+          "model": "github-copilot/gpt-5.5",
+          "variant": "medium",
+        },
+      ],
+      "model": "github-copilot/claude-opus-4.7",
+      "variant": "max",
+    },
+    "planner": {
+      "fallback_models": [
+        {
+          "model": "github-copilot/gpt-5.5",
+          "variant": "high",
+        },
+        {
+          "model": "github-copilot/gemini-3.1-pro-preview",
+        },
+      ],
+      "model": "github-copilot/claude-opus-4.7",
+      "variant": "max",
+    },
     "prometheus": {
       "fallback_models": [
         {
@@ -1663,6 +2510,9 @@ exports[`generateModelConfig fallback providers uses GitHub Copilot models with 
       ],
       "model": "github-copilot/claude-opus-4.7",
       "variant": "max",
+    },
+    "scout": {
+      "model": "github-copilot/gpt-5-mini",
     },
     "sisyphus": {
       "fallback_models": [
@@ -1682,6 +2532,23 @@ exports[`generateModelConfig fallback providers uses GitHub Copilot models with 
         },
       ],
       "model": "github-copilot/claude-sonnet-4.6",
+    },
+    "validator": {
+      "fallback_models": [
+        {
+          "model": "github-copilot/claude-opus-4.7",
+          "variant": "max",
+        },
+        {
+          "model": "github-copilot/gemini-3.1-pro-preview",
+          "variant": "high",
+        },
+      ],
+      "model": "github-copilot/gpt-5.5",
+      "variant": "xhigh",
+    },
+    "visualizer": {
+      "model": "github-copilot/gpt-5-nano",
     },
   },
   "categories": {
@@ -1777,7 +2644,61 @@ exports[`generateModelConfig mixed provider scenarios uses Claude + OpenCode Zen
 {
   "$schema": "https://raw.githubusercontent.com/code-yeongyu/oh-my-openagent/dev/assets/oh-my-opencode.schema.json",
   "agents": {
+    "architect": {
+      "model": "opencode/gpt-5.5",
+      "variant": "medium",
+    },
     "atlas": {
+      "fallback_models": [
+        {
+          "model": "opencode/claude-sonnet-4-6",
+        },
+        {
+          "model": "opencode/gpt-5.5",
+          "variant": "medium",
+        },
+      ],
+      "model": "anthropic/claude-sonnet-4-6",
+    },
+    "auditor": {
+      "fallback_models": [
+        {
+          "model": "opencode/gemini-3.1-pro",
+          "variant": "high",
+        },
+        {
+          "model": "anthropic/claude-opus-4-7",
+          "variant": "max",
+        },
+        {
+          "model": "opencode/claude-opus-4-7",
+          "variant": "max",
+        },
+      ],
+      "model": "opencode/gpt-5.5",
+      "variant": "high",
+    },
+    "critic": {
+      "fallback_models": [
+        {
+          "model": "opencode/claude-sonnet-4-6",
+        },
+        {
+          "model": "anthropic/claude-opus-4-7",
+          "variant": "max",
+        },
+        {
+          "model": "opencode/claude-opus-4-7",
+          "variant": "max",
+        },
+        {
+          "model": "opencode/gpt-5.5",
+          "variant": "high",
+        },
+      ],
+      "model": "anthropic/claude-sonnet-4-6",
+    },
+    "dispatcher": {
       "fallback_models": [
         {
           "model": "opencode/claude-sonnet-4-6",
@@ -1795,6 +2716,21 @@ exports[`generateModelConfig mixed provider scenarios uses Claude + OpenCode Zen
     "hephaestus": {
       "model": "opencode/gpt-5.5",
       "variant": "medium",
+    },
+    "implementer": {
+      "fallback_models": [
+        {
+          "model": "opencode/claude-sonnet-4-6",
+        },
+        {
+          "model": "opencode/gpt-5.5",
+          "variant": "medium",
+        },
+        {
+          "model": "opencode/big-pickle",
+        },
+      ],
+      "model": "anthropic/claude-sonnet-4-6",
     },
     "librarian": {
       "model": "anthropic/claude-haiku-4-5",
@@ -1864,6 +2800,46 @@ exports[`generateModelConfig mixed provider scenarios uses Claude + OpenCode Zen
       "model": "opencode/gpt-5.5",
       "variant": "high",
     },
+    "orchestrator": {
+      "fallback_models": [
+        {
+          "model": "opencode/claude-opus-4-7",
+          "variant": "max",
+        },
+        {
+          "model": "opencode/kimi-k2.5",
+        },
+        {
+          "model": "opencode/gpt-5.5",
+          "variant": "medium",
+        },
+        {
+          "model": "opencode/glm-5",
+        },
+        {
+          "model": "opencode/big-pickle",
+        },
+      ],
+      "model": "anthropic/claude-opus-4-7",
+      "variant": "max",
+    },
+    "planner": {
+      "fallback_models": [
+        {
+          "model": "opencode/claude-opus-4-7",
+          "variant": "max",
+        },
+        {
+          "model": "opencode/gpt-5.5",
+          "variant": "high",
+        },
+        {
+          "model": "opencode/gemini-3.1-pro",
+        },
+      ],
+      "model": "anthropic/claude-opus-4-7",
+      "variant": "max",
+    },
     "prometheus": {
       "fallback_models": [
         {
@@ -1880,6 +2856,9 @@ exports[`generateModelConfig mixed provider scenarios uses Claude + OpenCode Zen
       ],
       "model": "anthropic/claude-opus-4-7",
       "variant": "max",
+    },
+    "scout": {
+      "model": "anthropic/claude-haiku-4-5",
     },
     "sisyphus": {
       "fallback_models": [
@@ -1918,6 +2897,33 @@ exports[`generateModelConfig mixed provider scenarios uses Claude + OpenCode Zen
         },
       ],
       "model": "anthropic/claude-sonnet-4-6",
+    },
+    "validator": {
+      "fallback_models": [
+        {
+          "model": "anthropic/claude-opus-4-7",
+          "variant": "max",
+        },
+        {
+          "model": "opencode/claude-opus-4-7",
+          "variant": "max",
+        },
+        {
+          "model": "opencode/gemini-3.1-pro",
+          "variant": "high",
+        },
+      ],
+      "model": "opencode/gpt-5.5",
+      "variant": "xhigh",
+    },
+    "visualizer": {
+      "fallback_models": [
+        {
+          "model": "opencode/gpt-5-nano",
+        },
+      ],
+      "model": "opencode/gpt-5.5",
+      "variant": "medium",
     },
   },
   "categories": {
@@ -2054,7 +3060,65 @@ exports[`generateModelConfig mixed provider scenarios uses OpenAI + Copilot comb
 {
   "$schema": "https://raw.githubusercontent.com/code-yeongyu/oh-my-openagent/dev/assets/oh-my-opencode.schema.json",
   "agents": {
+    "architect": {
+      "fallback_models": [
+        {
+          "model": "github-copilot/gpt-5.5",
+          "variant": "medium",
+        },
+      ],
+      "model": "openai/gpt-5.5",
+      "variant": "medium",
+    },
     "atlas": {
+      "fallback_models": [
+        {
+          "model": "openai/gpt-5.5",
+          "variant": "medium",
+        },
+        {
+          "model": "github-copilot/gpt-5.5",
+          "variant": "medium",
+        },
+      ],
+      "model": "github-copilot/claude-sonnet-4.6",
+    },
+    "auditor": {
+      "fallback_models": [
+        {
+          "model": "github-copilot/gpt-5.5",
+          "variant": "high",
+        },
+        {
+          "model": "github-copilot/gemini-3.1-pro-preview",
+          "variant": "high",
+        },
+        {
+          "model": "github-copilot/claude-opus-4.7",
+          "variant": "max",
+        },
+      ],
+      "model": "openai/gpt-5.5",
+      "variant": "high",
+    },
+    "critic": {
+      "fallback_models": [
+        {
+          "model": "github-copilot/claude-opus-4.7",
+          "variant": "max",
+        },
+        {
+          "model": "openai/gpt-5.5",
+          "variant": "high",
+        },
+        {
+          "model": "github-copilot/gpt-5.5",
+          "variant": "high",
+        },
+      ],
+      "model": "github-copilot/claude-sonnet-4.6",
+    },
+    "dispatcher": {
       "fallback_models": [
         {
           "model": "openai/gpt-5.5",
@@ -2084,6 +3148,19 @@ exports[`generateModelConfig mixed provider scenarios uses OpenAI + Copilot comb
       ],
       "model": "openai/gpt-5.5",
       "variant": "medium",
+    },
+    "implementer": {
+      "fallback_models": [
+        {
+          "model": "openai/gpt-5.5",
+          "variant": "medium",
+        },
+        {
+          "model": "github-copilot/gpt-5.5",
+          "variant": "medium",
+        },
+      ],
+      "model": "github-copilot/claude-sonnet-4.6",
     },
     "librarian": {
       "fallback_models": [
@@ -2158,6 +3235,37 @@ exports[`generateModelConfig mixed provider scenarios uses OpenAI + Copilot comb
       "model": "openai/gpt-5.5",
       "variant": "high",
     },
+    "orchestrator": {
+      "fallback_models": [
+        {
+          "model": "openai/gpt-5.5",
+          "variant": "medium",
+        },
+        {
+          "model": "github-copilot/gpt-5.5",
+          "variant": "medium",
+        },
+      ],
+      "model": "github-copilot/claude-opus-4.7",
+      "variant": "max",
+    },
+    "planner": {
+      "fallback_models": [
+        {
+          "model": "openai/gpt-5.5",
+          "variant": "high",
+        },
+        {
+          "model": "github-copilot/gpt-5.5",
+          "variant": "high",
+        },
+        {
+          "model": "github-copilot/gemini-3.1-pro-preview",
+        },
+      ],
+      "model": "github-copilot/claude-opus-4.7",
+      "variant": "max",
+    },
     "prometheus": {
       "fallback_models": [
         {
@@ -2174,6 +3282,14 @@ exports[`generateModelConfig mixed provider scenarios uses OpenAI + Copilot comb
       ],
       "model": "github-copilot/claude-opus-4.7",
       "variant": "max",
+    },
+    "scout": {
+      "fallback_models": [
+        {
+          "model": "openai/gpt-5.4-nano",
+        },
+      ],
+      "model": "openai/gpt-5.4-mini-fast",
     },
     "sisyphus": {
       "fallback_models": [
@@ -2201,6 +3317,36 @@ exports[`generateModelConfig mixed provider scenarios uses OpenAI + Copilot comb
         },
       ],
       "model": "github-copilot/claude-sonnet-4.6",
+    },
+    "validator": {
+      "fallback_models": [
+        {
+          "model": "github-copilot/gpt-5.5",
+          "variant": "xhigh",
+        },
+        {
+          "model": "github-copilot/claude-opus-4.7",
+          "variant": "max",
+        },
+        {
+          "model": "github-copilot/gemini-3.1-pro-preview",
+          "variant": "high",
+        },
+      ],
+      "model": "openai/gpt-5.5",
+      "variant": "xhigh",
+    },
+    "visualizer": {
+      "fallback_models": [
+        {
+          "model": "openai/gpt-5-nano",
+        },
+        {
+          "model": "github-copilot/gpt-5-nano",
+        },
+      ],
+      "model": "openai/gpt-5.5",
+      "variant": "medium",
     },
   },
   "categories": {
@@ -2319,8 +3465,27 @@ exports[`generateModelConfig mixed provider scenarios uses Claude + ZAI combinat
     "atlas": {
       "model": "anthropic/claude-sonnet-4-6",
     },
+    "auditor": {
+      "model": "anthropic/claude-opus-4-7",
+      "variant": "max",
+    },
+    "critic": {
+      "fallback_models": [
+        {
+          "model": "anthropic/claude-opus-4-7",
+          "variant": "max",
+        },
+      ],
+      "model": "anthropic/claude-sonnet-4-6",
+    },
+    "dispatcher": {
+      "model": "anthropic/claude-sonnet-4-6",
+    },
     "explore": {
       "model": "anthropic/claude-haiku-4-5",
+    },
+    "implementer": {
+      "model": "anthropic/claude-sonnet-4-6",
     },
     "librarian": {
       "model": "anthropic/claude-haiku-4-5",
@@ -2345,9 +3510,25 @@ exports[`generateModelConfig mixed provider scenarios uses Claude + ZAI combinat
       "model": "anthropic/claude-opus-4-7",
       "variant": "max",
     },
+    "orchestrator": {
+      "fallback_models": [
+        {
+          "model": "zai-coding-plan/glm-5",
+        },
+      ],
+      "model": "anthropic/claude-opus-4-7",
+      "variant": "max",
+    },
+    "planner": {
+      "model": "anthropic/claude-opus-4-7",
+      "variant": "max",
+    },
     "prometheus": {
       "model": "anthropic/claude-opus-4-7",
       "variant": "max",
+    },
+    "scout": {
+      "model": "anthropic/claude-haiku-4-5",
     },
     "sisyphus": {
       "fallback_models": [
@@ -2360,6 +3541,13 @@ exports[`generateModelConfig mixed provider scenarios uses Claude + ZAI combinat
     },
     "sisyphus-junior": {
       "model": "anthropic/claude-sonnet-4-6",
+    },
+    "validator": {
+      "model": "anthropic/claude-opus-4-7",
+      "variant": "max",
+    },
+    "visualizer": {
+      "model": "zai-coding-plan/glm-4.6v",
     },
   },
   "categories": {
@@ -2407,8 +3595,33 @@ exports[`generateModelConfig mixed provider scenarios uses Gemini + Claude combi
     "atlas": {
       "model": "anthropic/claude-sonnet-4-6",
     },
+    "auditor": {
+      "fallback_models": [
+        {
+          "model": "anthropic/claude-opus-4-7",
+          "variant": "max",
+        },
+      ],
+      "model": "google/gemini-3.1-pro-preview",
+      "variant": "high",
+    },
+    "critic": {
+      "fallback_models": [
+        {
+          "model": "anthropic/claude-opus-4-7",
+          "variant": "max",
+        },
+      ],
+      "model": "anthropic/claude-sonnet-4-6",
+    },
+    "dispatcher": {
+      "model": "anthropic/claude-sonnet-4-6",
+    },
     "explore": {
       "model": "anthropic/claude-haiku-4-5",
+    },
+    "implementer": {
+      "model": "anthropic/claude-sonnet-4-6",
     },
     "librarian": {
       "model": "anthropic/claude-haiku-4-5",
@@ -2445,6 +3658,19 @@ exports[`generateModelConfig mixed provider scenarios uses Gemini + Claude combi
       "model": "google/gemini-3.1-pro-preview",
       "variant": "high",
     },
+    "orchestrator": {
+      "model": "anthropic/claude-opus-4-7",
+      "variant": "max",
+    },
+    "planner": {
+      "fallback_models": [
+        {
+          "model": "google/gemini-3.1-pro-preview",
+        },
+      ],
+      "model": "anthropic/claude-opus-4-7",
+      "variant": "max",
+    },
     "prometheus": {
       "fallback_models": [
         {
@@ -2454,12 +3680,28 @@ exports[`generateModelConfig mixed provider scenarios uses Gemini + Claude combi
       "model": "anthropic/claude-opus-4-7",
       "variant": "max",
     },
+    "scout": {
+      "model": "anthropic/claude-haiku-4-5",
+    },
     "sisyphus": {
       "model": "anthropic/claude-opus-4-7",
       "variant": "max",
     },
     "sisyphus-junior": {
       "model": "anthropic/claude-sonnet-4-6",
+    },
+    "validator": {
+      "fallback_models": [
+        {
+          "model": "google/gemini-3.1-pro-preview",
+          "variant": "high",
+        },
+      ],
+      "model": "anthropic/claude-opus-4-7",
+      "variant": "max",
+    },
+    "visualizer": {
+      "model": "opencode/gpt-5-nano",
     },
   },
   "categories": {
@@ -2543,7 +3785,83 @@ exports[`generateModelConfig mixed provider scenarios uses all fallback provider
 {
   "$schema": "https://raw.githubusercontent.com/code-yeongyu/oh-my-openagent/dev/assets/oh-my-opencode.schema.json",
   "agents": {
+    "architect": {
+      "fallback_models": [
+        {
+          "model": "opencode/gpt-5.5",
+          "variant": "medium",
+        },
+      ],
+      "model": "github-copilot/gpt-5.5",
+      "variant": "medium",
+    },
     "atlas": {
+      "fallback_models": [
+        {
+          "model": "opencode/claude-sonnet-4-6",
+        },
+        {
+          "model": "github-copilot/gpt-5.5",
+          "variant": "medium",
+        },
+        {
+          "model": "opencode/gpt-5.5",
+          "variant": "medium",
+        },
+      ],
+      "model": "github-copilot/claude-sonnet-4.6",
+    },
+    "auditor": {
+      "fallback_models": [
+        {
+          "model": "opencode/gpt-5.5",
+          "variant": "high",
+        },
+        {
+          "model": "github-copilot/gemini-3.1-pro-preview",
+          "variant": "high",
+        },
+        {
+          "model": "opencode/gemini-3.1-pro",
+          "variant": "high",
+        },
+        {
+          "model": "github-copilot/claude-opus-4.7",
+          "variant": "max",
+        },
+        {
+          "model": "opencode/claude-opus-4-7",
+          "variant": "max",
+        },
+      ],
+      "model": "github-copilot/gpt-5.5",
+      "variant": "high",
+    },
+    "critic": {
+      "fallback_models": [
+        {
+          "model": "opencode/claude-sonnet-4-6",
+        },
+        {
+          "model": "github-copilot/claude-opus-4.7",
+          "variant": "max",
+        },
+        {
+          "model": "opencode/claude-opus-4-7",
+          "variant": "max",
+        },
+        {
+          "model": "github-copilot/gpt-5.5",
+          "variant": "high",
+        },
+        {
+          "model": "opencode/gpt-5.5",
+          "variant": "high",
+        },
+      ],
+      "model": "github-copilot/claude-sonnet-4.6",
+    },
+    "dispatcher": {
       "fallback_models": [
         {
           "model": "opencode/claude-sonnet-4-6",
@@ -2571,6 +3889,25 @@ exports[`generateModelConfig mixed provider scenarios uses all fallback provider
       ],
       "model": "github-copilot/gpt-5.5",
       "variant": "medium",
+    },
+    "implementer": {
+      "fallback_models": [
+        {
+          "model": "opencode/claude-sonnet-4-6",
+        },
+        {
+          "model": "github-copilot/gpt-5.5",
+          "variant": "medium",
+        },
+        {
+          "model": "opencode/gpt-5.5",
+          "variant": "medium",
+        },
+        {
+          "model": "opencode/big-pickle",
+        },
+      ],
+      "model": "github-copilot/claude-sonnet-4.6",
     },
     "metis": {
       "fallback_models": [
@@ -2663,6 +4000,60 @@ exports[`generateModelConfig mixed provider scenarios uses all fallback provider
       "model": "github-copilot/gpt-5.5",
       "variant": "high",
     },
+    "orchestrator": {
+      "fallback_models": [
+        {
+          "model": "opencode/claude-opus-4-7",
+          "variant": "max",
+        },
+        {
+          "model": "opencode/kimi-k2.5",
+        },
+        {
+          "model": "github-copilot/gpt-5.5",
+          "variant": "medium",
+        },
+        {
+          "model": "opencode/gpt-5.5",
+          "variant": "medium",
+        },
+        {
+          "model": "zai-coding-plan/glm-5",
+        },
+        {
+          "model": "opencode/glm-5",
+        },
+        {
+          "model": "opencode/big-pickle",
+        },
+      ],
+      "model": "github-copilot/claude-opus-4.7",
+      "variant": "max",
+    },
+    "planner": {
+      "fallback_models": [
+        {
+          "model": "opencode/claude-opus-4-7",
+          "variant": "max",
+        },
+        {
+          "model": "github-copilot/gpt-5.5",
+          "variant": "high",
+        },
+        {
+          "model": "opencode/gpt-5.5",
+          "variant": "high",
+        },
+        {
+          "model": "github-copilot/gemini-3.1-pro-preview",
+        },
+        {
+          "model": "opencode/gemini-3.1-pro",
+        },
+      ],
+      "model": "github-copilot/claude-opus-4.7",
+      "variant": "max",
+    },
     "prometheus": {
       "fallback_models": [
         {
@@ -2686,6 +4077,9 @@ exports[`generateModelConfig mixed provider scenarios uses all fallback provider
       ],
       "model": "github-copilot/claude-opus-4.7",
       "variant": "max",
+    },
+    "scout": {
+      "model": "opencode/gpt-5-nano",
     },
     "sisyphus": {
       "fallback_models": [
@@ -2735,6 +4129,47 @@ exports[`generateModelConfig mixed provider scenarios uses all fallback provider
         },
       ],
       "model": "github-copilot/claude-sonnet-4.6",
+    },
+    "validator": {
+      "fallback_models": [
+        {
+          "model": "opencode/gpt-5.5",
+          "variant": "xhigh",
+        },
+        {
+          "model": "github-copilot/claude-opus-4.7",
+          "variant": "max",
+        },
+        {
+          "model": "opencode/claude-opus-4-7",
+          "variant": "max",
+        },
+        {
+          "model": "github-copilot/gemini-3.1-pro-preview",
+          "variant": "high",
+        },
+        {
+          "model": "opencode/gemini-3.1-pro",
+          "variant": "high",
+        },
+      ],
+      "model": "github-copilot/gpt-5.5",
+      "variant": "xhigh",
+    },
+    "visualizer": {
+      "fallback_models": [
+        {
+          "model": "zai-coding-plan/glm-4.6v",
+        },
+        {
+          "model": "github-copilot/gpt-5-nano",
+        },
+        {
+          "model": "opencode/gpt-5-nano",
+        },
+      ],
+      "model": "opencode/gpt-5.5",
+      "variant": "medium",
     },
   },
   "categories": {
@@ -2912,7 +4347,117 @@ exports[`generateModelConfig mixed provider scenarios uses all providers togethe
 {
   "$schema": "https://raw.githubusercontent.com/code-yeongyu/oh-my-openagent/dev/assets/oh-my-opencode.schema.json",
   "agents": {
+    "architect": {
+      "fallback_models": [
+        {
+          "model": "github-copilot/gpt-5.5",
+          "variant": "medium",
+        },
+        {
+          "model": "opencode/gpt-5.5",
+          "variant": "medium",
+        },
+      ],
+      "model": "openai/gpt-5.5",
+      "variant": "medium",
+    },
     "atlas": {
+      "fallback_models": [
+        {
+          "model": "github-copilot/claude-sonnet-4.6",
+        },
+        {
+          "model": "opencode/claude-sonnet-4-6",
+        },
+        {
+          "model": "openai/gpt-5.5",
+          "variant": "medium",
+        },
+        {
+          "model": "github-copilot/gpt-5.5",
+          "variant": "medium",
+        },
+        {
+          "model": "opencode/gpt-5.5",
+          "variant": "medium",
+        },
+      ],
+      "model": "anthropic/claude-sonnet-4-6",
+    },
+    "auditor": {
+      "fallback_models": [
+        {
+          "model": "github-copilot/gpt-5.5",
+          "variant": "high",
+        },
+        {
+          "model": "opencode/gpt-5.5",
+          "variant": "high",
+        },
+        {
+          "model": "google/gemini-3.1-pro-preview",
+          "variant": "high",
+        },
+        {
+          "model": "github-copilot/gemini-3.1-pro-preview",
+          "variant": "high",
+        },
+        {
+          "model": "opencode/gemini-3.1-pro",
+          "variant": "high",
+        },
+        {
+          "model": "anthropic/claude-opus-4-7",
+          "variant": "max",
+        },
+        {
+          "model": "github-copilot/claude-opus-4.7",
+          "variant": "max",
+        },
+        {
+          "model": "opencode/claude-opus-4-7",
+          "variant": "max",
+        },
+      ],
+      "model": "openai/gpt-5.5",
+      "variant": "high",
+    },
+    "critic": {
+      "fallback_models": [
+        {
+          "model": "github-copilot/claude-sonnet-4.6",
+        },
+        {
+          "model": "opencode/claude-sonnet-4-6",
+        },
+        {
+          "model": "anthropic/claude-opus-4-7",
+          "variant": "max",
+        },
+        {
+          "model": "github-copilot/claude-opus-4.7",
+          "variant": "max",
+        },
+        {
+          "model": "opencode/claude-opus-4-7",
+          "variant": "max",
+        },
+        {
+          "model": "openai/gpt-5.5",
+          "variant": "high",
+        },
+        {
+          "model": "github-copilot/gpt-5.5",
+          "variant": "high",
+        },
+        {
+          "model": "opencode/gpt-5.5",
+          "variant": "high",
+        },
+      ],
+      "model": "anthropic/claude-sonnet-4-6",
+    },
+    "dispatcher": {
       "fallback_models": [
         {
           "model": "github-copilot/claude-sonnet-4.6",
@@ -2959,6 +4504,32 @@ exports[`generateModelConfig mixed provider scenarios uses all providers togethe
       ],
       "model": "openai/gpt-5.5",
       "variant": "medium",
+    },
+    "implementer": {
+      "fallback_models": [
+        {
+          "model": "github-copilot/claude-sonnet-4.6",
+        },
+        {
+          "model": "opencode/claude-sonnet-4-6",
+        },
+        {
+          "model": "openai/gpt-5.5",
+          "variant": "medium",
+        },
+        {
+          "model": "github-copilot/gpt-5.5",
+          "variant": "medium",
+        },
+        {
+          "model": "opencode/gpt-5.5",
+          "variant": "medium",
+        },
+        {
+          "model": "opencode/big-pickle",
+        },
+      ],
+      "model": "anthropic/claude-sonnet-4-6",
     },
     "librarian": {
       "fallback_models": [
@@ -3104,6 +4675,79 @@ exports[`generateModelConfig mixed provider scenarios uses all providers togethe
       "model": "openai/gpt-5.5",
       "variant": "high",
     },
+    "orchestrator": {
+      "fallback_models": [
+        {
+          "model": "github-copilot/claude-opus-4.7",
+          "variant": "max",
+        },
+        {
+          "model": "opencode/claude-opus-4-7",
+          "variant": "max",
+        },
+        {
+          "model": "opencode/kimi-k2.5",
+        },
+        {
+          "model": "openai/gpt-5.5",
+          "variant": "medium",
+        },
+        {
+          "model": "github-copilot/gpt-5.5",
+          "variant": "medium",
+        },
+        {
+          "model": "opencode/gpt-5.5",
+          "variant": "medium",
+        },
+        {
+          "model": "zai-coding-plan/glm-5",
+        },
+        {
+          "model": "opencode/glm-5",
+        },
+        {
+          "model": "opencode/big-pickle",
+        },
+      ],
+      "model": "anthropic/claude-opus-4-7",
+      "variant": "max",
+    },
+    "planner": {
+      "fallback_models": [
+        {
+          "model": "github-copilot/claude-opus-4.7",
+          "variant": "max",
+        },
+        {
+          "model": "opencode/claude-opus-4-7",
+          "variant": "max",
+        },
+        {
+          "model": "openai/gpt-5.5",
+          "variant": "high",
+        },
+        {
+          "model": "github-copilot/gpt-5.5",
+          "variant": "high",
+        },
+        {
+          "model": "opencode/gpt-5.5",
+          "variant": "high",
+        },
+        {
+          "model": "google/gemini-3.1-pro-preview",
+        },
+        {
+          "model": "github-copilot/gemini-3.1-pro-preview",
+        },
+        {
+          "model": "opencode/gemini-3.1-pro",
+        },
+      ],
+      "model": "anthropic/claude-opus-4-7",
+      "variant": "max",
+    },
     "prometheus": {
       "fallback_models": [
         {
@@ -3138,6 +4782,17 @@ exports[`generateModelConfig mixed provider scenarios uses all providers togethe
       ],
       "model": "anthropic/claude-opus-4-7",
       "variant": "max",
+    },
+    "scout": {
+      "fallback_models": [
+        {
+          "model": "anthropic/claude-haiku-4-5",
+        },
+        {
+          "model": "openai/gpt-5.4-nano",
+        },
+      ],
+      "model": "openai/gpt-5.4-mini-fast",
     },
     "sisyphus": {
       "fallback_models": [
@@ -3202,6 +4857,66 @@ exports[`generateModelConfig mixed provider scenarios uses all providers togethe
         },
       ],
       "model": "anthropic/claude-sonnet-4-6",
+    },
+    "validator": {
+      "fallback_models": [
+        {
+          "model": "github-copilot/gpt-5.5",
+          "variant": "xhigh",
+        },
+        {
+          "model": "opencode/gpt-5.5",
+          "variant": "xhigh",
+        },
+        {
+          "model": "anthropic/claude-opus-4-7",
+          "variant": "max",
+        },
+        {
+          "model": "github-copilot/claude-opus-4.7",
+          "variant": "max",
+        },
+        {
+          "model": "opencode/claude-opus-4-7",
+          "variant": "max",
+        },
+        {
+          "model": "google/gemini-3.1-pro-preview",
+          "variant": "high",
+        },
+        {
+          "model": "github-copilot/gemini-3.1-pro-preview",
+          "variant": "high",
+        },
+        {
+          "model": "opencode/gemini-3.1-pro",
+          "variant": "high",
+        },
+      ],
+      "model": "openai/gpt-5.5",
+      "variant": "xhigh",
+    },
+    "visualizer": {
+      "fallback_models": [
+        {
+          "model": "opencode/gpt-5.5",
+          "variant": "medium",
+        },
+        {
+          "model": "zai-coding-plan/glm-4.6v",
+        },
+        {
+          "model": "openai/gpt-5-nano",
+        },
+        {
+          "model": "github-copilot/gpt-5-nano",
+        },
+        {
+          "model": "opencode/gpt-5-nano",
+        },
+      ],
+      "model": "openai/gpt-5.5",
+      "variant": "medium",
     },
   },
   "categories": {
@@ -3457,7 +5172,117 @@ exports[`generateModelConfig mixed provider scenarios uses all providers with is
 {
   "$schema": "https://raw.githubusercontent.com/code-yeongyu/oh-my-openagent/dev/assets/oh-my-opencode.schema.json",
   "agents": {
+    "architect": {
+      "fallback_models": [
+        {
+          "model": "github-copilot/gpt-5.5",
+          "variant": "medium",
+        },
+        {
+          "model": "opencode/gpt-5.5",
+          "variant": "medium",
+        },
+      ],
+      "model": "openai/gpt-5.5",
+      "variant": "medium",
+    },
     "atlas": {
+      "fallback_models": [
+        {
+          "model": "github-copilot/claude-sonnet-4.6",
+        },
+        {
+          "model": "opencode/claude-sonnet-4-6",
+        },
+        {
+          "model": "openai/gpt-5.5",
+          "variant": "medium",
+        },
+        {
+          "model": "github-copilot/gpt-5.5",
+          "variant": "medium",
+        },
+        {
+          "model": "opencode/gpt-5.5",
+          "variant": "medium",
+        },
+      ],
+      "model": "anthropic/claude-sonnet-4-6",
+    },
+    "auditor": {
+      "fallback_models": [
+        {
+          "model": "github-copilot/gpt-5.5",
+          "variant": "high",
+        },
+        {
+          "model": "opencode/gpt-5.5",
+          "variant": "high",
+        },
+        {
+          "model": "google/gemini-3.1-pro-preview",
+          "variant": "high",
+        },
+        {
+          "model": "github-copilot/gemini-3.1-pro-preview",
+          "variant": "high",
+        },
+        {
+          "model": "opencode/gemini-3.1-pro",
+          "variant": "high",
+        },
+        {
+          "model": "anthropic/claude-opus-4-7",
+          "variant": "max",
+        },
+        {
+          "model": "github-copilot/claude-opus-4.7",
+          "variant": "max",
+        },
+        {
+          "model": "opencode/claude-opus-4-7",
+          "variant": "max",
+        },
+      ],
+      "model": "openai/gpt-5.5",
+      "variant": "high",
+    },
+    "critic": {
+      "fallback_models": [
+        {
+          "model": "github-copilot/claude-sonnet-4.6",
+        },
+        {
+          "model": "opencode/claude-sonnet-4-6",
+        },
+        {
+          "model": "anthropic/claude-opus-4-7",
+          "variant": "max",
+        },
+        {
+          "model": "github-copilot/claude-opus-4.7",
+          "variant": "max",
+        },
+        {
+          "model": "opencode/claude-opus-4-7",
+          "variant": "max",
+        },
+        {
+          "model": "openai/gpt-5.5",
+          "variant": "high",
+        },
+        {
+          "model": "github-copilot/gpt-5.5",
+          "variant": "high",
+        },
+        {
+          "model": "opencode/gpt-5.5",
+          "variant": "high",
+        },
+      ],
+      "model": "anthropic/claude-sonnet-4-6",
+    },
+    "dispatcher": {
       "fallback_models": [
         {
           "model": "github-copilot/claude-sonnet-4.6",
@@ -3504,6 +5329,32 @@ exports[`generateModelConfig mixed provider scenarios uses all providers with is
       ],
       "model": "openai/gpt-5.5",
       "variant": "medium",
+    },
+    "implementer": {
+      "fallback_models": [
+        {
+          "model": "github-copilot/claude-sonnet-4.6",
+        },
+        {
+          "model": "opencode/claude-sonnet-4-6",
+        },
+        {
+          "model": "openai/gpt-5.5",
+          "variant": "medium",
+        },
+        {
+          "model": "github-copilot/gpt-5.5",
+          "variant": "medium",
+        },
+        {
+          "model": "opencode/gpt-5.5",
+          "variant": "medium",
+        },
+        {
+          "model": "opencode/big-pickle",
+        },
+      ],
+      "model": "anthropic/claude-sonnet-4-6",
     },
     "librarian": {
       "fallback_models": [
@@ -3649,6 +5500,79 @@ exports[`generateModelConfig mixed provider scenarios uses all providers with is
       "model": "openai/gpt-5.5",
       "variant": "high",
     },
+    "orchestrator": {
+      "fallback_models": [
+        {
+          "model": "github-copilot/claude-opus-4.7",
+          "variant": "max",
+        },
+        {
+          "model": "opencode/claude-opus-4-7",
+          "variant": "max",
+        },
+        {
+          "model": "opencode/kimi-k2.5",
+        },
+        {
+          "model": "openai/gpt-5.5",
+          "variant": "medium",
+        },
+        {
+          "model": "github-copilot/gpt-5.5",
+          "variant": "medium",
+        },
+        {
+          "model": "opencode/gpt-5.5",
+          "variant": "medium",
+        },
+        {
+          "model": "zai-coding-plan/glm-5",
+        },
+        {
+          "model": "opencode/glm-5",
+        },
+        {
+          "model": "opencode/big-pickle",
+        },
+      ],
+      "model": "anthropic/claude-opus-4-7",
+      "variant": "max",
+    },
+    "planner": {
+      "fallback_models": [
+        {
+          "model": "github-copilot/claude-opus-4.7",
+          "variant": "max",
+        },
+        {
+          "model": "opencode/claude-opus-4-7",
+          "variant": "max",
+        },
+        {
+          "model": "openai/gpt-5.5",
+          "variant": "high",
+        },
+        {
+          "model": "github-copilot/gpt-5.5",
+          "variant": "high",
+        },
+        {
+          "model": "opencode/gpt-5.5",
+          "variant": "high",
+        },
+        {
+          "model": "google/gemini-3.1-pro-preview",
+        },
+        {
+          "model": "github-copilot/gemini-3.1-pro-preview",
+        },
+        {
+          "model": "opencode/gemini-3.1-pro",
+        },
+      ],
+      "model": "anthropic/claude-opus-4-7",
+      "variant": "max",
+    },
     "prometheus": {
       "fallback_models": [
         {
@@ -3683,6 +5607,17 @@ exports[`generateModelConfig mixed provider scenarios uses all providers with is
       ],
       "model": "anthropic/claude-opus-4-7",
       "variant": "max",
+    },
+    "scout": {
+      "fallback_models": [
+        {
+          "model": "anthropic/claude-haiku-4-5",
+        },
+        {
+          "model": "openai/gpt-5.4-nano",
+        },
+      ],
+      "model": "openai/gpt-5.4-mini-fast",
     },
     "sisyphus": {
       "fallback_models": [
@@ -3747,6 +5682,66 @@ exports[`generateModelConfig mixed provider scenarios uses all providers with is
         },
       ],
       "model": "anthropic/claude-sonnet-4-6",
+    },
+    "validator": {
+      "fallback_models": [
+        {
+          "model": "github-copilot/gpt-5.5",
+          "variant": "xhigh",
+        },
+        {
+          "model": "opencode/gpt-5.5",
+          "variant": "xhigh",
+        },
+        {
+          "model": "anthropic/claude-opus-4-7",
+          "variant": "max",
+        },
+        {
+          "model": "github-copilot/claude-opus-4.7",
+          "variant": "max",
+        },
+        {
+          "model": "opencode/claude-opus-4-7",
+          "variant": "max",
+        },
+        {
+          "model": "google/gemini-3.1-pro-preview",
+          "variant": "high",
+        },
+        {
+          "model": "github-copilot/gemini-3.1-pro-preview",
+          "variant": "high",
+        },
+        {
+          "model": "opencode/gemini-3.1-pro",
+          "variant": "high",
+        },
+      ],
+      "model": "openai/gpt-5.5",
+      "variant": "xhigh",
+    },
+    "visualizer": {
+      "fallback_models": [
+        {
+          "model": "opencode/gpt-5.5",
+          "variant": "medium",
+        },
+        {
+          "model": "zai-coding-plan/glm-4.6v",
+        },
+        {
+          "model": "openai/gpt-5-nano",
+        },
+        {
+          "model": "github-copilot/gpt-5-nano",
+        },
+        {
+          "model": "opencode/gpt-5-nano",
+        },
+      ],
+      "model": "openai/gpt-5.5",
+      "variant": "medium",
     },
   },
   "categories": {
@@ -4009,7 +6004,62 @@ exports[`generateModelConfig Vercel AI Gateway provider uses vercel/ model strin
 {
   "$schema": "https://raw.githubusercontent.com/code-yeongyu/oh-my-openagent/dev/assets/oh-my-opencode.schema.json",
   "agents": {
+    "architect": {
+      "model": "vercel/openai/gpt-5.5",
+      "variant": "medium",
+    },
     "atlas": {
+      "fallback_models": [
+        {
+          "model": "vercel/moonshotai/kimi-k2.6",
+        },
+        {
+          "model": "vercel/openai/gpt-5.5",
+          "variant": "medium",
+        },
+        {
+          "model": "vercel/minimax/minimax-m3",
+        },
+        {
+          "model": "vercel/minimax/minimax-m2.7",
+        },
+      ],
+      "model": "vercel/anthropic/claude-sonnet-4.6",
+    },
+    "auditor": {
+      "fallback_models": [
+        {
+          "model": "vercel/google/gemini-3.1-pro-preview",
+          "variant": "high",
+        },
+        {
+          "model": "vercel/anthropic/claude-opus-4.7",
+          "variant": "max",
+        },
+        {
+          "model": "vercel/zai/glm-5.1",
+        },
+      ],
+      "model": "vercel/openai/gpt-5.5",
+      "variant": "high",
+    },
+    "critic": {
+      "fallback_models": [
+        {
+          "model": "vercel/anthropic/claude-opus-4.7",
+          "variant": "max",
+        },
+        {
+          "model": "vercel/openai/gpt-5.5",
+          "variant": "high",
+        },
+        {
+          "model": "vercel/zai/glm-5.1",
+        },
+      ],
+      "model": "vercel/anthropic/claude-sonnet-4.6",
+    },
+    "dispatcher": {
       "fallback_models": [
         {
           "model": "vercel/moonshotai/kimi-k2.6",
@@ -4047,6 +6097,24 @@ exports[`generateModelConfig Vercel AI Gateway provider uses vercel/ model strin
     "hephaestus": {
       "model": "vercel/openai/gpt-5.5",
       "variant": "medium",
+    },
+    "implementer": {
+      "fallback_models": [
+        {
+          "model": "vercel/moonshotai/kimi-k2.6",
+        },
+        {
+          "model": "vercel/openai/gpt-5.5",
+          "variant": "medium",
+        },
+        {
+          "model": "vercel/minimax/minimax-m3",
+        },
+        {
+          "model": "vercel/minimax/minimax-m2.7",
+        },
+      ],
+      "model": "vercel/anthropic/claude-sonnet-4.6",
     },
     "librarian": {
       "fallback_models": [
@@ -4130,6 +6198,41 @@ exports[`generateModelConfig Vercel AI Gateway provider uses vercel/ model strin
       "model": "vercel/openai/gpt-5.5",
       "variant": "high",
     },
+    "orchestrator": {
+      "fallback_models": [
+        {
+          "model": "vercel/moonshotai/kimi-k2.6",
+        },
+        {
+          "model": "vercel/moonshotai/kimi-k2.5",
+        },
+        {
+          "model": "vercel/openai/gpt-5.5",
+          "variant": "medium",
+        },
+        {
+          "model": "vercel/zai/glm-5",
+        },
+      ],
+      "model": "vercel/anthropic/claude-opus-4.7",
+      "variant": "max",
+    },
+    "planner": {
+      "fallback_models": [
+        {
+          "model": "vercel/openai/gpt-5.5",
+          "variant": "high",
+        },
+        {
+          "model": "vercel/zai/glm-5.1",
+        },
+        {
+          "model": "vercel/google/gemini-3.1-pro-preview",
+        },
+      ],
+      "model": "vercel/anthropic/claude-opus-4.7",
+      "variant": "max",
+    },
     "prometheus": {
       "fallback_models": [
         {
@@ -4145,6 +6248,23 @@ exports[`generateModelConfig Vercel AI Gateway provider uses vercel/ model strin
       ],
       "model": "vercel/anthropic/claude-opus-4.7",
       "variant": "max",
+    },
+    "scout": {
+      "fallback_models": [
+        {
+          "model": "vercel/minimax/minimax-m3",
+        },
+        {
+          "model": "vercel/minimax/minimax-m2.7",
+        },
+        {
+          "model": "vercel/anthropic/claude-haiku-4.5",
+        },
+        {
+          "model": "vercel/openai/gpt-5.4-nano",
+        },
+      ],
+      "model": "vercel/minimax/minimax-m2.7-highspeed",
     },
     "sisyphus": {
       "fallback_models": [
@@ -4182,6 +6302,38 @@ exports[`generateModelConfig Vercel AI Gateway provider uses vercel/ model strin
         },
       ],
       "model": "vercel/anthropic/claude-sonnet-4.6",
+    },
+    "validator": {
+      "fallback_models": [
+        {
+          "model": "vercel/anthropic/claude-opus-4.7",
+          "variant": "max",
+        },
+        {
+          "model": "vercel/google/gemini-3.1-pro-preview",
+          "variant": "high",
+        },
+        {
+          "model": "vercel/zai/glm-5.1",
+        },
+      ],
+      "model": "vercel/openai/gpt-5.5",
+      "variant": "xhigh",
+    },
+    "visualizer": {
+      "fallback_models": [
+        {
+          "model": "vercel/moonshotai/kimi-k2.6",
+        },
+        {
+          "model": "vercel/zai/glm-4.6v",
+        },
+        {
+          "model": "vercel/openai/gpt-5-nano",
+        },
+      ],
+      "model": "vercel/openai/gpt-5.5",
+      "variant": "medium",
     },
   },
   "categories": {
@@ -4344,7 +6496,62 @@ exports[`generateModelConfig Vercel AI Gateway provider uses vercel/ model strin
 {
   "$schema": "https://raw.githubusercontent.com/code-yeongyu/oh-my-openagent/dev/assets/oh-my-opencode.schema.json",
   "agents": {
+    "architect": {
+      "model": "vercel/openai/gpt-5.5",
+      "variant": "medium",
+    },
     "atlas": {
+      "fallback_models": [
+        {
+          "model": "vercel/moonshotai/kimi-k2.6",
+        },
+        {
+          "model": "vercel/openai/gpt-5.5",
+          "variant": "medium",
+        },
+        {
+          "model": "vercel/minimax/minimax-m3",
+        },
+        {
+          "model": "vercel/minimax/minimax-m2.7",
+        },
+      ],
+      "model": "vercel/anthropic/claude-sonnet-4.6",
+    },
+    "auditor": {
+      "fallback_models": [
+        {
+          "model": "vercel/google/gemini-3.1-pro-preview",
+          "variant": "high",
+        },
+        {
+          "model": "vercel/anthropic/claude-opus-4.7",
+          "variant": "max",
+        },
+        {
+          "model": "vercel/zai/glm-5.1",
+        },
+      ],
+      "model": "vercel/openai/gpt-5.5",
+      "variant": "high",
+    },
+    "critic": {
+      "fallback_models": [
+        {
+          "model": "vercel/anthropic/claude-opus-4.7",
+          "variant": "max",
+        },
+        {
+          "model": "vercel/openai/gpt-5.5",
+          "variant": "high",
+        },
+        {
+          "model": "vercel/zai/glm-5.1",
+        },
+      ],
+      "model": "vercel/anthropic/claude-sonnet-4.6",
+    },
+    "dispatcher": {
       "fallback_models": [
         {
           "model": "vercel/moonshotai/kimi-k2.6",
@@ -4382,6 +6589,24 @@ exports[`generateModelConfig Vercel AI Gateway provider uses vercel/ model strin
     "hephaestus": {
       "model": "vercel/openai/gpt-5.5",
       "variant": "medium",
+    },
+    "implementer": {
+      "fallback_models": [
+        {
+          "model": "vercel/moonshotai/kimi-k2.6",
+        },
+        {
+          "model": "vercel/openai/gpt-5.5",
+          "variant": "medium",
+        },
+        {
+          "model": "vercel/minimax/minimax-m3",
+        },
+        {
+          "model": "vercel/minimax/minimax-m2.7",
+        },
+      ],
+      "model": "vercel/anthropic/claude-sonnet-4.6",
     },
     "librarian": {
       "fallback_models": [
@@ -4465,6 +6690,41 @@ exports[`generateModelConfig Vercel AI Gateway provider uses vercel/ model strin
       "model": "vercel/openai/gpt-5.5",
       "variant": "high",
     },
+    "orchestrator": {
+      "fallback_models": [
+        {
+          "model": "vercel/moonshotai/kimi-k2.6",
+        },
+        {
+          "model": "vercel/moonshotai/kimi-k2.5",
+        },
+        {
+          "model": "vercel/openai/gpt-5.5",
+          "variant": "medium",
+        },
+        {
+          "model": "vercel/zai/glm-5",
+        },
+      ],
+      "model": "vercel/anthropic/claude-opus-4.7",
+      "variant": "max",
+    },
+    "planner": {
+      "fallback_models": [
+        {
+          "model": "vercel/openai/gpt-5.5",
+          "variant": "high",
+        },
+        {
+          "model": "vercel/zai/glm-5.1",
+        },
+        {
+          "model": "vercel/google/gemini-3.1-pro-preview",
+        },
+      ],
+      "model": "vercel/anthropic/claude-opus-4.7",
+      "variant": "max",
+    },
     "prometheus": {
       "fallback_models": [
         {
@@ -4480,6 +6740,23 @@ exports[`generateModelConfig Vercel AI Gateway provider uses vercel/ model strin
       ],
       "model": "vercel/anthropic/claude-opus-4.7",
       "variant": "max",
+    },
+    "scout": {
+      "fallback_models": [
+        {
+          "model": "vercel/minimax/minimax-m3",
+        },
+        {
+          "model": "vercel/minimax/minimax-m2.7",
+        },
+        {
+          "model": "vercel/anthropic/claude-haiku-4.5",
+        },
+        {
+          "model": "vercel/openai/gpt-5.4-nano",
+        },
+      ],
+      "model": "vercel/minimax/minimax-m2.7-highspeed",
     },
     "sisyphus": {
       "fallback_models": [
@@ -4517,6 +6794,38 @@ exports[`generateModelConfig Vercel AI Gateway provider uses vercel/ model strin
         },
       ],
       "model": "vercel/anthropic/claude-sonnet-4.6",
+    },
+    "validator": {
+      "fallback_models": [
+        {
+          "model": "vercel/anthropic/claude-opus-4.7",
+          "variant": "max",
+        },
+        {
+          "model": "vercel/google/gemini-3.1-pro-preview",
+          "variant": "high",
+        },
+        {
+          "model": "vercel/zai/glm-5.1",
+        },
+      ],
+      "model": "vercel/openai/gpt-5.5",
+      "variant": "xhigh",
+    },
+    "visualizer": {
+      "fallback_models": [
+        {
+          "model": "vercel/moonshotai/kimi-k2.6",
+        },
+        {
+          "model": "vercel/zai/glm-4.6v",
+        },
+        {
+          "model": "vercel/openai/gpt-5-nano",
+        },
+      ],
+      "model": "vercel/openai/gpt-5.5",
+      "variant": "medium",
     },
   },
   "categories": {

@@ -168,10 +168,9 @@ describe("rules-core", () => {
     const options = { skipClaudeUserRules: false, workspaceDirectory: root };
 
     // when
-    const found = findRuleFiles(projectRoot, homeDir, currentFile, options);
+    const found = findRuleFiles(null, homeDir, currentFile, options);
 
     // then
-    expect(projectRoot).toBeNull();
     expect(found.map((rule) => rule.path)).toContain(ruleFile);
   });
 

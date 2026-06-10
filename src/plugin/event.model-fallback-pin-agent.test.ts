@@ -248,7 +248,7 @@ describe("createEventHandler - model-fallback auto-continuation pins agent/model
     clearPendingModelFallback(modelFallback, sessionID)
     const pluginConfig = {
       agents: {
-        sisyphus: {
+        orchestrator: {
           variant: "thinking",
         },
       },
